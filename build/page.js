@@ -1,8 +1,9 @@
 // İçerikten sayfanın <head> ve <body> HTML'ini üretir.
-import { esc, icon, iconSprite, instagramUrl, extLink, registration, publicPath } from './lib.js';
+import { esc, icon, iconSprite, instagramUrl, extLink, registration, publicPath, shareButton } from './lib.js';
 import { renderHero } from './sections/hero.js';
 import * as program from './sections/program.js';
 import * as hakkinda from './sections/hakkinda.js';
+import * as galeri from './sections/galeri.js';
 import * as konusmacilar from './sections/konusmacilar.js';
 import * as mekan from './sections/mekan.js';
 import * as konaklama from './sections/konaklama.js';
@@ -10,7 +11,7 @@ import * as sponsorlar from './sections/sponsorlar.js';
 import * as kayit from './sections/kayit.js';
 import * as sss from './sections/sss.js';
 
-export const SECTIONS = { program, hakkinda, konusmacilar, mekan, konaklama, sponsorlar, kayit, sss };
+export const SECTIONS = { program, hakkinda, galeri, konusmacilar, mekan, konaklama, sponsorlar, kayit, sss };
 
 export const FONTS = [
   { file: 'montserrat-800.woff2', family: 'Montserrat', weight: 800, preload: true },
@@ -68,7 +69,30 @@ function header(ctx, sections) {
 </header>`;
 }
 
-function footer({ c }) {
+// KVKK aydınlatma metni: footer'da açılır kapanır (kayıt formu #kvkk ile bağlantı verir)
+function kvkk({ c }) {
+  const k = c.kvkk;
+  if (!k.visible) return '';
+  const block = (s) => `
+      <h3>${esc(s.heading)}</h3>
+      ${s.text ? `<p>${esc(s.text)}</p>` : ''}
+      ${s.items?.length ? `<ul>${s.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
+  const sections = [...k.sections];
+  if (c.ayarlar.analytics?.goatcounter && k.analyticsNote)
+    sections.push({ heading: 'Çerezler ve ziyaret istatistikleri', text: k.analyticsNote });
+  return `
+  <details class="container legal" id="kvkk">
+    <summary>${icon('info')}<span>${esc(k.title)}</span>${icon('chevron-down', 'legal__chev')}</summary>
+    <div class="legal__body">
+      <p>${esc(k.intro)}</p>
+      ${sections.map(block).join('')}
+      <p class="legal__updated">Son güncelleme: ${esc(k.updated)}</p>
+    </div>
+  </details>`;
+}
+
+function footer(ctx) {
+  const { c } = ctx;
   const s = c.ayarlar;
   const i = c.iletisim;
   const contacts = [
@@ -88,8 +112,12 @@ function footer({ c }) {
         ${i.visible && i.note ? `<p class="site-footer__note">${esc(i.note)}</p>` : ''}
       </div>
     </div>
-    ${contacts.length ? `<ul class="site-footer__contacts" aria-label="İletişim">${contacts.join('')}</ul>` : ''}
+    <div class="site-footer__actions">
+      ${contacts.length ? `<ul class="site-footer__contacts" aria-label="İletişim">${contacts.join('')}</ul>` : ''}
+      ${shareButton(c, ctx.siteUrl)}
+    </div>
   </div>
+  ${kvkk(ctx)}
   <div class="container site-footer__bottom">
     <p>© ${s.start.slice(0, 4)} ${esc(s.organizer.name)}</p>
     <a class="link-arrow" href="#top">Başa dön${icon('arrow-up')}</a>
@@ -187,5 +215,11 @@ ${FONTS.filter((f) => f.preload)
   .join('\n')}
 <style>${fontFaces}${FALLBACK_FACES}</style>
 <script>document.documentElement.classList.replace('no-js','js')</script>
-<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`;
+<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
+${
+  // Ziyaretçi sayacı: GoatCounter (çerezsiz; localhost'u saymaz). Kod ayarlar.json > analytics.goatcounter
+  s.analytics?.goatcounter
+    ? `<script data-goatcounter="https://${esc(s.analytics.goatcounter)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`
+    : ''
+}`;
 }

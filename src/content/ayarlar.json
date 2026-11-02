@@ -16,10 +16,17 @@
     "logo": "images/logo/topluluk.webp"
   },
   "siteUrl": "",
-  "sections": ["program", "hakkinda", "konusmacilar", "mekan", "konaklama", "sponsorlar", "kayit", "sss"],
+  "sections": ["program", "hakkinda", "galeri", "konusmacilar", "mekan", "konaklama", "sponsorlar", "kayit", "sss"],
   "hero": {
     "presenter": "Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu sunar",
     "registrationPendingNote": "Kayıt duyurusu için Instagram'da takipte kal:"
+  },
+  "share": {
+    "buttonText": "Arkadaşına gönder",
+    "text": "5 Aralık'ta Ankara'da 5. Öğrenci Günleri var! Program, konuşmacılar ve kayıt burada:"
+  },
+  "analytics": {
+    "goatcounter": ""
   },
   "countdown": {
     "label": "Kongreye kalan süre",

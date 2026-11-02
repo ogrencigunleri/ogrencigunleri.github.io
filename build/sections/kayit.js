@@ -1,4 +1,4 @@
-import { esc, icon, extLink, registration, instagramUrl } from '../lib.js';
+import { esc, icon, extLink, registration, instagramUrl, shareButton } from '../lib.js';
 import { section } from './_section.js';
 
 export const id = 'kayit';
@@ -104,6 +104,7 @@ function form(ctx, reg) {
               <span class="check__box" aria-hidden="true">${icon('check')}</span>
               <span class="check__text">${esc(f.consent)}</span>
             </label>
+            ${ctx.c.kvkk?.visible ? `<a class="link-arrow check__link" href="#kvkk">${icon('info')}Aydınlatma metnini oku</a>` : ''}
             <p class="field__error" id="kayit-consent-hata" hidden></p>
           </div>
           <div class="hp" aria-hidden="true"><label>Web sitesi <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -119,6 +120,7 @@ function form(ctx, reg) {
           <p class="reg-success__no" data-reg-no></p>
           ${f.successNote ? `<p class="reg-success__shot">${icon('alert')}<span>${esc(f.successNote)}</span></p>` : ''}
           ${(r.notes || []).map((n) => `<p class="reg-success__note">${esc(n)}</p>`).join('')}
+          ${shareButton(ctx.c, ctx.siteUrl, 'share-btn--success')}
         </div>
       </div>
     </div>`;

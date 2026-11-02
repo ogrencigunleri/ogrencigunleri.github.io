@@ -28,7 +28,7 @@
   "form": {
     "grades": ["1", "2", "3", "4", "5"],
     "universityHint": "Araştırma görevlisi, doktora öğrencisi vb. isen sınıf olarak 5'i seç ve durumunu buraya parantez içinde yaz: Üniversite Adı (Arş. Gör.)",
-    "consent": "Ad soyad, üniversite, sınıf, telefon, e-posta ve dekont bilgilerimin 5. Öğrenci Günleri kaydı, ödeme kontrolü ve yaka kartı hazırlığı amacıyla Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu tarafından işlenmesini kabul ediyorum. Etkinlikte fotoğraf ve video çekimi yapılabileceğini ve görüntülerde yer alabileceğimi kabul ediyorum.",
+    "consent": "KVKK Aydınlatma Metni'ni okudum. Ad soyad, üniversite, sınıf, telefon, e-posta ve dekont bilgilerimin 5. Öğrenci Günleri kaydı, ödeme kontrolü, yaka kartı ve e-sertifika işlemleri amacıyla Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu tarafından işlenmesine ve bu amaçla yurt dışında bulunabilen Google sunucularında saklanmasına açık rıza veriyorum. Etkinlikte fotoğraf ve video çekimi yapılabileceğini ve görüntülerde yer alabileceğimi kabul ediyorum.",
     "submitText": "Kaydımı gönder",
     "successTitle": "Kaydın alındı!",
     "successNote": "E-posta ya da mesajla ayrıca onay gönderilmez; kayıt numaranın ekran görüntüsünü al."

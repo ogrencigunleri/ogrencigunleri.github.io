@@ -8,6 +8,7 @@ export const CONTENT_FILES = [
   'ayarlar',
   'program',
   'hakkinda',
+  'galeri',
   'konusmacilar',
   'mekan',
   'konaklama',
@@ -15,9 +16,10 @@ export const CONTENT_FILES = [
   'kayit',
   'sss',
   'iletisim',
+  'kvkk',
 ];
 
-export const SECTION_IDS = ['program', 'hakkinda', 'konusmacilar', 'mekan', 'konaklama', 'sponsorlar', 'kayit', 'sss'];
+export const SECTION_IDS = ['program', 'hakkinda', 'galeri', 'konusmacilar', 'mekan', 'konaklama', 'sponsorlar', 'kayit', 'sss'];
 export const PROGRAM_TYPES = ['kayit', 'acilis', 'oturum', 'mola', 'yemek', 'kapanis', 'diger'];
 const KAYIT_STATUS = ['yakinda', 'acik', 'kapali'];
 export const ROUTE_TYPES = ['metro', 'otogar', 'gar', 'havalimani', 'otobus', 'diger'];
@@ -135,7 +137,13 @@ function validate(c, root) {
     ['konaklama', (x) => (x.options || []).length || (x.notes || []).length, 'seçenek veya not yok'],
     ['sponsorlar', (x) => (x.tiers || []).some((t) => (t.sponsors || []).length), 'sponsor yok'],
     ['sss', (x) => (x.items || []).length, 'soru yok'],
+    ['galeri', (x) => (x.images || []).length, 'görsel yok'],
   ];
+  for (const [i, im] of (c.galeri.images || []).entries()) {
+    publicFile('galeri', im.src, `images[${i}]`);
+    publicFile('galeri', String(im.src || '').replace(/\.webp$/i, '-480.webp'), `images[${i}] küçük sürüm`);
+    if (!(im.width > 0 && im.height > 0)) err('galeri', `images[${i}]: width/height gerekli (scripts/galeri.py doldurur)`);
+  }
   for (const [f, ok, msg] of needs) if (c[f].visible && !ok(c[f])) err(f, `visible:true ama ${msg}`);
   if (!str(c.mekan.name)) err('mekan', '"name" boş olamaz (hero\'da kullanılıyor)');
   if (str(c.mekan.mapsUrl) && !isHttps(c.mekan.mapsUrl)) err('mekan', 'mapsUrl https:// ile başlamalı');
@@ -164,6 +172,18 @@ function validate(c, root) {
     if (q.link && !(str(q.link.label) && (isHttps(q.link.href) || /^#[a-z0-9-]+$/.test(q.link.href || ''))))
       err('sss', `items[${i}].link: "label" dolu, "href" https:// ya da #bolum olmalı`);
   }
+
+  // KVKK aydınlatma metni (footer'da; kayıt formu bağlantı verir)
+  const kv = c.kvkk;
+  if (kv.visible) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(kv.contactEmail || '')) err('kvkk', 'contactEmail geçerli bir e-posta olmalı');
+    if (!(kv.sections || []).every((s) => str(s.heading) && (str(s.text) || (s.items || []).length)))
+      err('kvkk', 'her bölümün "heading" ve "text" ya da "items" alanı olmalı');
+  }
+  if (c.kayit.mode === 'form' && c.kayit.visible && !kv.visible)
+    warn('kvkk', 'kayıt formu açık ama aydınlatma metni gizli');
+  const gc = s.analytics?.goatcounter;
+  if (str(gc) && !/^[a-z0-9-]+$/.test(gc)) err('ayarlar', 'analytics.goatcounter yalnızca GoatCounter kodu olmalı (ör. ogrenci-gunleri)');
 
   // iletişim
   const ig = c.iletisim.instagram;

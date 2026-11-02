@@ -134,11 +134,21 @@ const ICONS = {
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  share:
+    '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/>',
   copy: '<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',
   upload: '<path d="M12 15.5V4M7 9l5-5 5 5M5 20h14"/>',
   alert: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.3h.01"/>',
   'check-circle': '<circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.2"/>',
 };
+
+// "Arkadaşına gönder" düğmesi (src/js/share.js çalıştırır; JS yoksa gizli kalır)
+export function shareButton(c, siteUrl, cls = '') {
+  const sh = c.ayarlar.share;
+  if (!sh) return '';
+  return `<button class="share-btn${cls ? ' ' + cls : ''}" type="button" data-share hidden
+    data-share-title="${esc(c.ayarlar.fullName)}" data-share-text="${esc(sh.text)}"${siteUrl ? ` data-share-url="${esc(siteUrl)}/"` : ''}>${icon('share')}<span data-share-label>${esc(sh.buttonText)}</span></button>`;
+}
 
 export const icon = (name, cls = '') =>
   `<svg class="i${cls ? ' ' + cls : ''}" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;

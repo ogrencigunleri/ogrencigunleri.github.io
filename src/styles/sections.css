@@ -18,6 +18,57 @@
   color: var(--c-gold-400);
 }
 
+/* ---------- Galeri ---------- */
+/* Telefonda yana kaydırılan şerit, geniş ekranda ızgara */
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 80%;
+  gap: var(--s-3);
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 0 var(--gutter) var(--s-2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.gallery__item {
+  scroll-snap-align: center;
+}
+.gallery__link {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  background: var(--c-navy-800);
+}
+.gallery__link img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+@media (hover: hover) {
+  .gallery__link:hover img {
+    transform: scale(1.04);
+  }
+}
+@media (min-width: 640px) {
+  .gallery {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, 1fr);
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+@media (min-width: 960px) {
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* ---------- Konuşmacılar ---------- */
 .speakers {
   gap: var(--s-4);

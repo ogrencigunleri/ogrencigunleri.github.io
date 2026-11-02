@@ -4,6 +4,29 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 
 ## Yapıldı
 
+### 3. oturum (3 Kasım) — Neden katılmalısın, galeri kabuğu, KVKK metni, paylaş, SSS
+
+- **SSS** (önceki adım): 17 soru, 4 grup (`sss.json`, `group` + isteğe bağlı `link`). Kullanıcının
+  istemedikleri yok: grup indirimi, vejetaryen/alerjen, kontenjan.
+- **Kayıt**: son kayıt 3 Aralık 23.59 (`closesAt`) → sonra form "Kayıtlar kapandı" kartına döner,
+  "Kayıt Ol" düğmeleri gizlenir (build ya da tarayıcı); Apps Script **v3** de reddeder. Ücrete dahil
+  olanlar, havale açıklaması (Ad Soyad – Üniversite), Arş. Gör./doktora ipucu (5'i seç + parantez),
+  e-sertifika notu, iade son tarihi 30 Kasım 2026 (kullanıcı "31 Kasım" yazmıştı, onayla düzeltildi),
+  başarı ekranında "ekran görüntüsü al" notu. Ulaşım'a otopark notu.
+- **Neden katılmalısın?** (`hakkinda.json`, açık): kullanıcının 5 başlığı (network, sosyalleşmek,
+  4 konuşmacı, ödüllü Kahoot, e-sertifika) programdaki bilgilerle yazıldı.
+- **Galeri** (`galeri.json`, gizli): "4. Öğrenci Günleri'nden kareler"; telefonda yana kaydırma,
+  geniş ekranda ızgara. Görseller `kaynak/galeri/` → `npm run galeri` (EXIF silinir, 1600+480 px WebP,
+  galeri.json doldurulur) → `visible: true`.
+- **Sponsorlar** (gizli): kademeler hazır — "Stant sponsorları", "Ödül sponsorları".
+- **KVKK aydınlatma metni** (`kvkk.json`): footer'da açılır; formdaki onay kutusunun altında bağlantı.
+  Kullanıcıdan: yalnız yönetim kurulu erişir; veriler e-sertifikalar gönderilince, en geç 30 gün sonra
+  (4 Ocak 2027) silinir; başvuru lhu.dishekimleri@lhu.edu.tr. Eklenen: Google'ın yurt dışı sunucuları
+  (m. 9) ve m. 11 hakları; onay metni buna göre güncellendi. **Hukuki kontrol önerilir** (üniversite).
+- **Arkadaşına gönder**: hero, footer, kayıt başarı ekranı; telefonda paylaşım menüsü, yoksa link kopyalanır.
+- **Ziyaretçi sayacı**: GoatCounter bağlantısı hazır (`ayarlar.json > analytics.goatcounter`); kullanıcı
+  hesap açıp kodu verince çalışır (localhost'u saymaz). KVKK metnine çerezsiz istatistik notu o zaman eklenir.
+
 ### 2. oturum (devam) — Topluluk logosu, resmi ad
 
 - Logo (`kaynak/logo/topluluk.webp`, git dışı) `scripts/logo.py` ile işlendi: mavi halkadan çember bulundu,
@@ -135,8 +158,8 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 4. **Mekân**: harita linki tamam (`maps.app.goo.gl/adDDDg5hZXizAvF78` → kullanıcının işaretlediği nokta
    39.905708, 32.750995; buton "Haritada aç", mekân kartı + her "Varış" kutusu). Varsa otopark / araçla
    geliş bilgisi.
-5. **Hakkında**: `hakkinda.json`'da yalnızca verilen bilgilerden yazılmış 2 paragraflık taslak var
-   (gizli). Onay/düzeltme + varsa "neden katılmalı" maddeleri (ör. sertifika verilecek mi?).
+5. **Galeri görselleri** (4. Öğrenci Günleri) ve **GoatCounter kodu**; sponsorlar geldikçe logo+ad+link.
+   Kayıt onay sorgulama sistemi sonra konuşulacak.
 6. **Konaklama** önerileri (şehir dışından gelenler için) → `konaklama.json`.
 7. **Sponsorlar**: isim, logo (SVG/şeffaf PNG), seviye, web sitesi → `sponsorlar.json`.
 8. **SSS** soruları ve cevapları → `sss.json`.

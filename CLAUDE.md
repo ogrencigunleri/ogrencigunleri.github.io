@@ -56,6 +56,11 @@ yükü gereksiz; HTML build sırasında JSON'dan üretilir, JS yalnızca süsler
 | `npm run og` | `public/og.jpg` (1200×630), `apple-touch-icon.png`, `favicon-32.png` üretir |
 | `npm run fonts` | Fontları Türkçe alt kümesiyle yeniden indirir (yalnız karakter seti/ağırlık değişirse) |
 | `npm run foto` | `kaynak/konusmacilar/*` portrelerini işler → `public/images/konusmacilar/` (aşağıya bak) |
+| `npm run galeri` | `kaynak/galeri/*` → `public/images/galeri/NN.webp` + `NN-480.webp` (EXIF silinir), `galeri.json`'u doldurur |
+
+KVKK aydınlatma metni `src/content/kvkk.json` (footer'da açılır, formdaki onay kutusu bağlantı verir);
+kayıt alanları, saklama süresi ya da erişim değişirse metin ve `kayit.json > form.consent` birlikte güncellenmeli.
+Ziyaretçi sayacı: GoatCounter, `ayarlar.json > analytics.goatcounter` (kod). "Arkadaşına gönder" metni `ayarlar.json > share`.
 
 ### Konuşmacı fotoğrafları (`scripts/portre.py`, Python)
 

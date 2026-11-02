@@ -1,6 +1,6 @@
-import { esc, icon, instagramUrl, extLink, registration, trTime, publicPath } from '../lib.js';
+import { esc, icon, instagramUrl, extLink, registration, trTime, publicPath, shareButton } from '../lib.js';
 
-export function renderHero({ c, dev, firstSectionId }) {
+export function renderHero({ c, dev, siteUrl, firstSectionId }) {
   const s = c.ayarlar;
   const ig = c.iletisim.instagram;
   const reg = registration(c, dev);
@@ -58,6 +58,7 @@ export function renderHero({ c, dev, firstSectionId }) {
         ? `<p class="hero__note hero-in" style="--i:5">${esc(s.hero.registrationPendingNote)} <a href="${instagramUrl(ig)}" ${extLink}>${icon('instagram')}@${esc(ig)}</a></p>`
         : ''
     }
+    <div class="hero-in" style="--i:5">${shareButton(c, siteUrl, 'share-btn--hero')}</div>
   </div>
   ${firstSectionId ? `<a class="hero__scroll" href="#${firstSectionId}" aria-label="Aşağı kaydır" tabindex="-1">${icon('arrow-down')}</a>` : ''}
 </section>`;

@@ -500,7 +500,110 @@
   }
 }
 
+/* ---------- Arkadaşına gönder ---------- */
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--c-text);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-1),
+    background-color var(--dur-1);
+}
+.share-btn .i {
+  color: var(--c-turq-400);
+}
+@media (hover: hover) {
+  .share-btn:hover {
+    border-color: var(--c-turq-400);
+    background: rgba(61, 219, 211, 0.08);
+  }
+}
+.share-btn--hero {
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 0.25rem;
+  color: var(--c-text-muted);
+}
+.share-btn--success {
+  margin-top: var(--s-3);
+}
+
+/* ---------- KVKK aydınlatma metni (footer) ---------- */
+.legal {
+  margin-top: var(--s-6);
+}
+.legal summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--c-text-muted);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  list-style: none;
+}
+.legal summary::-webkit-details-marker {
+  display: none;
+}
+.legal summary:hover {
+  color: var(--c-text);
+}
+.legal__chev {
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.legal[open] .legal__chev {
+  transform: rotate(180deg);
+}
+.legal__body {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 50rem;
+  margin-top: var(--s-3);
+  padding: var(--s-5);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+.legal__body h3 {
+  margin-top: var(--s-2);
+  color: var(--c-text);
+  font-size: var(--fs-base);
+}
+.legal__body ul {
+  display: grid;
+  gap: 0.3rem;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+.legal__updated {
+  color: var(--c-text-dim);
+  font-size: var(--fs-xs);
+}
+.check__link {
+  margin-left: calc(1.5rem + var(--s-3));
+  font-size: var(--fs-sm);
+}
+
 /* ---------- Footer ---------- */
+.site-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
 .site-footer {
   position: relative;
   padding-block: var(--s-8) var(--s-6);

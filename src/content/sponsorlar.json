@@ -2,5 +2,8 @@
   "visible": false,
   "sectionTitle": "Sponsorlar",
   "intro": "",
-  "tiers": []
+  "tiers": [
+    { "name": "Stant sponsorları", "sponsors": [] },
+    { "name": "Ödül sponsorları", "sponsors": [] }
+  ]
 }

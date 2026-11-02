@@ -1,0 +1,65 @@
+{
+  "visible": true,
+  "title": "KVKK Aydınlatma Metni",
+  "updated": "3 Kasım 2026",
+  "contactEmail": "lhu.dishekimleri@lhu.edu.tr",
+  "intro": "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında, 5. Öğrenci Günleri kaydı sırasında paylaştığın kişisel verilerin nasıl işlendiğini aşağıda bulabilirsin.",
+  "sections": [
+    {
+      "heading": "Veri sorumlusu",
+      "text": "Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu (\"Topluluk\"). İletişim: lhu.dishekimleri@lhu.edu.tr"
+    },
+    {
+      "heading": "İşlenen kişisel veriler",
+      "items": [
+        "Kimlik ve iletişim: ad soyad, telefon, e-posta",
+        "Öğrenim: üniversite, sınıf (ve belirtirsen unvan bilgisi)",
+        "Ödeme: dekont ve dekontta yer alan bilgiler"
+      ]
+    },
+    {
+      "heading": "İşleme amaçları",
+      "items": [
+        "Kaydının alınması ve ödemenin kontrolü",
+        "Katılımcı listesinin ve yaka kartlarının hazırlanması",
+        "Kayıt, ödeme ve iade konularında seninle iletişim kurulması",
+        "E-sertifikaların gönderilmesi"
+      ]
+    },
+    {
+      "heading": "Toplama yöntemi ve hukuki sebep",
+      "text": "Veriler bu sitedeki kayıt formu aracılığıyla elektronik ortamda toplanır. Hukuki sebepler: kaydının oluşturulması ve etkinliğe katılımının sağlanması için gerekli olması (KVKK m. 5/2-c) ve kayıt formunda verdiğin açık rıza (KVKK m. 5/1)."
+    },
+    {
+      "heading": "Erişim, aktarım ve saklama süresi",
+      "items": [
+        "Verilere yalnızca Topluluğun yönetim kurulu erişebilir.",
+        "Veriler, kayıt sisteminin çalıştığı Google Workspace hizmetlerinde (Google E-Tablolar ve Google Drive) saklanır. Bu hizmetlerin sunucuları yurt dışında bulunabilir; bu aktarım kayıt formunda verdiğin açık rızaya dayanır (KVKK m. 9). Veriler bunun dışında üçüncü kişilerle paylaşılmaz.",
+        "Veriler, e-sertifikaların gönderilmesinin ardından ve en geç etkinlikten 30 gün sonra (4 Ocak 2027) silinir."
+      ]
+    },
+    {
+      "heading": "Fotoğraf ve video",
+      "text": "Etkinlikte fotoğraf ve video çekimi yapılabilir. Etkinliğe katılan herkes görüntülerde yer almayı kabul etmiş sayılır."
+    },
+    {
+      "heading": "Hakların (KVKK m. 11)",
+      "items": [
+        "Kişisel verilerinin işlenip işlenmediğini öğrenme",
+        "İşlenmişse buna ilişkin bilgi talep etme",
+        "İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme",
+        "Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme",
+        "Eksik veya yanlış işlenmişse düzeltilmesini isteme",
+        "KVKK m. 7'deki şartlar çerçevesinde silinmesini veya yok edilmesini isteme",
+        "Düzeltme, silme ve yok etme işlemlerinin verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme",
+        "Münhasıran otomatik sistemlerle analiz edilmesi sonucunda aleyhine bir sonuç çıkmasına itiraz etme",
+        "Kanuna aykırı işleme nedeniyle zarara uğraman hâlinde zararın giderilmesini talep etme"
+      ]
+    },
+    {
+      "heading": "Başvuru",
+      "text": "Haklarını kullanmak için kayıtta kullandığın e-posta adresinden lhu.dishekimleri@lhu.edu.tr adresine yazabilirsin. Başvurun en geç 30 gün içinde ücretsiz olarak sonuçlandırılır."
+    }
+  ],
+  "analyticsNote": "Bu sitede çerez kullanılmaz. Ziyaret istatistikleri kişiyi tanımlamayan biçimde (GoatCounter) tutulur."
+}

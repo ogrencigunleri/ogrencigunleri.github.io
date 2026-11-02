@@ -5,6 +5,7 @@ import { initCountdown } from './js/countdown.js';
 import { initProgramNow } from './js/program-now.js';
 import { initSpeakers } from './js/speakers.js';
 import { initRoutes } from './js/routes.js';
+import { initShare } from './js/share.js';
 import { now } from './js/clock.js';
 import { startHeroBackground } from './js/hero-bg.js';
 
@@ -16,6 +17,15 @@ initCountdown(tier !== 'none');
 initProgramNow();
 initSpeakers();
 initRoutes();
+initShare();
+
+// KVKK aydınlatma metni footer'da kapalı durur; #kvkk bağlantısı (ya da adres) açar.
+// Capture aşaması: Lenis'in kaydırma işleyicisinden önce açılsın ki doğru yere kaysın.
+const kvkkBox = document.getElementById('kvkk');
+if (kvkkBox) {
+  if (location.hash === '#kvkk') kvkkBox.open = true;
+  document.addEventListener('click', (e) => e.target.closest?.('a[href="#kvkk"]') && (kvkkBox.open = true), true);
+}
 
 // Son kayıt zamanı geçtiyse formu "Kayıtlar kapandı" kartına çevir, "Kayıt Ol" düğmelerini gizle
 // (sayfa son tarihten önce derlenmiş olsa da). Apps Script de geç gelen kaydı reddeder.

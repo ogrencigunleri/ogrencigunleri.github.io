@@ -1,10 +1,30 @@
 {
-  "visible": false,
-  "sectionTitle": "Hakkında",
+  "visible": true,
+  "sectionTitle": "Neden katılmalısın?",
   "eyebrow": "Beşinci kez",
   "paragraphs": [
-    "Öğrenci Günleri, 2019'dan bu yana faaliyet gösteren Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu'nun diş hekimliği öğrencileri için düzenlediği kongredir. Bu yıl beşinci kez gerçekleşiyor.",
-    "Ankara'daki üniversitelerden ve şehir dışından gelen diş hekimliği öğrencilerini, araştırma görevlilerini ve doktora öğrencilerini 5 Aralık 2026'da aynı salonda buluşturuyoruz."
+    "Öğrenci Günleri, 2019'dan bu yana faaliyet gösteren Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu'nun diş hekimliği öğrencileri için düzenlediği kongre; bu yıl beşinci kez. 5 Aralık'ta Ankara'daki üniversitelerden ve şehir dışından gelen öğrencileri aynı salonda buluşturuyoruz."
   ],
-  "reasons": []
+  "reasons": [
+    {
+      "title": "Network",
+      "text": "Farklı üniversitelerden diş hekimliği öğrencileri, araştırma görevlileri ve konuşmacılarla aynı salonda tanış; meslek hayatında yanında olacak bağlantıları bugünden kur."
+    },
+    {
+      "title": "Sosyalleşmek",
+      "text": "Kahve molaları, öğle yemeği ve kapanış programıyla dolu bir günde yeni arkadaşlıklar edin, farklı fakültelerden meslektaş adaylarınla deneyim paylaş."
+    },
+    {
+      "title": "4 değerli konuşmacı",
+      "text": "Direkt kompozit restorasyonlardan insan odaklı klinik yönetimine, dijital diş hekimliğinden oral mikrobiyoma uzanan dört oturumda alanında deneyimli dört konuşmacıyı dinle."
+    },
+    {
+      "title": "Ödüllü Kahoot",
+      "text": "Günü ödüllü Kahoot yarışmasıyla kapatıyoruz: bilgini konuştur, ödüllerden birini kap. Ödüller Instagram hesabımızda duyuruluyor."
+    },
+    {
+      "title": "E-sertifika",
+      "text": "Kongreye katılımını belgeleyen e-sertifikanı al."
+    }
+  ]
 }
