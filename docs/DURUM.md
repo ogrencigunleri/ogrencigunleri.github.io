@@ -17,8 +17,8 @@ _Son güncelleme: 2026-11-03 (3. oturum)_
   `kayit.json > lookup`); kayıtlar kapanınca da görünür ve çalışır (`src/js/lookup.js`, 0.7 KB gzip, bölüme
   yaklaşınca yüklenir). Başarı notuna sorgu cümlesi, SSS'ye "Kaydımın onaylandığını nasıl öğrenirim?",
   KVKK amaçlarına "kayıt durumunu sitede sorgulayabilmen" eklendi. Yerel test ucu sorguyu da taklit eder.
-- **Kullanıcı onayı bekleyen metin**: "Kayıt olup dekontunu yükleyen herkes katılımcı listesine yazılır"
-  cümlesi (`kayit.json > notes`, SSS) onay sistemine göre değiştirilmedi; öneri kullanıcıya soruldu.
+- Kullanıcı onayıyla "Kayıt olup dekontunu yükleyen herkes katılımcı listesine yazılır" →
+  **"Dekontu onaylanan herkes katılımcı listesine yazılır."** (`kayit.json > notes`, SSS; başarı ekranında da görünür).
 
 ### 3. oturum (devam) — Sponsorlar açıldı, galeri kaldırıldı
 
@@ -184,7 +184,7 @@ _Son güncelleme: 2026-11-03 (3. oturum)_
    39.905708, 32.750995; buton "Haritada aç", mekân kartı + her "Varış" kutusu). Varsa otopark / araçla
    geliş bilgisi.
 5. **GoatCounter kodu** ertelendi (kullanıcı isteyince: goatcounter.com/signup, hesabı kullanıcı açar).
-   **Kayıt onayı** kuruldu; "dekontunu yükleyen herkes listeye yazılır" cümlesinin yeni hâli onay bekliyor.
+   **Kayıt onayı** kuruldu ve metinler güncellendi.
 6. **Konaklama** önerileri (şehir dışından gelenler için) → `konaklama.json`.
 7. **Sponsorlar** (isteğe bağlı): sitede de logo istenirse isim, logo (SVG/şeffaf PNG), grup, link →
    `sponsorlar.json > tiers`. Şu an bölüm logosuz açık.
