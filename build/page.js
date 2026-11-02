@@ -3,7 +3,6 @@ import { esc, icon, iconSprite, instagramUrl, extLink, registration, publicPath,
 import { renderHero } from './sections/hero.js';
 import * as program from './sections/program.js';
 import * as hakkinda from './sections/hakkinda.js';
-import * as galeri from './sections/galeri.js';
 import * as konusmacilar from './sections/konusmacilar.js';
 import * as mekan from './sections/mekan.js';
 import * as konaklama from './sections/konaklama.js';
@@ -11,7 +10,7 @@ import * as sponsorlar from './sections/sponsorlar.js';
 import * as kayit from './sections/kayit.js';
 import * as sss from './sections/sss.js';
 
-export const SECTIONS = { program, hakkinda, galeri, konusmacilar, mekan, konaklama, sponsorlar, kayit, sss };
+export const SECTIONS = { program, hakkinda, konusmacilar, mekan, konaklama, sponsorlar, kayit, sss };
 
 export const FONTS = [
   { file: 'montserrat-800.woff2', family: 'Montserrat', weight: 800, preload: true },

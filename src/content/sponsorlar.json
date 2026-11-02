@@ -1,7 +1,26 @@
 {
-  "visible": false,
+  "visible": true,
   "sectionTitle": "Sponsorlar",
-  "intro": "",
+  "eyebrow": "Teşekkürler",
+  "intro": "5. Öğrenci Günleri'ne destek veren sponsorlarımıza, verdikleri tüm katkılar için içtenlikle teşekkür ederiz.",
+  "points": [
+    {
+      "icon": "store",
+      "title": "Fuayede stantlar",
+      "text": "Kongre günü sponsorlarımızın stantları fuaye alanında olacak. Aralarda uğramayı unutma."
+    },
+    {
+      "icon": "trophy",
+      "title": "Kahoot ödülleri",
+      "text": "Ödüllü Kahoot'ta kazanacağın ödülleri sponsorlarımız sağlıyor."
+    },
+    {
+      "icon": "instagram",
+      "title": "Instagram'da tanış",
+      "text": "Sponsorlarımızı Instagram hesabımızdan paylaşıyoruz; takipte kal.",
+      "instagram": true
+    }
+  ],
   "tiers": [
     { "name": "Stant sponsorları", "sponsors": [] },
     { "name": "Ödül sponsorları", "sponsors": [] }

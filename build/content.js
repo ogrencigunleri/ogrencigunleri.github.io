@@ -2,13 +2,12 @@
 // Hata = build durur (bozuk içerik yayına çıkmaz). Uyarı = build devam eder, konsolda görünür.
 import fs from 'node:fs';
 import path from 'node:path';
-import { validIban } from './lib.js';
+import { validIban, hasIcon } from './lib.js';
 
 export const CONTENT_FILES = [
   'ayarlar',
   'program',
   'hakkinda',
-  'galeri',
   'konusmacilar',
   'mekan',
   'konaklama',
@@ -19,7 +18,7 @@ export const CONTENT_FILES = [
   'kvkk',
 ];
 
-export const SECTION_IDS = ['program', 'hakkinda', 'galeri', 'konusmacilar', 'mekan', 'konaklama', 'sponsorlar', 'kayit', 'sss'];
+export const SECTION_IDS = ['program', 'hakkinda', 'konusmacilar', 'mekan', 'konaklama', 'sponsorlar', 'kayit', 'sss'];
 export const PROGRAM_TYPES = ['kayit', 'acilis', 'oturum', 'mola', 'yemek', 'kapanis', 'diger'];
 const KAYIT_STATUS = ['yakinda', 'acik', 'kapali'];
 export const ROUTE_TYPES = ['metro', 'otogar', 'gar', 'havalimani', 'otobus', 'diger'];
@@ -135,15 +134,9 @@ function validate(c, root) {
     ['hakkinda', (x) => (x.paragraphs || []).length, 'paragraf yok'],
     ['mekan', (x) => str(x.address) || str(x.mapsUrl) || (x.routes || []).length, 'adres/harita/güzergâh bilgisi yok'],
     ['konaklama', (x) => (x.options || []).length || (x.notes || []).length, 'seçenek veya not yok'],
-    ['sponsorlar', (x) => (x.tiers || []).some((t) => (t.sponsors || []).length), 'sponsor yok'],
+    ['sponsorlar', (x) => (x.points || []).length || (x.tiers || []).some((t) => (t.sponsors || []).length), 'bilgi kartı veya sponsor yok'],
     ['sss', (x) => (x.items || []).length, 'soru yok'],
-    ['galeri', (x) => (x.images || []).length, 'görsel yok'],
   ];
-  for (const [i, im] of (c.galeri.images || []).entries()) {
-    publicFile('galeri', im.src, `images[${i}]`);
-    publicFile('galeri', String(im.src || '').replace(/\.webp$/i, '-480.webp'), `images[${i}] küçük sürüm`);
-    if (!(im.width > 0 && im.height > 0)) err('galeri', `images[${i}]: width/height gerekli (scripts/galeri.py doldurur)`);
-  }
   for (const [f, ok, msg] of needs) if (c[f].visible && !ok(c[f])) err(f, `visible:true ama ${msg}`);
   if (!str(c.mekan.name)) err('mekan', '"name" boş olamaz (hero\'da kullanılıyor)');
   if (str(c.mekan.mapsUrl) && !isHttps(c.mekan.mapsUrl)) err('mekan', 'mapsUrl https:// ile başlamalı');
@@ -162,6 +155,10 @@ function validate(c, root) {
     }
   }
 
+  for (const [i, p] of (c.sponsorlar.points || []).entries()) {
+    if (!str(p.title)) err('sponsorlar', `points[${i}]: "title" dolu olmalı`);
+    if (p.icon && !hasIcon(p.icon)) err('sponsorlar', `points[${i}]: "${p.icon}" diye bir ikon yok (build/lib.js > ICONS)`);
+  }
   for (const t of c.sponsorlar.tiers || [])
     for (const sp of t.sponsors || []) {
       if (!str(sp.name)) err('sponsorlar', 'her sponsorun "name" alanı olmalı');

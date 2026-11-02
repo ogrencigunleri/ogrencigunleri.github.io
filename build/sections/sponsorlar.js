@@ -1,4 +1,4 @@
-import { esc, extLink } from '../lib.js';
+import { esc, icon, extLink, instagramUrl } from '../lib.js';
 import { section } from './_section.js';
 
 export const id = 'sponsorlar';
@@ -15,6 +15,19 @@ function logo(sp) {
 
 export function render({ c }) {
   const s = c.sponsorlar;
+  const ig = c.iletisim.instagram;
+  // Logolar gelmeden önce de bölüm açık: stant, ödül ve Instagram bilgisi kartlarda
+  const points = (s.points || [])
+    .map(
+      (p) => `
+      <li class="card sponsor-point" data-reveal data-spotlight>
+        <span class="sponsor-point__icon">${icon(p.icon || 'info')}</span>
+        <h3 class="card__title">${esc(p.title)}</h3>
+        ${p.text ? `<p>${esc(p.text)}</p>` : ''}
+        ${p.instagram && ig ? `<a class="link-arrow sponsor-point__link" href="${instagramUrl(ig)}" ${extLink}>${icon('instagram')}@${esc(ig)}</a>` : ''}
+      </li>`,
+    )
+    .join('');
   const tiers = (s.tiers || [])
     .filter((t) => (t.sponsors || []).length)
     .map(
@@ -26,5 +39,6 @@ export function render({ c }) {
     )
     .join('');
   const lead = s.intro ? `<p>${esc(s.intro)}</p>` : '';
-  return section({ id, title: s.sectionTitle, lead, body: tiers });
+  const body = `${points ? `<ul class="grid grid--3 sponsor-points">${points}</ul>` : ''}${tiers}`;
+  return section({ id, title: s.sectionTitle, eyebrow: s.eyebrow, lead, body });
 }

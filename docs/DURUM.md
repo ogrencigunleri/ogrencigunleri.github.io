@@ -1,8 +1,18 @@
 # Durum
 
-_Son güncelleme: 2026-11-02 (2. oturum)_
+_Son güncelleme: 2026-11-03 (3. oturum)_
 
 ## Yapıldı
+
+### 3. oturum (devam) — Sponsorlar açıldı, galeri kaldırıldı
+
+- **Galeri**: kullanıcı vazgeçti ("boşver"); bölüm, `galeri.json`, şablon, `scripts/galeri.py`,
+  `npm run galeri` ve stilleri tamamen silindi.
+- **Sponsorlar** (`sponsorlar.json`, açık, menüde): isim/logo yok. Üst yazı "Teşekkürler", teşekkür
+  metni + 3 bilgi kartı (`points`): fuaye alanında stantlar, Kahoot ödüllerini sponsorlar sağlıyor
+  (kullanıcının önceki bilgisi), sponsorlar Instagram'dan paylaşılıyor (+ @lhudishekimligi bağlantısı).
+  Yeni `store` ikonu. Logolar gelirse `tiers` doldurulur, kartların altında ızgara olarak çıkar.
+- **Kayıt onayı**: kullanıcıyla seçenekler konuşuluyor (aşağıda "Sıradaki adım").
 
 ### 3. oturum (3 Kasım) — Neden katılmalısın, galeri kabuğu, KVKK metni, paylaş, SSS
 
@@ -15,10 +25,7 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
   başarı ekranında "ekran görüntüsü al" notu. Ulaşım'a otopark notu.
 - **Neden katılmalısın?** (`hakkinda.json`, açık): kullanıcının 5 başlığı (network, sosyalleşmek,
   4 konuşmacı, ödüllü Kahoot, e-sertifika) programdaki bilgilerle yazıldı.
-- **Galeri** (`galeri.json`, gizli): "4. Öğrenci Günleri'nden kareler"; telefonda yana kaydırma,
-  geniş ekranda ızgara. Görseller `kaynak/galeri/` → `npm run galeri` (EXIF silinir, 1600+480 px WebP,
-  galeri.json doldurulur) → `visible: true`.
-- **Sponsorlar** (gizli): kademeler hazır — "Stant sponsorları", "Ödül sponsorları".
+- **Galeri** kabuğu ve **Sponsor** kademeleri hazırlandı (galeri sonra kaldırıldı, sponsorlar açıldı; yukarıda).
 - **KVKK aydınlatma metni** (`kvkk.json`): footer'da açılır; formdaki onay kutusunun altında bağlantı.
   Kullanıcıdan: yalnız yönetim kurulu erişir; veriler e-sertifikalar gönderilince, en geç 30 gün sonra
   (4 Ocak 2027) silinir; başvuru lhu.dishekimleri@lhu.edu.tr. Eklenen: Google'ın yurt dışı sunucuları
@@ -159,14 +166,15 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 4. **Mekân**: harita linki tamam (`maps.app.goo.gl/adDDDg5hZXizAvF78` → kullanıcının işaretlediği nokta
    39.905708, 32.750995; buton "Haritada aç", mekân kartı + her "Varış" kutusu). Varsa otopark / araçla
    geliş bilgisi.
-5. **Galeri görselleri** (4. Öğrenci Günleri); sponsorlar geldikçe logo+ad+link. **GoatCounter kodu**
-   ertelendi (kullanıcı isteyince: goatcounter.com/signup, hesabı kullanıcı açar).
-   Kayıt onay sorgulama sistemi sonra konuşulacak.
+5. **GoatCounter kodu** ertelendi (kullanıcı isteyince: goatcounter.com/signup, hesabı kullanıcı açar).
+   **Kayıt onayı**: hangi yol kurulacağı kullanıcıdan bekleniyor; dekontu kimin, neye bakarak
+   doğrulayacağı (İktisadi İşletme hesap hareketleri) netleşmeli.
 6. **Konaklama** önerileri (şehir dışından gelenler için) → `konaklama.json`.
-7. **Sponsorlar**: isim, logo (SVG/şeffaf PNG), seviye, web sitesi → `sponsorlar.json`.
+7. **Sponsorlar** (isteğe bağlı): sitede de logo istenirse isim, logo (SVG/şeffaf PNG), grup, link →
+   `sponsorlar.json > tiers`. Şu an bölüm logosuz açık.
 8. **SSS** soruları ve cevapları → `sss.json`.
 9. İletişim e-postası / telefon / WhatsApp (isteğe bağlı) → `iletisim.json`.
-10. Etkinliğin kendi logosu varsa (topluluk logosu eklendi); Kahoot ödülleri hakkında yazılacak bir şey var mı?
+10. Etkinliğin kendi logosu varsa (topluluk logosu eklendi).
 
 ## Sıradaki adım
 

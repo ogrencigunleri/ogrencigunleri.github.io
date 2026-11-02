@@ -122,6 +122,8 @@ const ICONS = {
   plane:
     '<path d="M12 2.5c.8 0 1.4.7 1.4 1.5v5.2l7.1 4.1v2l-7.1-2.1v4.6l2.1 1.6v1.6L12 20l-3.5 1v-1.6l2.1-1.6v-4.6L3.5 15.3v-2l7.1-4.1V4c0-.8.6-1.5 1.4-1.5z"/>',
   walk: '<circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 2.5 2.5V21M8.5 11.5 11 8l3 1 2 3.5M11 8l-1 5.5"/>',
+  store:
+    '<path d="M4 9.5 5.6 4.5h12.8L20 9.5"/><path d="M4 9.5a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0 2.67 2.67 0 0 0 5.33 0"/><path d="M5.5 12.2v7.3h13v-7.3M10 19.5v-4.5h4v4.5"/>',
   bed:'<path d="M3.5 18.5v-12M3.5 13.5h17v5M20.5 13.5V11a2.5 2.5 0 0 0-2.5-2.5h-7v5"/><circle cx="7.3" cy="10.5" r="1.8"/>',
   ticket:
     '<path d="M3.5 8.5v-2A1.5 1.5 0 0 1 5 5h14a1.5 1.5 0 0 1 1.5 1.5v2a3.5 3.5 0 0 0 0 7v2A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-2a3.5 3.5 0 0 0 0-7zM14 7v1.5M14 11.2v1.6M14 15.5V17"/>',
@@ -149,6 +151,8 @@ export function shareButton(c, siteUrl, cls = '') {
   return `<button class="share-btn${cls ? ' ' + cls : ''}" type="button" data-share hidden
     data-share-title="${esc(c.ayarlar.fullName)}" data-share-text="${esc(sh.text)}"${siteUrl ? ` data-share-url="${esc(siteUrl)}/"` : ''}>${icon('share')}<span data-share-label>${esc(sh.buttonText)}</span></button>`;
 }
+
+export const hasIcon = (name) => Object.hasOwn(ICONS, name);
 
 export const icon = (name, cls = '') =>
   `<svg class="i${cls ? ' ' + cls : ''}" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;

@@ -15,7 +15,6 @@
     "shots": "node scripts/shots.mjs",
     "og": "node scripts/og.mjs",
     "foto": ".venv\\Scripts\\python -I scripts/portre.py kaynak/konusmacilar public/images/konusmacilar",
-    "galeri": ".venv\\Scripts\\python -I scripts/galeri.py kaynak/galeri public/images/galeri src/content/galeri.json",
     "fonts": "node scripts/fonts.mjs"
   },
   "dependencies": {

@@ -89,7 +89,9 @@ güzergâhın sonundaki otomatik "Varış" kutusu), `mapsUrl` (Google Haritalar 
 
 ## sponsorlar.json
 
-`intro`, `tiers`: `[{ "name": "Ana Sponsor", "sponsors": [{ "name", "logo", "url" }] }]`.
+`eyebrow`, `intro` (teşekkür), `points`: `[{ "icon", "title", "text", "instagram": true }]` (bilgi kartları;
+`instagram: true` karta `iletisim.instagram` bağlantısı ekler, `icon` `build/lib.js > ICONS` adlarından),
+`tiers`: `[{ "name": "Stant sponsorları", "sponsors": [{ "name", "logo", "url" }] }]` (boş grup görünmez).
 Logo: `public/images/sponsorlar/…` (SVG veya şeffaf PNG/WebP).
 
 ## kayit.json
