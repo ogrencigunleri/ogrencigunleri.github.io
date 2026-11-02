@@ -119,6 +119,8 @@ footer/iletisim her zaman var). Sıra `ayarlar.json > sections`.
   `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`
 - Playwright: `playwright-core` + başsız Chromium (`npx playwright-core install --only-shell chromium`).
   Sistemdeki Edge 156 ile playwright-core 1.64 sayfa açamıyor; `channel: 'msedge'` kullanma.
+- Commit mesajını PowerShell'de `-m` ile verme (Türkçe karakter/tırnak bozuluyor, scratchpad yolu da
+  Windows'un uzunluk sınırını aşıyor): mesajı `.git/MSG_TMP`'ye yaz → `git commit -F .git/MSG_TMP` → sil.
 - Lighthouse (bağımlılık değil, tek seferlik): `$env:CHROME_PATH` = ms-playwright altındaki
   `chrome-headless-shell.exe`, sonra `npx -y lighthouse@13.5.0 http://localhost:4173/ --only-categories=performance,accessibility,best-practices,seo`.
 
