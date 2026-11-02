@@ -4,6 +4,7 @@ import { initHeader } from './js/header.js';
 import { initCountdown } from './js/countdown.js';
 import { initProgramNow } from './js/program-now.js';
 import { initSpeakers } from './js/speakers.js';
+import { initRoutes } from './js/routes.js';
 import { startHeroBackground } from './js/hero-bg.js';
 
 const tier = detectMotionTier();
@@ -13,6 +14,7 @@ initHeader();
 initCountdown(tier !== 'none');
 initProgramNow();
 initSpeakers();
+initRoutes();
 
 // Kartlarda imleci izleyen ışık (yalnız fare/trackpad)
 if (finePointer()) {

@@ -27,7 +27,7 @@ export function renderHero({ c, firstSectionId }) {
     <p class="hero__tagline hero-in" style="--i:1">${esc(s.tagline)}</p>
     <ul class="hero__meta hero-in" style="--i:2">
       <li>${icon('calendar')}<span><time datetime="${esc(s.start)}">${esc(s.dateLabel)}</time> · ${startTime}</span></li>
-      <li>${icon('pin')}<span>${esc(c.mekan.name)}, ${esc(c.mekan.city)}</span></li>
+      <li>${icon('pin')}<span>${esc(c.mekan.name)}, ${esc(c.mekan.city)}${c.mekan.visible ? ` <a class="hero__meta-link" href="#mekan">Nasıl gidilir?</a>` : ''}</span></li>
     </ul>
     <div class="countdown hero-in" style="--i:3" data-countdown data-start="${esc(s.start)}" data-end="${esc(s.end)}"
       data-live="${esc(s.countdown.live)}" data-ended="${esc(s.countdown.ended)}">

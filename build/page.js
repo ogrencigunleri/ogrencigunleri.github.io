@@ -42,7 +42,8 @@ function header(ctx, sections) {
   const { c } = ctx;
   const regOpen = isRegistrationOpen(c.kayit);
   const links = sections.map((s) => `<li><a href="#${s.id}">${esc(s.nav)}</a></li>`).join('');
-  const compact = sections.length <= 3;
+  // En fazla 2 link telefonda yan yana sığar; 3+ linkte telefonda menü düğmesi
+  const compact = sections.length <= 2;
   return `
 <a class="skip-link" href="#main">İçeriğe geç</a>
 <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>

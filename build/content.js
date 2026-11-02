@@ -19,6 +19,8 @@ export const CONTENT_FILES = [
 export const SECTION_IDS = ['program', 'hakkinda', 'konusmacilar', 'mekan', 'konaklama', 'sponsorlar', 'kayit', 'sss'];
 export const PROGRAM_TYPES = ['kayit', 'acilis', 'oturum', 'mola', 'yemek', 'kapanis', 'diger'];
 const KAYIT_STATUS = ['yakinda', 'acik', 'kapali'];
+export const ROUTE_TYPES = ['metro', 'otogar', 'gar', 'havalimani', 'otobus', 'diger'];
+const STEP_KINDS = ['step', 'pass', 'stop'];
 
 export function loadContent(root) {
   const dir = path.join(root, 'src/content');
@@ -111,7 +113,7 @@ function validate(c, root) {
   // diğer bölümler: görünürse boş olmasın
   const needs = [
     ['hakkinda', (x) => (x.paragraphs || []).length, 'paragraf yok'],
-    ['mekan', (x) => str(x.address) || str(x.mapsUrl) || (x.transport || []).length, 'adres/harita/ulaşım bilgisi yok'],
+    ['mekan', (x) => str(x.address) || str(x.mapsUrl) || (x.routes || []).length, 'adres/harita/güzergâh bilgisi yok'],
     ['konaklama', (x) => (x.options || []).length || (x.notes || []).length, 'seçenek veya not yok'],
     ['sponsorlar', (x) => (x.tiers || []).some((t) => (t.sponsors || []).length), 'sponsor yok'],
     ['sss', (x) => (x.items || []).length, 'soru yok'],
@@ -119,6 +121,20 @@ function validate(c, root) {
   for (const [f, ok, msg] of needs) if (c[f].visible && !ok(c[f])) err(f, `visible:true ama ${msg}`);
   if (!str(c.mekan.name)) err('mekan', '"name" boş olamaz (hero\'da kullanılıyor)');
   if (str(c.mekan.mapsUrl) && !isHttps(c.mekan.mapsUrl)) err('mekan', 'mapsUrl https:// ile başlamalı');
+  const routeIds = new Set();
+  for (const [i, r] of (c.mekan.routes || []).entries()) {
+    const at = `routes[${i}]`;
+    if (!/^[a-z0-9-]+$/.test(r.id || '')) err('mekan', `${at}: "id" küçük harf/rakam/tire olmalı`);
+    if (routeIds.has(r.id)) err('mekan', `${at}: tekrarlanan id "${r.id}"`);
+    routeIds.add(r.id);
+    if (!ROUTE_TYPES.includes(r.type)) err('mekan', `${at}: type şunlardan biri olmalı: ${ROUTE_TYPES.join(', ')}`);
+    if (!str(r.tab) || !str(r.title)) err('mekan', `${at}: "tab" ve "title" dolu olmalı`);
+    if (!(r.steps || []).length) err('mekan', `${at}: en az bir adım olmalı`);
+    for (const [j, s] of (r.steps || []).entries()) {
+      if (!str(s.title)) err('mekan', `${at}.steps[${j}]: "title" dolu olmalı`);
+      if (s.kind && !STEP_KINDS.includes(s.kind)) err('mekan', `${at}.steps[${j}]: kind şunlardan biri olmalı: ${STEP_KINDS.join(', ')}`);
+    }
+  }
 
   for (const t of c.sponsorlar.tiers || [])
     for (const sp of t.sponsors || []) {

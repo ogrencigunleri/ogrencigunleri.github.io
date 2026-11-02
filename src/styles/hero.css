@@ -158,6 +158,11 @@
   margin-top: 0.05em;
   color: var(--c-turq-400);
 }
+.hero__meta-link {
+  margin-left: 0.2rem;
+  color: var(--c-turq-300);
+  white-space: nowrap;
+}
 
 /* ---------- Geri sayım ---------- */
 .countdown {

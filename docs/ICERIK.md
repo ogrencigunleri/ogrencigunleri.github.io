@@ -62,8 +62,25 @@ Fotoğraf: orijinal `kaynak/konusmacilar/<id>.jpeg` → `npm run foto` → `publ
 
 ## mekan.json
 
-`name`, `city` (hero'da kullanılır), `address`, `mapsUrl` (Google Haritalar paylaşım linki),
-`transport`: `[{ "type": "metro|otobus|arac|diger", "title", "text" }]`, `notes`: metin listesi.
+`name`, `city` (hero, takvim, paylaşım görseli), `campus` + `hall` + `address` (mekân kartı ve her
+güzergâhın sonundaki otomatik "Varış" kutusu), `mapsUrl` (Google Haritalar paylaşım linki; boşsa buton yok),
+`routesTitle` ("Nereden geliyorsun?"), `notes`: metin listesi.
+
+`routes`: sekmeli güzergâhlar (kaynak: kullanıcının "Kongre Ulaşım Rehberi" PDF'i)
+
+```json
+{ "id": "metro", "type": "metro|otogar|gar|havalimani|otobus|diger", "tab": "Sekme adı",
+  "title": "Başlık", "summary": "", "note": "Altta küçük not",
+  "steps": [
+    { "title": "Kutu başlığı", "text": "alt satır", "next": "sonraki kutuya giden okun yazısı" },
+    { "kind": "pass", "title": "6 durak geçilir", "text": "…" },
+    { "title": "…", "lines": ["EGO 339 — açıklama"] },
+    { "kind": "stop", "title": "İniş durağı adı", "text": "…", "next": "Kısa yürüyüş" }
+  ] }
+```
+
+`kind`: `step` (varsayılan), `pass` (kesik çizgili ara kutu), `stop` (turkuaz "İniş durağı").
+`lines` içindeki "X — Y" satırında X kalın yazılır.
 
 ## konaklama.json
 

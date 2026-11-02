@@ -1,10 +1,88 @@
 {
-  "visible": false,
+  "visible": true,
   "sectionTitle": "Mekân ve Ulaşım",
   "name": "Tarım ve Orman Bakanlığı Mehmet Akif Ersoy Kongre Salonu",
   "city": "Ankara",
-  "address": "",
+  "campus": "Tarım ve Orman Bakanlığı yerleşkesi",
+  "hall": "Mehmet Akif Ersoy Kongre Salonu",
+  "address": "Dumlupınar Bulvarı No: 161, Çankaya",
   "mapsUrl": "",
-  "transport": [],
+  "routesTitle": "Nereden geliyorsun?",
+  "routes": [
+    {
+      "id": "metro",
+      "type": "metro",
+      "tab": "Metro",
+      "title": "Metro ile (en kolay yol)",
+      "summary": "M2 Kızılay–Koru hattı · iniş durağı: Tarım Bakanlığı–Danıştay",
+      "steps": [
+        { "title": "Kızılay", "text": "M2 hattında Koru yönündeki trene binin.", "next": "Koru yönüne binin" },
+        { "kind": "pass", "title": "6 durak geçilir", "text": "Necatibey · Milli Kütüphane · Söğütözü · MTA · ODTÜ · Bilkent", "next": "Bilkent'ten sonra" },
+        { "kind": "stop", "title": "Tarım Bakanlığı–Danıştay", "text": "M2 hattı · Bilkent ile Beytepe arası", "next": "Kısa yürüyüş" }
+      ],
+      "note": "Dönüşte son trenin saatini önceden kontrol edin; metro gece yarısı civarında seferlerini bitirir."
+    },
+    {
+      "id": "asti",
+      "type": "otogar",
+      "tab": "AŞTİ (Otogar)",
+      "title": "AŞTİ'den gelenler",
+      "summary": "",
+      "steps": [
+        { "title": "AŞTİ (Otogar)", "text": "Ankaray istasyonuna binin", "next": "Ankaray · Kızılay yönü" },
+        { "title": "Kızılay'da inin", "text": "M2 hattına aktarma yapın", "next": "M2 · Koru yönü" },
+        { "kind": "stop", "title": "Tarım Bakanlığı–Danıştay", "text": "M2 hattı · Bilkent ile Beytepe arası", "next": "Kısa yürüyüş" }
+      ],
+      "note": ""
+    },
+    {
+      "id": "gar",
+      "type": "gar",
+      "tab": "Ankara Gar (YHT)",
+      "title": "Ankara Gar'dan (YHT) gelenler",
+      "summary": "",
+      "steps": [
+        { "title": "Ankara Gar (YHT)", "text": "M4 hattı, Gar istasyonu", "next": "M4 · Kızılay yönü" },
+        { "title": "Kızılay'da inin", "text": "2. durak · M2 hattına aktarma yapın", "next": "M2 · Koru yönü" },
+        { "kind": "stop", "title": "Tarım Bakanlığı–Danıştay", "text": "M2 hattı · Bilkent ile Beytepe arası", "next": "Kısa yürüyüş" }
+      ],
+      "note": ""
+    },
+    {
+      "id": "esenboga",
+      "type": "havalimani",
+      "tab": "Esenboğa",
+      "title": "Esenboğa Havalimanı'ndan gelenler",
+      "summary": "",
+      "steps": [
+        { "title": "Esenboğa Havalimanı", "text": "EGO havalimanı otobüsü durağı", "next": "EGO otobüsü (442*)" },
+        { "title": "AŞTİ (Otogar)", "text": "Ankaray istasyonuna geçin", "next": "Ankaray · Kızılay yönü" },
+        { "title": "Kızılay'da inin", "text": "M2 hattına aktarma yapın", "next": "M2 · Koru yönü" },
+        { "kind": "stop", "title": "Tarım Bakanlığı–Danıştay", "text": "M2 hattı · Bilkent ile Beytepe arası", "next": "Kısa yürüyüş" }
+      ],
+      "note": "* Hat numarası 2024 tarihli bir kaynağa dayanır; güncel hattı EGO Cep uygulamasından kontrol edin."
+    },
+    {
+      "id": "otobus",
+      "type": "otobus",
+      "tab": "Otobüs / dolmuş",
+      "title": "Otobüs veya dolmuşla gelenler",
+      "summary": "",
+      "steps": [
+        { "title": "Kızılay · Ulus · AŞTİ", "text": "Eskişehir Yolu üzerinden gidilir", "next": "Bilkent yönüne gidin" },
+        {
+          "title": "Bilkent yönüne giden araca binin",
+          "lines": [
+            "EGO 339 — Kızılay'dan, Eskişehir Yolu üzerinden",
+            "EGO 419 — AŞTİ'den, Armada–CEPA–Bilkent yoluyla",
+            "Mavi dolmuş — Kızılay-Güvenpark, Ulus-Denizciler veya AŞTİ'den, Bilkent yönü"
+          ],
+          "next": "Durak: Tarım Bakanlığı"
+        },
+        { "kind": "stop", "title": "Tarım Bakanlığı durağı", "text": "Eskişehir Yolu (Dumlupınar Bulvarı) üzerinde", "next": "Kısa yürüyüş" }
+      ],
+      "note": "Hat numaralarını, durak adını ve sefer saatlerini EGO Cep uygulamasından kontrol edin."
+    }
+  ],
   "notes": []
 }

@@ -4,6 +4,21 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 
 ## Yapıldı
 
+### 2. oturum (devam) — Mekân ve Ulaşım bölümü açıldı
+
+- Kaynak: kullanıcının `Masaüstü\Kongre Ulaşım Rehberi.pdf` (5 sayfa akış şeması). `mekan.json` →
+  adres (Dumlupınar Bulvarı No: 161, Çankaya), yerleşke, salon ve 5 güzergâh: Metro, AŞTİ, Ankara Gar
+  (YHT), Esenboğa, otobüs/dolmuş. Her güzergâhın sonundaki "Varış" kutusu mekân bilgisinden üretiliyor.
+- Kullanıcı onayıyla: PDF'in Metro sayfasındaki "Kızılay · Ulus · Sıhhiye · Batıkent · Eryaman · Sincan —
+  hepsi aynı hat, aktarma yok" ifadesi (M1/M3 durakları; yanlış yönlendirme riski) yerine yalnız
+  "Kızılay — M2 hattında Koru yönündeki trene binin."; salon adı her yerde "Kongre Salonu" (PDF'te
+  "Konferans"); harita linki kullanıcı gönderene kadar yok.
+- Tasarım: mekân kartı (masaüstünde yapışkan) + "Nereden geliyorsun?" sekmeleri (WAI-ARIA, ok tuşları;
+  JS yoksa tüm güzergâhlar alt alta) + PDF'teki kutu → tarifli ok → kutu akışı, iniş durağı turkuaz.
+- Hero adres satırına "Nasıl gidilir?" linki. Menü 3 link olunca telefonda açılır menüye geçiyor
+  (≤2 link yan yana); açma/kapama/Esc test edildi.
+- Lighthouse mobil 100/100/100/100, LCP 1.5 s, CLS 0.
+
 ### 2. oturum (devam) — Konuşmacı özgeçmişleri
 
 - 4 özgeçmiş + kurum satırı eklendi (`konusmacilar.json`, `bio` artık paragraf listesi). Kullanıcı
@@ -69,7 +84,8 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 3. Konuşmacılar tamam (fotoğraf + özgeçmiş + kurum). Açık küçük noktalar: Zerrin Işık Tüfekçi metninde
    "Pisa kentindeki Guglielmo Marconi Üniversitesi" geçiyor (üniversite Roma merkezli bilinir; aynen
    bırakıldı, kullanıcıya not edildi). "Eot Klinik" yazımı (EOT?) teyit edilebilir.
-4. **Mekân**: Google Haritalar linki, açık adres, metro/otobüs/araçla ulaşım, otopark → `mekan.json`.
+4. **Mekân**: Google Haritalar paylaşım linki (salon girişi işaretli) → `mekan.json > mapsUrl`
+   ("Haritada aç" butonu çıkar). Varsa otopark / araçla geliş bilgisi.
 5. **Hakkında**: `hakkinda.json`'da yalnızca verilen bilgilerden yazılmış 2 paragraflık taslak var
    (gizli). Onay/düzeltme + varsa "neden katılmalı" maddeleri (ör. sertifika verilecek mi?).
 6. **Konaklama** önerileri (şehir dışından gelenler için) → `konaklama.json`.
@@ -99,6 +115,8 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 - WhatsApp paylaşım önizlemesini önbellekler: `og.jpg` sonradan değişirse eski görsel görünebilir.
 - GitHub Pages ücretsiz planda depo herkese açık olmalı (içerik zaten herkese açık; sorun değil).
 - Sistemdeki Edge 156 Playwright ile uyumsuz; script'ler Playwright'ın kendi Chromium'unu kullanıyor.
+- Ulaşım bilgileri kullanıcının PDF'ine dayanıyor; EGO hat numaraları (442, 339, 419) değişebilir,
+  sitede "EGO Cep'ten kontrol edin" notu var. Etkinlik haftası bir kez gözden geçirilmeli.
 - Orijinal fotoğraflar (`kaynak/`) git'te değil (EXIF/konum riski); yedekleri Masaüstü'ndeki kopyalar.
 - Erhan Dursun'un fotoğrafı göz hizası için 5.6° döndürüldü; omuz eğimi gerçek cihazda göze batarsa
   `MAX_TILT` düşürülebilir.

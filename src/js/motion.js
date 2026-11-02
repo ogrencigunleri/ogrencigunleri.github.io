@@ -26,6 +26,8 @@ export async function initMotion() {
   if (tier === 'full') heroParallax();
   if (tier === 'full' && fine) magnetic();
   ScrollTrigger.refresh();
+  // İçerik yüksekliği değişince (ör. ulaşım sekmesi) tetik noktalarını yeniden hesapla
+  window.addEventListener('content:resize', () => ScrollTrigger.refresh());
 }
 
 async function initLenis() {
