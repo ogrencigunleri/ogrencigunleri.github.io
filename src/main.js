@@ -5,6 +5,7 @@ import { initCountdown } from './js/countdown.js';
 import { initProgramNow } from './js/program-now.js';
 import { initSpeakers } from './js/speakers.js';
 import { initRoutes } from './js/routes.js';
+import { now } from './js/clock.js';
 import { startHeroBackground } from './js/hero-bg.js';
 
 const tier = detectMotionTier();
@@ -16,9 +17,20 @@ initProgramNow();
 initSpeakers();
 initRoutes();
 
+// Son kayıt zamanı geçtiyse formu "Kayıtlar kapandı" kartına çevir, "Kayıt Ol" düğmelerini gizle
+// (sayfa son tarihten önce derlenmiş olsa da). Apps Script de geç gelen kaydı reddeder.
+const regRoot = document.querySelector('[data-closes-at]');
+const regClosed = regRoot && now() >= Date.parse(regRoot.dataset.closesAt);
+if (regClosed) {
+  regRoot.hidden = true;
+  document.querySelector('[data-reg-closed]')?.removeAttribute('hidden');
+  document.querySelector('.reg-deadline')?.setAttribute('hidden', '');
+  for (const el of document.querySelectorAll('[data-reg-cta], [data-reg-bar]')) el.hidden = true;
+}
+
 // Kayıt formu kodu bölüm ekrana yaklaşınca yüklenir
 const regSection = document.getElementById('kayit');
-if (regSection) {
+if (regSection && !regClosed) {
   const loadRegister = () => import('./js/register.js').then((m) => m.initRegister(regSection));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(

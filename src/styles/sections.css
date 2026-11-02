@@ -714,6 +714,57 @@ a.sponsor:hover {
   font-weight: 600;
 }
 
+.pay-card__includes {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-line);
+}
+.pay-card__sub {
+  color: var(--c-text-dim) !important;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pay-card .checklist {
+  font-size: var(--fs-sm);
+}
+.reg-deadline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(240, 195, 90, 0.45);
+  border-radius: var(--r-pill);
+  background: rgba(240, 195, 90, 0.08);
+  color: var(--c-text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.reg-deadline .i {
+  color: var(--c-gold-400);
+}
+.reg-closed {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: var(--s-7) var(--s-5);
+  text-align: center;
+}
+.reg-closed p {
+  color: var(--c-text) !important;
+  font-size: var(--fs-md);
+}
+.reg-closed__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--c-gold-400);
+}
+
 /* Form */
 .register__form-wrap {
   display: grid;
@@ -786,6 +837,11 @@ a.sponsor:hover {
 .field.is-invalid .choice span,
 .dropzone.is-invalid {
   border-color: var(--c-danger);
+}
+.field__hint {
+  color: var(--c-text-muted) !important;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
 }
 .field__error {
   display: flex;
@@ -997,6 +1053,24 @@ a.sponsor:hover {
   font-size: var(--fs-h2);
   line-height: 1.1;
 }
+.reg-success__shot {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 28rem;
+  margin-top: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid rgba(240, 195, 90, 0.45);
+  border-radius: var(--r-md);
+  background: rgba(240, 195, 90, 0.08);
+  color: var(--c-text) !important;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-align: left;
+}
+.reg-success__shot .i {
+  margin-top: 0.1em;
+  color: var(--c-gold-400);
+}
 .reg-success__note {
   max-width: 28rem;
   margin-top: var(--s-2);
@@ -1004,10 +1078,25 @@ a.sponsor:hover {
 
 
 /* ---------- SSS ---------- */
+.faq-groups {
+  display: grid;
+  gap: var(--s-7);
+  max-width: 50rem;
+}
+.faq-group__title {
+  margin-bottom: var(--s-3);
+  color: var(--c-turq-400);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
 .faqs {
   display: grid;
   gap: var(--s-3);
   max-width: 50rem;
+}
+.faq__link {
+  margin-top: var(--s-3);
 }
 .faq {
   border: 1px solid var(--c-line);

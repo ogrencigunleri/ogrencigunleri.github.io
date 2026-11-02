@@ -1,5 +1,98 @@
 {
-  "visible": false,
+  "visible": true,
   "sectionTitle": "Sıkça Sorulan Sorular",
-  "items": []
+  "items": [
+    {
+      "group": "Kayıt ve ödeme",
+      "q": "Nasıl kayıt olurum?",
+      "a": "Kayıt ücretini (700 TL) Kayıt bölümündeki hesaba yatır, ardından formu doldurup dekontunu yükle. Havale açıklamasına adını, soyadını ve üniversiteni yazman yeterli.",
+      "link": { "label": "Kayıt bölümüne git", "href": "#kayit" }
+    },
+    {
+      "group": "Kayıt ve ödeme",
+      "q": "Kayıt ücretine neler dahil?",
+      "a": "Öğle yemeği ile kahve molalarındaki kahve, çay, su ve tatlı-tuzlu ikramlar ücrete dahildir."
+    },
+    {
+      "group": "Kayıt ve ödeme",
+      "q": "Son kayıt tarihi ne zaman?",
+      "a": "Kayıtlar 3 Aralık 2026 günü saat 23.59'da kapanır."
+    },
+    {
+      "group": "Kayıt ve ödeme",
+      "q": "Kaydımın alındığını nasıl anlarım?",
+      "a": "Formu gönderdiğinde ekranda kayıt numaran görünür. E-posta ya da mesajla ayrıca onay gönderilmez; kayıt numaranın ekran görüntüsünü almanı öneririz."
+    },
+    {
+      "group": "Kayıt ve ödeme",
+      "q": "Yanlış dekont yükledim, ne yapmalıyım?",
+      "a": "Instagram hesabımızdan bize yaz.",
+      "link": { "label": "@lhudishekimligi", "href": "https://www.instagram.com/lhudishekimligi/" }
+    },
+    {
+      "group": "Kayıt ve ödeme",
+      "q": "Ücret iadesi alabilir miyim?",
+      "a": "İade talebin için en geç 30 Kasım 2026'ya kadar Instagram hesabımızdan bize yazmalısın.",
+      "link": { "label": "@lhudishekimligi", "href": "https://www.instagram.com/lhudishekimligi/" }
+    },
+    {
+      "group": "Katılım",
+      "q": "Sertifika verilecek mi?",
+      "a": "Evet, katılımcılara e-sertifika verilecek."
+    },
+    {
+      "group": "Katılım",
+      "q": "Başka bir üniversiteden ya da şehir dışından katılabilir miyim?",
+      "a": "Evet. Ankara'daki tüm üniversitelerden ve şehir dışından diş hekimliği öğrencilerini bekliyoruz."
+    },
+    {
+      "group": "Katılım",
+      "q": "Araştırma görevlisi ya da doktora öğrencisiyim, katılabilir miyim?",
+      "a": "Evet. Kayıt formunda sınıf olarak 5'i seç ve üniversite alanına durumunu parantez içinde yaz; örneğin \"Üniversite Adı (Arş. Gör.)\" ya da \"Üniversite Adı (Doktora)\"."
+    },
+    {
+      "group": "Katılım",
+      "q": "Yaka kartımı nereden alırım?",
+      "a": "Kayıt olup dekontunu yükleyen herkes katılımcı listesine yazılır. Yaka kartını kongre günü karşılamada (09.00–09.40) alabilirsin."
+    },
+    {
+      "group": "Katılım",
+      "q": "Geç kalırsam ne olur?",
+      "a": "Görevli arkadaşlarımızdan yardım isteyebilirsin; ancak lütfen geç kalma. Programda belirtilen saatten sonra salona giriş garantisi verilmemektedir."
+    },
+    {
+      "group": "Katılım",
+      "q": "Kahoot yarışmasının ödülleri neler?",
+      "a": "Ödüllerimiz Instagram hesabımızda paylaşılıyor.",
+      "link": { "label": "@lhudishekimligi", "href": "https://www.instagram.com/lhudishekimligi/" }
+    },
+    {
+      "group": "Katılım",
+      "q": "Etkinlikte fotoğraf ya da video çekilecek mi?",
+      "a": "Etkinlikte fotoğraf ve video çekimi yapılabilir. Etkinliğe katılan herkes görüntülerde yer almayı kabul etmiş sayılır."
+    },
+    {
+      "group": "Ulaşım ve konaklama",
+      "q": "Mekâna nasıl giderim?",
+      "a": "Metro, AŞTİ, Ankara Gar, Esenboğa ve otobüs/dolmuş güzergâhlarını Mekân ve Ulaşım bölümünde adım adım bulabilirsin.",
+      "link": { "label": "Ulaşım bölümüne git", "href": "#mekan" }
+    },
+    {
+      "group": "Ulaşım ve konaklama",
+      "q": "Otopark var mı?",
+      "a": "Evet, Tarım ve Orman Bakanlığı yerleşkesinde geniş bir otopark bulunuyor."
+    },
+    {
+      "group": "Ulaşım ve konaklama",
+      "q": "Şehir dışından geliyorum, konaklama önerisi var mı?",
+      "a": "Şehir dışından gelecek katılımcılar için konaklama önerileri Instagram hesabımızda paylaşılıyor.",
+      "link": { "label": "@lhudishekimligi", "href": "https://www.instagram.com/lhudishekimligi/" }
+    },
+    {
+      "group": "İletişim",
+      "q": "Sorularımı kime sorabilirim?",
+      "a": "Instagram hesabımızdan bize yazabilirsin.",
+      "link": { "label": "@lhudishekimligi", "href": "https://www.instagram.com/lhudishekimligi/" }
+    }
+  ]
 }

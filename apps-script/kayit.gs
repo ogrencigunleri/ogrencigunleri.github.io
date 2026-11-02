@@ -23,6 +23,7 @@ const AYAR = {
     'image/heif': 'heif',
   },
   siniflar: ['1', '2', '3', '4', '5'],
+  kapanis: new Date('2026-12-03T23:59:59+03:00'), // son kayıt (sitedeki kayit.json > closesAt ile aynı)
 };
 
 const BASLIKLAR = [
@@ -54,6 +55,7 @@ function doPost(e) {
   }
   // Bal küpü alanı: insanlar görmez, botlar doldurur
   if (veri.website) return cevap({ ok: true, no: '' });
+  if (new Date() > AYAR.kapanis) return cevap({ ok: false, hata: 'Kayıtlar kapandı.' });
 
   const k = {
     ad: temiz(veri.name, 80),

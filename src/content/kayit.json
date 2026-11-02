@@ -7,12 +7,19 @@
   "endpoint": "https://script.google.com/macros/s/AKfycbw8-S_zl23kC07VGnwXqKDaT6tp-UTe9D1fHWH63Jtjlr7QdeaVhxxZsUxkbiTy2-jf/exec",
   "buttonText": "Kayıt Ol",
   "intro": "",
-  "deadline": "",
+  "deadline": "3 Aralık 2026, 23.59",
+  "closesAt": "2026-12-03T23:59:59+03:00",
+  "closedText": "Kayıtlar 3 Aralık 2026 itibarıyla kapandı. Sorun için Instagram hesabımızdan bize yazabilirsin.",
   "fee": "700 TL",
   "payment": {
     "accountName": "Lokman Hekim Üniversitesi İktisadi İşletmesi",
-    "iban": "TR83 0003 2000 0000 0135 3163 37"
+    "iban": "TR83 0003 2000 0000 0135 3163 37",
+    "description": "Ad Soyad – Üniversite"
   },
+  "includes": [
+    "Öğle yemeği",
+    "Kahve molalarında kahve, çay, su ve tatlı-tuzlu ikramlar"
+  ],
   "steps": [
     "Kayıt ücretini aşağıdaki hesaba yatır.",
     "Formu doldur ve dekontunu yükle.",
@@ -20,13 +27,15 @@
   ],
   "form": {
     "grades": ["1", "2", "3", "4", "5"],
-    "consent": "Ad soyad, üniversite, sınıf, telefon, e-posta ve dekont bilgilerimin 5. Öğrenci Günleri kaydı, ödeme kontrolü ve yaka kartı hazırlığı amacıyla Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu tarafından işlenmesini kabul ediyorum.",
+    "universityHint": "Araştırma görevlisi, doktora öğrencisi vb. isen sınıf olarak 5'i seç ve durumunu buraya parantez içinde yaz: Üniversite Adı (Arş. Gör.)",
+    "consent": "Ad soyad, üniversite, sınıf, telefon, e-posta ve dekont bilgilerimin 5. Öğrenci Günleri kaydı, ödeme kontrolü ve yaka kartı hazırlığı amacıyla Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu tarafından işlenmesini kabul ediyorum. Etkinlikte fotoğraf ve video çekimi yapılabileceğini ve görüntülerde yer alabileceğimi kabul ediyorum.",
     "submitText": "Kaydımı gönder",
-    "successTitle": "Kaydın alındı!"
+    "successTitle": "Kaydın alındı!",
+    "successNote": "E-posta ya da mesajla ayrıca onay gönderilmez; kayıt numaranın ekran görüntüsünü al."
   },
-  "includes": [],
   "notes": [
-    "Kayıt olup dekontunu yükleyen herkes katılımcı listesine yazılır. Yaka kartları kongre günü karşılamada verilir."
+    "Kayıt olup dekontunu yükleyen herkes katılımcı listesine yazılır. Yaka kartları kongre günü karşılamada verilir.",
+    "Katılımcılara e-sertifika verilecek."
   ],
-  "refundNote": "İade işlemleri için Instagram hesabımızdan bize yaz:"
+  "refundNote": "İade talebin için en geç 30 Kasım 2026'ya kadar Instagram hesabımızdan bize yaz:"
 }

@@ -9,10 +9,10 @@ export function renderHero({ c, dev, firstSectionId }) {
   const numeral = s.edition.replace(/\D/g, '');
 
   const actions = [
-    regOpen &&
-      `<a class="btn btn--primary btn--lg" href="${esc(reg.href)}"${reg.external ? ` ${extLink}` : ''} data-magnetic><span>${esc(c.kayit.buttonText)}</span>${icon(reg.external ? 'arrow-right' : 'arrow-down', reg.external ? '' : 'i--down')}</a>`,
+    reg.cta &&
+      `<a class="btn btn--primary btn--lg" href="${esc(reg.href)}"${reg.external ? ` ${extLink}` : ''} data-magnetic data-reg-cta><span>${esc(c.kayit.buttonText)}</span>${icon(reg.external ? 'arrow-right' : 'arrow-down', reg.external ? '' : 'i--down')}</a>`,
     c.program.visible &&
-      `<a class="btn ${regOpen ? 'btn--ghost' : 'btn--primary'} btn--lg" href="#program" data-magnetic><span>Programı incele</span>${icon('arrow-down', 'i--down')}</a>`,
+      `<a class="btn ${reg.cta ? 'btn--ghost' : 'btn--primary'} btn--lg" href="#program" data-magnetic><span>Programı incele</span>${icon('arrow-down', 'i--down')}</a>`,
   ].filter(Boolean);
 
   return `

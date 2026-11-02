@@ -44,7 +44,7 @@ function header(ctx, sections) {
   const { c } = ctx;
   const reg = registration(c, ctx.dev);
   // Kayıt açıkken "Kayıt Ol" düğmesi var; aynı yere giden menü linki tekrar etmesin
-  const navSections = reg.show ? sections.filter((s) => s.id !== 'kayit') : sections;
+  const navSections = reg.cta ? sections.filter((s) => s.id !== 'kayit') : sections;
   const links = navSections.map((s) => `<li><a href="#${s.id}">${esc(s.nav)}</a></li>`).join('');
   // En fazla 2 link telefonda yan yana sığar; 3+ linkte telefonda menü düğmesi
   const compact = navSections.length <= 2;
@@ -63,7 +63,7 @@ function header(ctx, sections) {
     ${compact ? '' : `<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span class="sr-only">Menü</span>${icon('menu', 'nav-toggle__open')}${icon('close', 'nav-toggle__close')}</button>`}`
         : ''
     }
-    ${reg.show ? `<a class="btn btn--primary btn--sm site-header__cta" href="${esc(reg.href)}"${reg.external ? ` ${extLink}` : ''}>${esc(c.kayit.buttonText)}</a>` : ''}
+    ${reg.cta ? `<a class="btn btn--primary btn--sm site-header__cta" href="${esc(reg.href)}"${reg.external ? ` ${extLink}` : ''} data-reg-cta>${esc(c.kayit.buttonText)}</a>` : ''}
   </div>
 </header>`;
 }
@@ -99,7 +99,7 @@ function footer({ c }) {
 
 function regBar({ c, dev }) {
   const reg = registration(c, dev);
-  if (!reg.show) return '';
+  if (!reg.cta) return '';
   return `<div class="reg-bar" data-reg-bar><a class="btn btn--primary btn--block" href="${esc(reg.href)}"${reg.external ? ` ${extLink}` : ''}><span>${esc(c.kayit.buttonText)}</span>${icon('arrow-right')}</a></div>`;
 }
 

@@ -53,6 +53,7 @@ const isHttps = (u) => /^https:\/\/\S+$/.test(u || '');
 // Kayıt durumu. mode "form": site içi form (Apps Script ucu), "link": harici form linki.
 // live    → canlıda açık (form için status "acik" + endpoint + fee gerekir)
 // preview → yalnız `npm run dev`te, canlı değilken yerel test ucuyla gösterilir
+// cta     → "Kayıt Ol" düğmeleri gösterilir (açık ve son tarih geçmemiş)
 export function registration(c, dev = false) {
   const k = c.kayit;
   const form = k.mode === 'form';
@@ -60,11 +61,16 @@ export function registration(c, dev = false) {
     ? k.visible && k.status === 'acik' && isHttps(k.endpoint) && filled(k.fee)
     : k.status === 'acik' && isHttps(k.url);
   const preview = dev && form && k.visible && !live;
+  // Son kayıt zamanı geçtiyse (build anında) bölüm "Kayıtlar kapandı" kartını gösterir;
+  // build daha önce yapıldıysa aynı geçişi tarayıcıda src/main.js yapar
+  const closed = form && filled(k.closesAt) && Date.now() >= Date.parse(k.closesAt);
   return {
     form,
     live,
     preview,
+    closed,
     show: live || preview,
+    cta: (live || preview) && !closed,
     href: form ? '#kayit' : k.url,
     external: !form,
     endpoint: live ? k.endpoint : '/__kayit-test',

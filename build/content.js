@@ -117,6 +117,8 @@ function validate(c, root) {
     if (!str(r.payment?.accountName)) err('kayit', 'payment.accountName boş olamaz');
     if (!(r.form?.grades || []).length) err('kayit', 'form.grades boş olamaz');
     if (!str(r.form?.consent)) err('kayit', 'form.consent (KVKK onay metni) boş olamaz');
+    if (str(r.closesAt) && !ISO_OFFSET.test(r.closesAt))
+      err('kayit', 'closesAt "2026-12-03T23:59:59+03:00" biçiminde olmalı');
     if (r.status === 'acik' && !(isHttps(r.endpoint) && str(r.fee)))
       err('kayit', 'status "acik" için endpoint (Apps Script adresi) ve fee (ücret) dolu olmalı');
     if (r.visible && r.status !== 'acik')
@@ -157,8 +159,11 @@ function validate(c, root) {
       if (!str(sp.name)) err('sponsorlar', 'her sponsorun "name" alanı olmalı');
       publicFile('sponsorlar', sp.logo, `${sp.name} logosu`);
     }
-  for (const [i, q] of (c.sss.items || []).entries())
+  for (const [i, q] of (c.sss.items || []).entries()) {
     if (!str(q.q) || !str(q.a)) err('sss', `items[${i}]: "q" ve "a" dolu olmalı`);
+    if (q.link && !(str(q.link.label) && (isHttps(q.link.href) || /^#[a-z0-9-]+$/.test(q.link.href || ''))))
+      err('sss', `items[${i}].link: "label" dolu, "href" https:// ya da #bolum olmalı`);
+  }
 
   // iletişim
   const ig = c.iletisim.instagram;

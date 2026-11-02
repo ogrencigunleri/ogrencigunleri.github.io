@@ -115,6 +115,13 @@ export function initRegister(root) {
     e.preventDefault();
     if (form.dataset.busy) return;
     status.classList.remove('is-error');
+    // Sayfa açıkken son kayıt saati geçtiyse göndermeyi baştan engelle (sunucu da reddeder)
+    const closesAt = Date.parse(root.querySelector('[data-closes-at]')?.dataset.closesAt || '');
+    if (closesAt && Date.now() >= closesAt) {
+      status.textContent = 'Kayıtlar kapandı.';
+      status.classList.add('is-error');
+      return;
+    }
     const errors = validate();
     const first = Object.keys(errors)[0];
     if (first) {

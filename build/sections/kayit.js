@@ -10,12 +10,14 @@ export const isVisible = (ctx) => {
   return k.visible && (k.mode !== 'form' || registration(ctx.c, ctx.dev).show);
 };
 
-const field = ({ name, label, type = 'text', autocomplete, inputmode, placeholder, max }) => `
+const field = ({ name, label, type = 'text', autocomplete, inputmode, placeholder, max, hint }) => `
           <div class="field">
             <label class="field__label" for="kayit-${name}">${esc(label)}</label>
             <input class="field__input" id="kayit-${name}" name="${name}" type="${type}" required
               ${autocomplete ? `autocomplete="${autocomplete}"` : ''} ${inputmode ? `inputmode="${inputmode}"` : ''}
-              ${placeholder ? `placeholder="${esc(placeholder)}"` : ''} maxlength="${max}" aria-describedby="kayit-${name}-hata">
+              ${placeholder ? `placeholder="${esc(placeholder)}"` : ''} maxlength="${max}"
+              aria-describedby="${hint ? `kayit-${name}-ipucu ` : ''}kayit-${name}-hata">
+            ${hint ? `<p class="field__hint" id="kayit-${name}-ipucu">${esc(hint)}</p>` : ''}
             <p class="field__error" id="kayit-${name}-hata" hidden></p>
           </div>`;
 
@@ -37,8 +39,16 @@ function form(ctx, reg) {
       ? `<li>${icon('instagram')}<span>${esc(r.refundNote)} <a href="${instagramUrl(ig)}" ${extLink}>@${esc(ig)}</a></span></li>`
       : '';
 
-  return `
-    <div class="register">
+  const includes = (r.includes || []).map((x) => `<li>${icon('check')}<span>${esc(x)}</span></li>`).join('');
+  const closed = `
+    <div class="card reg-closed" data-reg-closed${reg.closed ? '' : ' hidden'}>
+      ${icon('clock', 'reg-closed__icon')}
+      <p>${esc(r.closedText || 'Kayıtlar kapandı.')}</p>
+      ${ig ? `<a class="link-arrow" href="${instagramUrl(ig)}" ${extLink}>${icon('instagram')}@${esc(ig)}</a>` : ''}
+    </div>`;
+
+  return `${closed}
+    <div class="register" data-reg-root${r.closesAt ? ` data-closes-at="${esc(r.closesAt)}"` : ''}${reg.closed ? ' hidden' : ''}>
       <div class="register__info" data-reveal>
         ${steps ? `<ol class="reg-steps">${steps}</ol>` : ''}
         <div class="card pay-card">
@@ -50,7 +60,9 @@ function form(ctx, reg) {
               <span class="iban" data-iban>${esc(pay.iban)}</span>
               <button class="copy-btn" type="button" data-copy="${esc(pay.iban.replace(/\s/g, ''))}">${icon('copy')}<span data-copy-label>Kopyala</span></button>
             </dd></div>
+            ${pay.description ? `<div><dt>Havale açıklaması</dt><dd>${esc(pay.description)}</dd></div>` : ''}
           </dl>
+          ${includes ? `<div class="pay-card__includes"><p class="pay-card__sub">Ücrete dahil</p><ul class="checklist">${includes}</ul></div>` : ''}
         </div>
         ${notes || refund ? `<ul class="notes reg-notes">${notes}${refund}</ul>` : ''}
       </div>
@@ -65,7 +77,7 @@ function form(ctx, reg) {
           <noscript><p class="reg-form__status is-error">Kayıt formu için tarayıcında JavaScript açık olmalı.</p></noscript>
           <h3 class="reg-form__title">Kayıt formu</h3>
           ${field({ name: 'name', label: 'Ad Soyad', autocomplete: 'name', max: 80 })}
-          ${field({ name: 'university', label: 'Üniversite', autocomplete: 'organization', max: 120 })}
+          ${field({ name: 'university', label: 'Üniversite', autocomplete: 'organization', max: 120, hint: f.universityHint })}
           <fieldset class="field" aria-describedby="kayit-grade-hata">
             <legend class="field__label">Sınıf</legend>
             <div class="choices">${grades}
@@ -105,6 +117,7 @@ function form(ctx, reg) {
           <h3 class="reg-success__title">${esc(f.successTitle)}</h3>
           <p class="reg-success__label">Kayıt numaran</p>
           <p class="reg-success__no" data-reg-no></p>
+          ${f.successNote ? `<p class="reg-success__shot">${icon('alert')}<span>${esc(f.successNote)}</span></p>` : ''}
           ${(r.notes || []).map((n) => `<p class="reg-success__note">${esc(n)}</p>`).join('')}
         </div>
       </div>
@@ -125,7 +138,10 @@ function linkMode(ctx, reg) {
 export function render(ctx) {
   const r = ctx.c.kayit;
   const reg = registration(ctx.c, ctx.dev);
-  const lead = [r.intro && `<p>${esc(r.intro)}</p>`, r.deadline && `<p>${icon('clock')} Son kayıt: ${esc(r.deadline)}</p>`]
+  const lead = [
+    r.intro && `<p>${esc(r.intro)}</p>`,
+    r.deadline && !reg.closed && `<p class="reg-deadline">${icon('clock')}<span>Son kayıt: ${esc(r.deadline)}</span></p>`,
+  ]
     .filter(Boolean)
     .join('');
   const body = reg.form ? form(ctx, reg) : linkMode(ctx, reg);
