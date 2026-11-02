@@ -84,10 +84,9 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 3. Konuşmacılar tamam (fotoğraf + özgeçmiş + kurum). Açık küçük noktalar: Zerrin Işık Tüfekçi metninde
    "Pisa kentindeki Guglielmo Marconi Üniversitesi" geçiyor (üniversite Roma merkezli bilinir; aynen
    bırakıldı, kullanıcıya not edildi). "Eot Klinik" yazımı (EOT?) teyit edilebilir.
-4. **Mekân**: konum linki eklendi (`share.google/ssGJXjKhhtbVHx2An` → Google aramasında "T.C. Tarım ve
-   Orman Bakanlığı" konum kartı; Maps uygulaması değil, salon girişi değil). Buton "Konumu aç".
-   İstenirse Google Maps'ten salon girişi işaretli `maps.app.goo.gl` linkiyle değiştirilebilir.
-   Varsa otopark / araçla geliş bilgisi.
+4. **Mekân**: harita linki tamam (`maps.app.goo.gl/adDDDg5hZXizAvF78` → kullanıcının işaretlediği nokta
+   39.905708, 32.750995; buton "Haritada aç", mekân kartı + her "Varış" kutusu). Varsa otopark / araçla
+   geliş bilgisi.
 5. **Hakkında**: `hakkinda.json`'da yalnızca verilen bilgilerden yazılmış 2 paragraflık taslak var
    (gizli). Onay/düzeltme + varsa "neden katılmalı" maddeleri (ör. sertifika verilecek mi?).
 6. **Konaklama** önerileri (şehir dışından gelenler için) → `konaklama.json`.
