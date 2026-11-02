@@ -11,12 +11,24 @@ export function initHeader() {
     hero.prepend(sentinel);
     new IntersectionObserver(([e]) => header.classList.toggle('is-scrolled', !e.isIntersecting)).observe(sentinel);
 
+    // Mobil kayıt çubuğu: hero'daki düğme geçilince görünür; kayıt bölümündeyken gizlenir
+    // (formun gönder düğmesini örtmesin)
     const regBar = document.querySelector('[data-reg-bar]');
     const actions = hero.querySelector('.hero__actions');
-    if (regBar && actions)
-      new IntersectionObserver(([e]) =>
-        regBar.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.top < 0),
-      ).observe(actions);
+    const regSection = document.getElementById('kayit');
+    if (regBar && actions) {
+      const state = { pastHero: false, inForm: false };
+      const sync = () => regBar.classList.toggle('is-visible', state.pastHero && !state.inForm);
+      new IntersectionObserver(([e]) => {
+        state.pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+        sync();
+      }).observe(actions);
+      if (regSection)
+        new IntersectionObserver(([e]) => {
+          state.inForm = e.isIntersecting;
+          sync();
+        }).observe(regSection);
+    }
   }
 
   const toggle = header.querySelector('[data-nav-toggle]');

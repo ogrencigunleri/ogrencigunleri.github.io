@@ -483,10 +483,16 @@
   padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom));
   background: linear-gradient(180deg, transparent, rgba(5, 12, 29, 0.92) 35%);
   transform: translateY(110%);
-  transition: transform var(--dur-3) var(--ease-out);
+  /* Gizliyken klavye odağı da almasın */
+  visibility: hidden;
+  transition:
+    transform var(--dur-3) var(--ease-out),
+    visibility 0s linear var(--dur-3);
 }
 .reg-bar.is-visible {
   transform: none;
+  visibility: visible;
+  transition-delay: 0s;
 }
 @media (min-width: 860px) {
   .reg-bar {

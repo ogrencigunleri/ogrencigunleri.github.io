@@ -99,9 +99,9 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 
 ## Bekleyen bilgiler (öncelik sırasıyla)
 
-1. **Kayıt ücreti** (tutar; varsa ücrete dahil olanlar, son kayıt tarihi) → `kayit.json > fee`.
+1. Kayıt ücreti tamam: **700 TL** (`kayit.json > fee`). Varsa ücrete dahil olanlar ve son kayıt tarihi.
 2. **Apps Script web uygulaması adresi** → `kayit.json > endpoint` (kullanıcı `docs/KAYIT-KURULUM.md`'yi
-   uygulayacak). İkisi gelince `status: "acik"` yapılır, form canlıya çıkar; ilk gerçek kayıtla e-tablo
+   uygulayacak). Adres gelince `status: "acik"` yapılır, form canlıya çıkar; ilk gerçek kayıtla e-tablo
    ve Drive klasörü kontrol edilir.
 3. Konuşmacılar tamam (fotoğraf + özgeçmiş + kurum). Açık küçük noktalar: Zerrin Işık Tüfekçi metninde
    "Pisa kentindeki Guglielmo Marconi Üniversitesi" geçiyor (üniversite Roma merkezli bilinir; aynen
