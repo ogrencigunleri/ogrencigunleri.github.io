@@ -4,6 +4,20 @@ _Son güncelleme: 2026-11-03 (3. oturum)_
 
 ## Yapıldı
 
+### 3. oturum (devam) — Yayına çıktı: https://ogrencigunleri.github.io/
+
+- GitHub hesabı `ogrencigunleri` (kullanıcı açtı), depo `ogrencigunleri.github.io`, Pages → GitHub Actions.
+  İlk push kullanıcının Terminal panelinden (Git Credential Manager tarayıcı girişi; Claude'un kabuğunda
+  etkileşim kapalı olduğu için oradan açılamadı). Actions ilk çalıştırma başarılı.
+- Canlı kontrol: tüm dosyalar 200, og:image/og:url mutlak, paylaş linki canlı adres, form canlı uca bağlı.
+- Lighthouse canlı (mobil): ilk soğuk ölçümde Perf 57 / **CLS 0,318**; sonraki iki ölçüm 99 / CLS 0.
+  Neden yeniden üretildi: HTML yavaş ve parça parça gelince hero içeriği dikey ortalandığı için önce
+  ekranın ortasında çiziliyor, geri kalanı gelince yukarı kayıyordu (yerel parçalı sunucu testi: 0,29).
+  Ayrıca "Arkadaşına gönder" JS gelince beliriyordu (0,005). Düzeltme: telefonda hero içeriği üstten
+  başlar (`hero.css`, görünüm aynı); paylaş düğmesi baştan görünen WhatsApp linki (`lib.js > shareButton`),
+  JS paylaşım menüsü/kopyalama ekler. Aynı test sonrası: 0,0015.
+- Telefonda yerel ağ önizlemesi: `.claude/launch.json > telefon` (iPhone aynı Wi-Fi'de `http://<IP>:4173`).
+
 ### 3. oturum (devam) — Kayıt onayı: e-tabloda Durum + sitede "Kaydını sorgula"
 
 - Kullanıcı seçimi: **sitede sorgulama** (e-posta yok; SSS'deki "e-posta ile onay gönderilmez" kuralı kaldı).

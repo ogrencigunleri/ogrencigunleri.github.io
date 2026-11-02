@@ -145,12 +145,15 @@ const ICONS = {
   'check-circle': '<circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.2"/>',
 };
 
-// "Arkadaşına gönder" düğmesi (src/js/share.js çalıştırır; JS yoksa gizli kalır)
+// "Arkadaşına gönder": baştan görünen WhatsApp linki (JS'siz de çalışır, sonradan belirip sayfayı
+// kaydırmaz); src/js/share.js varsa telefonun paylaşım menüsünü açar
 export function shareButton(c, siteUrl, cls = '') {
   const sh = c.ayarlar.share;
   if (!sh) return '';
-  return `<button class="share-btn${cls ? ' ' + cls : ''}" type="button" data-share hidden
-    data-share-title="${esc(c.ayarlar.fullName)}" data-share-text="${esc(sh.text)}"${siteUrl ? ` data-share-url="${esc(siteUrl)}/"` : ''}>${icon('share')}<span data-share-label>${esc(sh.buttonText)}</span></button>`;
+  const url = siteUrl ? `${siteUrl}/` : '';
+  const wa = `https://wa.me/?text=${encodeURIComponent(url ? `${sh.text} ${url}` : sh.text)}`;
+  return `<a class="share-btn${cls ? ' ' + cls : ''}" href="${esc(wa)}" ${extLink} data-share
+    data-share-title="${esc(c.ayarlar.fullName)}" data-share-text="${esc(sh.text)}"${url ? ` data-share-url="${esc(url)}"` : ''}>${icon('share')}<span data-share-label>${esc(sh.buttonText)}</span></a>`;
 }
 
 export const hasIcon = (name) => Object.hasOwn(ICONS, name);

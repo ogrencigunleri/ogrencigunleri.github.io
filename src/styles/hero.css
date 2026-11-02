@@ -16,6 +16,13 @@
     radial-gradient(60% 50% at 0% 100%, rgba(47, 128, 245, 0.2), transparent 70%),
     var(--c-navy-900);
 }
+/* Telefonda içerik üstten başlar: yavaş bağlantıda sayfa yarım çizilirse ortalanmış içerik geri kalanı
+   gelince yukarı kayıyordu (CLS ~0,3). Telefonda içerik zaten ekranı dolduruyor, görünüm değişmez. */
+@media (max-width: 767px) {
+  .hero {
+    justify-content: flex-start;
+  }
+}
 .hero__bg {
   position: absolute;
   inset: 0;

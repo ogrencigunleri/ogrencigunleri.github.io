@@ -513,6 +513,7 @@
   color: var(--c-text);
   font-weight: 600;
   font-size: var(--fs-sm);
+  text-decoration: none;
   cursor: pointer;
   transition:
     border-color var(--dur-1),
