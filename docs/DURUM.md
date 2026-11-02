@@ -1,8 +1,29 @@
 # Durum
 
-_Son güncelleme: 2026-11-02 (1. oturum)_
+_Son güncelleme: 2026-11-02 (2. oturum)_
 
 ## Yapıldı
+
+### 2. oturum — Konuşmacılar bölümü açıldı
+
+- 4 konuşmacı fotoğrafı (`kaynak/konusmacilar/<id>.jpeg`, git dışı) `scripts/portre.py` ile işlendi:
+  YuNet yüz tespiti → göz çizgisi yatay, göz–ağız mesafesi ve göz yüksekliği herkeste aynı → rembg ile
+  şeffaf arka plan → `public/images/konusmacilar/<id>.webp` (720×840) + `-360` + `-avatar`. Eşleşme
+  orijinal dosyaların özetiyle (SHA-256) doğrulandı. `npm run foto` hepsini yeniden üretir.
+- Konuşmacılar bölümü açıldı (`visible: true`): fotoğraf, unvan, ad, oturum etiketi + saat, konuşma
+  başlığı (Program'a link). Kurum ve özgeçmiş kullanıcı isteğiyle şimdilik boş. Telefonda yatay kart,
+  640 px+ 2'li, 960 px+ 4'lü dikey kart. Fotoğraf arkasında turkuaz ışıma + kristal kafes deseni.
+- Program'daki konuşmacı avatarları fotoğraflı (halkalı, yüz ortalı).
+- Dar ekranda (≤419 px) 2+ menü linki varsa logo yazısı gizlenir (altıgen kalır).
+- Telefondaki hero ışık bandının sol kenarda bıraktığı keskin dikey çizgi düzeltildi; hareketsiz kafes
+  1x çiziliyor (Lighthouse TBT).
+- `npm run shots` artık her görünür bölümün yakın çekimini de alıyor (`*-bolum-<id>.png`).
+- Taşınırken kopyalanmayan `.git`, `.npmrc`, `node_modules` yeni klasörde tamamlandı; `.claude/launch.json`
+  (önizleme) eklendi.
+- Lighthouse mobil (yerel, 2 ölçüm): Performance 99/100, Erişilebilirlik 100, En iyi uygulamalar 100,
+  SEO 100; LCP 1.2–1.4 s, CLS 0.
+
+### 1. oturum
 
 - Repo iskeleti: Vite 8.3.4 + vanilla JS + GSAP 3.15.0 + Lenis 1.3.27 (sabit sürümler), `CLAUDE.md`,
   içerik şeması (`docs/ICERIK.md`), 10 içerik dosyası (`src/content/*.json`, hepsinde `visible`).
@@ -33,7 +54,8 @@ _Son güncelleme: 2026-11-02 (1. oturum)_
 
 1. **Kayıt formu linki** (+ kayıt açılış tarihi/son tarih) → hero butonu ve Kayıt bölümü.
 2. **Ücret** var mı, varsa tutar(lar), neyi kapsıyor (öğle yemeği, kahve, sertifika?) → `kayit.json`.
-3. **Konuşmacı fotoğrafları** (4 adet) + kısa biyografi + kurum → Konuşmacılar bölümü açılır.
+3. **Konuşmacı özgeçmişleri + kurum/unvan satırı** (4 kişi; fotoğraflar tamam) → `konusmacilar.json`
+   `bio`, `affiliation`. Uzun metinde kartta kısa hâl + "Devamını oku" yapılacak (kısaltma onaya sunulur).
 4. **Mekân**: Google Haritalar linki, açık adres, metro/otobüs/araçla ulaşım, otopark → `mekan.json`.
 5. **Hakkında**: `hakkinda.json`'da yalnızca verilen bilgilerden yazılmış 2 paragraflık taslak var
    (gizli). Onay/düzeltme + varsa "neden katılmalı" maddeleri (ör. sertifika verilecek mi?).
@@ -64,3 +86,6 @@ _Son güncelleme: 2026-11-02 (1. oturum)_
 - WhatsApp paylaşım önizlemesini önbellekler: `og.jpg` sonradan değişirse eski görsel görünebilir.
 - GitHub Pages ücretsiz planda depo herkese açık olmalı (içerik zaten herkese açık; sorun değil).
 - Sistemdeki Edge 156 Playwright ile uyumsuz; script'ler Playwright'ın kendi Chromium'unu kullanıyor.
+- Orijinal fotoğraflar (`kaynak/`) git'te değil (EXIF/konum riski); yedekleri Masaüstü'ndeki kopyalar.
+- Erhan Dursun'un fotoğrafı göz hizası için 5.6° döndürüldü; omuz eğimi gerçek cihazda göze batarsa
+  `MAX_TILT` düşürülebilir.

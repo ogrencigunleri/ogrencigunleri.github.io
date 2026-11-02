@@ -6,3 +6,6 @@ screenshots/
 .DS_Store
 Thumbs.db
 .vite/
+# Portre aracı (Python) ve orijinal fotoğraflar: orijinallerde EXIF/konum bilgisi olabilir, depo herkese açık
+.venv/
+kaynak/

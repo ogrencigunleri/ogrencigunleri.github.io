@@ -55,6 +55,23 @@ yükü gereksiz; HTML build sırasında JSON'dan üretilir, JS yalnızca süsler
 | `npm run shots` | Build'i açıp `screenshots/` altına 390/360 mobil, 1440 masaüstü, reduced-motion ve `?simdi=` görüntüleri alır; konsol hatası/taşma varsa hata verir |
 | `npm run og` | `public/og.jpg` (1200×630), `apple-touch-icon.png`, `favicon-32.png` üretir |
 | `npm run fonts` | Fontları Türkçe alt kümesiyle yeniden indirir (yalnız karakter seti/ağırlık değişirse) |
+| `npm run foto` | `kaynak/konusmacilar/*` portrelerini işler → `public/images/konusmacilar/` (aşağıya bak) |
+
+### Konuşmacı fotoğrafları (`scripts/portre.py`, Python)
+
+- Orijinaller `kaynak/konusmacilar/<konuşmacı-id>.jpeg` (dosya adı = `konusmacilar.json` id'si).
+  `kaynak/` git'e girmez: orijinallerde EXIF/konum olabilir, depo herkese açık.
+- Script: YuNet ile yüz + göz/ağız noktaları → göz çizgisi yataya, göz–ağız mesafesi eşit, gözler aynı
+  yükseklikte → rembg (`isnet-general-use`) ile arka plan şeffaf, kenar renkleri arındırılır →
+  `<id>.webp` (720×840, alt kenarı yumuşak biter) + `<id>-360.webp` (telefon, `srcset` ile seçilir) +
+  `<id>-avatar.webp` (144×144, Program avatarı). Build, `-360`/`-avatar` dosyaları varsa kendiliğinden kullanır.
+  Hizalama sabitleri (`EYE_Y`, `EYE_MOUTH`, `FADE_FROM`) script başında; değişirse **hepsini** yeniden üret.
+- Kurulum (bir kez, proje kökünde; Python 3.11 var): `python -m venv .venv` →
+  `.venv\Scripts\python -m pip install "rembg[cpu]==2.0.86" "opencv-python-headless==5.0.0.93"`.
+  Modeller ilk çalıştırmada iner: rembg `%USERPROFILE%\.rembg\models` (~180 MB), YuNet `%USERPROFILE%\.u2net` (0.2 MB).
+  `.venv/` git'e girmez (uygulama klasör taşırken de kopyalamaz; gerekirse yeniden kur).
+- Tek kişi: `.venv\Scripts\python -I scripts/portre.py kaynak/konusmacilar public/images/konusmacilar --only <id>`.
+- Sonucu mutlaka gözle kontrol et (saç kenarı, omuz kesiği); kart arkasındaki zemin CSS'te (`.speaker__media`).
 
 Test için: adrese `?simdi=2026-12-05T10:30` eklemek o anı (İstanbul saati) simüle eder (geri sayım ve "Şu an").
 

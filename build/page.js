@@ -46,7 +46,7 @@ function header(ctx, sections) {
   return `
 <a class="skip-link" href="#main">İçeriğe geç</a>
 <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
-<header class="site-header${compact ? ' site-header--compact' : ''}" data-header>
+<header class="site-header${compact ? ' site-header--compact' : ''}${sections.length > 1 ? ' site-header--multi' : ''}" data-header>
   <div class="container site-header__inner">
     <a class="brand" href="#top" aria-label="${esc(c.ayarlar.fullName)}, sayfa başı">
       <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 40 44"><path d="M20 2.5 37.5 12.5v19L20 41.5 2.5 31.5v-19z"/></svg><span>${esc(c.ayarlar.edition.replace(/\D/g, ''))}</span></span>

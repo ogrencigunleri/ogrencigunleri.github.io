@@ -168,6 +168,14 @@
   border-radius: 50%;
   object-fit: cover;
 }
+/* Şeffaf portre avatarı: arkada hafif ışıma, çevresinde marka gradyanı halkası */
+.avatar--photo {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(61, 219, 211, 0.35), transparent 70%) padding-box,
+    linear-gradient(var(--c-navy-800), var(--c-navy-800)) padding-box,
+    var(--grad-accent) border-box;
+  border: 1.5px solid transparent;
+}
 .avatar--mono {
   display: grid;
   place-items: center;
@@ -415,6 +423,15 @@
 }
 .nav-toggle[aria-expanded='true'] .nav-toggle__close {
   display: block;
+}
+/* Dar ekranda 2-3 link yan yana sığsın: logo yazısı gizlenir (altıgen kalır), link boşlukları daralır */
+@media (max-width: 419px) {
+  .site-header--compact.site-header--multi .brand__text {
+    display: none;
+  }
+  .site-header--compact .site-nav a {
+    padding: 0 0.65rem;
+  }
 }
 /* 4+ bölüm görünür olduğunda mobilde açılır menü */
 @media (max-width: 859px) {

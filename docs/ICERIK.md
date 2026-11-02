@@ -48,7 +48,8 @@ Maddeler zaman sırasında olmalı, çakışmamalı.
 ```
 
 Program, konuşmacı adını buradan alır (bölüm gizliyken bile). Fotoğraf yokken baş harfler gösterilir.
-Fotoğraf: `public/images/konusmacilar/<id>.webp`, dikey 6:7 (ör. 600×700), ≤ 80 KB.
+Fotoğraf: orijinal `kaynak/konusmacilar/<id>.jpeg` → `npm run foto` → `public/images/konusmacilar/<id>.webp`
+(şeffaf, yüz hizalı; ayrıntı CLAUDE.md). JSON'a yazılan: `"photo": "images/konusmacilar/<id>.webp"`.
 
 ## hakkinda.json
 

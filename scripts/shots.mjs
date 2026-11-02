@@ -61,6 +61,14 @@ for (const r of runs) {
   await page.screenshot({ path: `${OUT}/${r.name}-ilk-ekran.png` });
   await overflowCheck(page, r.name);
   await scrollThrough(page);
+  // Görünür her bölümün yakın çekimi: screenshots/<çalıştırma>-bolum-<id>.png
+  if (r.name !== 'mobil-360')
+    for (const id of await page.$$eval('main > section.section', (els) => els.map((e) => e.id)))
+      await page.locator(`#${id}`).screenshot({
+        path: `${OUT}/${r.name}-bolum-${id}.png`,
+        // Sabit öğeler uzun öğe çekiminde içeriğin üstüne biner; yalnız çekim sırasında gizlenir
+        style: '.site-header,.skip-link,.scroll-progress,.reg-bar{visibility:hidden!important}',
+      });
   await page.evaluate(() => (window.__lenis ? window.__lenis.scrollTo(0, { immediate: true }) : window.scrollTo(0, 0)));
   await page.waitForTimeout(400);
   await page.screenshot({ path: `${OUT}/${r.name}-tam.png`, fullPage: true });

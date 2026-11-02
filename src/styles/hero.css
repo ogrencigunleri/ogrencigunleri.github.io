@@ -41,8 +41,10 @@
   bottom: 0;
   left: 0;
   width: 70%;
-  background: linear-gradient(110deg, transparent 20%, rgba(61, 219, 211, 0.13) 50%, transparent 80%);
-  transform: translate3d(-110%, 0, 0);
+  /* Gradyan yatay (iki kenarı tam saydam); çapraz görünüm skew ile. Çapraz gradyan kutu kenarında
+     sıfıra inmeden kesilip keskin bir dikey çizgi bırakıyordu. */
+  background: linear-gradient(90deg, transparent, rgba(61, 219, 211, 0.13) 50%, transparent);
+  transform: translate3d(-110%, 0, 0) skewX(-14deg);
   opacity: 0;
 }
 .hero--drift .hero__canvas {
@@ -62,10 +64,10 @@
 }
 @keyframes lattice-sweep {
   from {
-    transform: translate3d(-110%, 0, 0);
+    transform: translate3d(-130%, 0, 0) skewX(-14deg);
   }
   to {
-    transform: translate3d(260%, 0, 0);
+    transform: translate3d(260%, 0, 0) skewX(-14deg);
   }
 }
 /* Okunabilirlik perdesi: arka plan ne yaparsa yapsın metnin arkası koyu kalır */

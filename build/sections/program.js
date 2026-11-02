@@ -1,4 +1,4 @@
-import { esc, icon, initials, eventDay, isoAt, trTime, minutesBetween, extLink } from '../lib.js';
+import { esc, icon, initials, eventDay, isoAt, trTime, minutesBetween, extLink, publicPath, avatarPath } from '../lib.js';
 import { googleCalendarUrl } from '../calendar.js';
 import { section } from './_section.js';
 
@@ -10,7 +10,7 @@ const DETAIL_LABEL = { yemek: 'Menü' };
 
 function avatar(sp) {
   if (sp.photo)
-    return `<img class="avatar" src="./${esc(sp.photo.replace(/^\.?\//, ''))}" width="48" height="48" alt="" loading="lazy" decoding="async">`;
+    return `<img class="avatar avatar--photo" src="${esc(publicPath(avatarPath(sp.photo)))}" width="48" height="48" alt="" loading="lazy" decoding="async">`;
   return `<span class="avatar avatar--mono" aria-hidden="true">${esc(initials(sp.name))}</span>`;
 }
 

@@ -33,7 +33,8 @@ export function startHeroBackground(canvas, tier, onSlowDevice) {
     w = canvas.offsetWidth;
     h = canvas.offsetHeight;
     if (!w || !h) return false;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    // Hareketsiz kafes soluk bir arka plan: 1x çizmek yeterli ve tek seferlik çizimi ~2 kat hızlandırır
+    const dpr = animated ? Math.min(window.devicePixelRatio || 1, 1.5) : 1;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

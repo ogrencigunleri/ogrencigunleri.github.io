@@ -1,5 +1,7 @@
 // Build tarafı ortak yardımcılar: kaçış, saat biçimi, ikonlar.
 // Bu klasördeki kod yalnızca Node'da (build/dev sırasında) çalışır, tarayıcıya gitmez.
+import fs from 'node:fs';
+import path from 'node:path';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
@@ -35,6 +37,16 @@ export const splitWords = (text) =>
     .split(' ')
     .map((w) => `<span class="w"><span class="w__i">${w}</span></span>`)
     .join(' ');
+
+// public/ altındaki dosyanın sayfadaki göreli yolu: "images/x.webp" -> "./images/x.webp"
+export const publicPath = (p) => `./${p.replace(/^\.?\//, '')}`;
+
+// Fotoğrafın scripts/portre.py'nin ürettiği bir sürümü (<id>-avatar.webp, <id>-360.webp) varsa onu verir
+export function variantPath(photo, suffix) {
+  const v = photo.replace(/\.webp$/i, `-${suffix}.webp`);
+  return v !== photo && fs.existsSync(path.join(process.cwd(), 'public', v.replace(/^\.?\//, ''))) ? v : null;
+}
+export const avatarPath = (photo) => variantPath(photo, 'avatar') || photo;
 
 export const isRegistrationOpen = (kayit) => kayit.status === 'acik' && /^https:\/\//.test(kayit.url);
 

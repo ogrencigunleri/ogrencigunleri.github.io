@@ -1,11 +1,11 @@
 {
-  "visible": false,
+  "visible": true,
   "sectionTitle": "Konuşmacılar",
   "intro": "",
   "speakers": [
-    { "id": "duygu-tuncer", "title": "Prof. Dr.", "name": "Duygu Tuncer", "affiliation": "", "photo": "", "bio": "", "links": [] },
-    { "id": "zerrin-isik-tufekci", "title": "Dr. Dt.", "name": "Zerrin Işık Tüfekçi", "affiliation": "", "photo": "", "bio": "", "links": [] },
-    { "id": "erhan-dursun", "title": "Prof. Dr.", "name": "Erhan Dursun", "affiliation": "", "photo": "", "bio": "", "links": [] },
-    { "id": "funda-gokce-akbulut", "title": "Uzm. Dt.", "name": "Funda Gökçe Akbulut", "affiliation": "", "photo": "", "bio": "", "links": [] }
+    { "id": "duygu-tuncer", "title": "Prof. Dr.", "name": "Duygu Tuncer", "affiliation": "", "photo": "images/konusmacilar/duygu-tuncer.webp", "bio": "", "links": [] },
+    { "id": "zerrin-isik-tufekci", "title": "Dr. Dt.", "name": "Zerrin Işık Tüfekçi", "affiliation": "", "photo": "images/konusmacilar/zerrin-isik-tufekci.webp", "bio": "", "links": [] },
+    { "id": "erhan-dursun", "title": "Prof. Dr.", "name": "Erhan Dursun", "affiliation": "", "photo": "images/konusmacilar/erhan-dursun.webp", "bio": "", "links": [] },
+    { "id": "funda-gokce-akbulut", "title": "Uzm. Dt.", "name": "Funda Gökçe Akbulut", "affiliation": "", "photo": "images/konusmacilar/funda-gokce-akbulut.webp", "bio": "", "links": [] }
   ]
 }
