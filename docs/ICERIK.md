@@ -63,7 +63,8 @@ Fotoğraf: orijinal `kaynak/konusmacilar/<id>.jpeg` → `npm run foto` → `publ
 ## mekan.json
 
 `name`, `city` (hero, takvim, paylaşım görseli), `campus` + `hall` + `address` (mekân kartı ve her
-güzergâhın sonundaki otomatik "Varış" kutusu), `mapsUrl` (Google Haritalar paylaşım linki; boşsa buton yok),
+güzergâhın sonundaki otomatik "Varış" kutusu), `mapsUrl` (Google Haritalar paylaşım linki; boşsa buton yok) + `mapsLabel` (buton yazısı, varsayılan
+"Haritada aç"; link mekân kartında ve her "Varış" kutusunda),
 `routesTitle` ("Nereden geliyorsun?"), `notes`: metin listesi.
 
 `routes`: sekmeli güzergâhlar (kaynak: kullanıcının "Kongre Ulaşım Rehberi" PDF'i)

@@ -481,6 +481,11 @@ html.has-dialog {
   border: 1.5px solid var(--c-turq-400);
   background: rgba(61, 219, 211, 0.06);
 }
+.route-node__link {
+  min-height: 2.75rem;
+  margin-top: var(--s-2);
+  font-size: var(--fs-sm);
+}
 /* Kutular arasındaki tarifli ok */
 .route-node__next {
   position: relative;

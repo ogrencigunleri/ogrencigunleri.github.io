@@ -13,7 +13,7 @@ function line(text) {
   return rest.length ? `<li><strong>${esc(head)}</strong> ${esc(rest.join(' — '))}</li>` : `<li>${esc(text)}</li>`;
 }
 
-function node({ kind = 'step', label, title, text, lines, extra = [], next }) {
+function node({ kind = 'step', label, title, text, lines, extra = [], link, next }) {
   return `
         <li class="route-node route-node--${kind}">
           <div class="route-node__card">
@@ -22,6 +22,7 @@ function node({ kind = 'step', label, title, text, lines, extra = [], next }) {
             ${text ? `<p class="route-node__text">${esc(text)}</p>` : ''}
             ${lines?.length ? `<ul class="route-node__lines">${lines.map(line).join('')}</ul>` : ''}
             ${extra.map((t) => `<p class="route-node__text">${esc(t)}</p>`).join('')}
+            ${link ? `<a class="link-arrow route-node__link" href="${esc(link.url)}" ${extLink}>${icon('pin')}${esc(link.label)}${icon('external')}</a>` : ''}
           </div>
           ${next ? `<p class="route-node__next">${esc(next)}</p>` : ''}
         </li>`;
@@ -30,8 +31,16 @@ function node({ kind = 'step', label, title, text, lines, extra = [], next }) {
 export function render({ c }) {
   const m = c.mekan;
   const routes = m.routes || [];
+  const mapsLabel = m.mapsLabel || 'Haritada aç';
+  const mapLink = m.mapsUrl ? { url: m.mapsUrl, label: mapsLabel } : null;
   // Her güzergâhın son kutusu: mekân bilgisinden (adres tek yerde durur)
-  const arrival = node({ kind: 'end', label: 'Varış', title: m.campus || m.name, extra: [m.address, m.hall].filter(Boolean) });
+  const arrival = node({
+    kind: 'end',
+    label: 'Varış',
+    title: m.campus || m.name,
+    extra: [m.address, m.hall].filter(Boolean),
+    link: mapLink,
+  });
 
   const tabs = routes
     .map(
@@ -62,7 +71,7 @@ export function render({ c }) {
         <h3 class="venue__name">${esc(m.hall || m.name)}</h3>
         ${m.campus ? `<p class="venue__campus">${esc(m.campus)}</p>` : ''}
         <p class="venue__addr">${esc([m.address, m.city].filter(Boolean).join(', '))}</p>
-        ${m.mapsUrl ? `<a class="btn btn--primary" href="${esc(m.mapsUrl)}" ${extLink} data-magnetic>${icon('map')}<span>Haritada aç</span></a>` : ''}
+        ${m.mapsUrl ? `<a class="btn btn--primary" href="${esc(m.mapsUrl)}" ${extLink} data-magnetic>${icon('map')}<span>${esc(mapsLabel)}</span>${icon('external')}</a>` : ''}
       </div>
       ${
         routes.length
