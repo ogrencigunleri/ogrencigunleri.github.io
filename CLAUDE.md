@@ -51,7 +51,7 @@ yükü gereksiz; HTML build sırasında JSON'dan üretilir, JS yalnızca süsler
 | `npm run dev` | Geliştirme sunucusu (http://localhost:5173). İçerik JSON'u değişince sayfa yenilenir; **`build/` altındaki şablonlar değişince sunucuyu yeniden başlat** (eski şablon önbellekte kalıyor). Tarayıcı paneli için `.claude/launch.json` → `site` |
 | `npm run check` | İçerik doğrulama + gizli bölüm şablonlarını bellekte deneme |
 | `npm run build` | `dist/` üretir (doğrulama hatasında durur) |
-| `npm run preview` | `dist/`'i http://localhost:4173'te sunar |
+| `npm run preview` | `dist/`'i http://localhost:4173'te sunar. Telefonda bakmak için panelde `.claude/launch.json` → `telefon` (`--host`): aynı Wi-Fi'deki iPhone'dan `http://<bilgisayar IP>:4173`. Bu kopyadaki kayıt formu gerçek e-tabloya yazar |
 | `npm run shots` | Build'i açıp `screenshots/` altına 390/360 mobil, 1440 masaüstü, reduced-motion ve `?simdi=` görüntüleri alır; konsol hatası/taşma varsa hata verir |
 | `npm run og` | `public/og.jpg` (1200×630), `apple-touch-icon.png`, `favicon-32.png` üretir |
 | `npm run fonts` | Fontları Türkçe alt kümesiyle yeniden indirir (yalnız karakter seti/ağırlık değişirse) |
