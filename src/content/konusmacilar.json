@@ -3,9 +3,59 @@
   "sectionTitle": "Konuşmacılar",
   "intro": "",
   "speakers": [
-    { "id": "duygu-tuncer", "title": "Prof. Dr.", "name": "Duygu Tuncer", "affiliation": "", "photo": "images/konusmacilar/duygu-tuncer.webp", "bio": "", "links": [] },
-    { "id": "zerrin-isik-tufekci", "title": "Dr. Dt.", "name": "Zerrin Işık Tüfekçi", "affiliation": "", "photo": "images/konusmacilar/zerrin-isik-tufekci.webp", "bio": "", "links": [] },
-    { "id": "erhan-dursun", "title": "Prof. Dr.", "name": "Erhan Dursun", "affiliation": "", "photo": "images/konusmacilar/erhan-dursun.webp", "bio": "", "links": [] },
-    { "id": "funda-gokce-akbulut", "title": "Uzm. Dt.", "name": "Funda Gökçe Akbulut", "affiliation": "", "photo": "images/konusmacilar/funda-gokce-akbulut.webp", "bio": "", "links": [] }
+    {
+      "id": "duygu-tuncer",
+      "title": "Prof. Dr.",
+      "name": "Duygu Tuncer",
+      "affiliation": "Lokman Hekim Üniversitesi Diş Hekimliği Fakültesi",
+      "photo": "images/konusmacilar/duygu-tuncer.webp",
+      "bio": [
+        "Prof. Dr. Duygu Tuncer 1999 yılında Hacettepe Üniversitesi Diş Hekimliği Fakültesi’nde lisans eğitimine başlamış, 2004 yılında bu eğitimi tamamlamıştır. Aynı yıl Hacettepe Üniversitesi Diş Hekimliği Fakültesi Diş Hastalıkları ve Tedavisi Anabilim Dalı’nda doktora eğitimine başlamış ve 2011 yılında tamamlamıştır. Aynı yıl Başkent Üniversitesi Diş Hekimliği Fakültesi’nde çalışmaya başlamıştır. 2016 yılı Nisan döneminde Doçent unvanı almıştır. 2011 – 2017 yılları arasında Başkent Üniversitesi Diş Hekimliği Fakültesi, 2017 – 2020 yılları arasında Ankara Yıldırım Beyazıt Üniversitesi Diş Hekimliği Fakültesi Restoratif Diş Tedavisi Anabilim Dalları’nda görev yapmıştır. 2024 yılı Nisan ayında Lokman Hekim Üniversitesi Diş Hekimliği Fakültesi Restoratif Diş Tedavisi Anabilim Dalı’na Profesör olarak atanmıştır. Halen aynı fakültede akademik çalışmalarına devam etmektedir. Dr. Duygu Tuncer evli ve 3 çocuk annesidir."
+      ],
+      "links": []
+    },
+    {
+      "id": "zerrin-isik-tufekci",
+      "title": "Dr. Dt.",
+      "name": "Zerrin Işık Tüfekçi",
+      "affiliation": "Evrensel Ağız ve Diş Sağlığı Kliniği, Kurucu",
+      "photo": "images/konusmacilar/zerrin-isik-tufekci.webp",
+      "bio": [
+        "Zerrin Işık Tüfekçi, Ankara Üniversitesi Diş Hekimliği Fakültesi’nden 1992 yılında mezun oldu. Ekip çalışmasının önemini ve işe katkısını fark ederek 1995 yılında Evrensel Ağız ve Diş Sağlığı Kliniği’ni kurdu.",
+        "2011’de Almanya’da Aachen Üniversitesi’nde Lazer Mastership programını tamamladı. 2015 yılında Anadolu Üniversitesi’nde Sağlık Kurumları Yönetimi eğitimini tamamladı ve İtalya’nın Pisa kentindeki Guglielmo Marconi Üniversitesi’nden Oral İmplantoloji alanında yüksek lisans derecesi aldı. International Medical College’dan Estetik Diş Hekimliği alanında da eğitim almıştır. Başkent Üniversitesi’nde 2024 yılında genel işletme doktora programını Pazarlama alanında yazdığı tez ile bitirmiştir. Estetik Diş Hekimliği Akademisi Derneği, Türk Oral İmplantoloji Derneği, Osseointegrasyon Derneği ve DEKİD Derneği üyesidir.",
+        "Ayrıca katıldığı Uluslararası Oral İmplantolog Fellow Kongresi, İmplant Cerrahisi için Master Kursu, İnsan Örnekleri Üzerinde Anatomik Diseksiyon ve Greftleme Prosedürleri gibi eğitimlerden birçok sertifika almıştır.",
+        "Bilgilerini başkalarıyla paylaşmak için klinik yönetimi, sağlık turizmi, pazarlama ve hikâye anlatıcılığı konularında eğitimler vermektedir. Evli ve iki çocuk annesidir."
+      ],
+      "links": []
+    },
+    {
+      "id": "erhan-dursun",
+      "title": "Prof. Dr.",
+      "name": "Erhan Dursun",
+      "affiliation": "Eot Klinik Ankara",
+      "photo": "images/konusmacilar/erhan-dursun.webp",
+      "bio": [
+        "Erhan Dursun 1980’de İstanbul’da doğdu. İlk, orta ve lise eğitimini Kocaeli’nde tamamladı. 2004 yılında Hacettepe Üniversitesi Diş Hekimliği Fakültesi’nden mezun oldu.",
+        "2005 yılında aynı üniversitede Periodontoloji Anabilim Dalı’nda doktora eğitimine başladı.",
+        "2010 yılında doktora eğitimini tamamladı, 2013 yılında yardımcı doçent, 2017 yılında doçent unvanı aldı. Prof. Dr. Erhan Dursun özellikle sistemik hastalık-periodontal hastalık ilişkisi, implantoloji, immediyat implant yerleştirme ve yükleme protokolü, ileri sert ve yumuşak doku ogmentasyonu konuları ile ilgilenmektedir.",
+        "Prof. Dr. Erhan Dursun Avrupa Periodontoloji Federasyonu (EFP) ve Türk Periodontoloji Derneği aktif üyesidir.",
+        "Uluslararası tıp ve diş hekimliği dergilerinde yayınlanmış çok sayıda araştırma makalesi bulunmakta ve birçok ulusal-uluslararası konferanslarda davetli konuşmacı olarak yer almaktadır. Yine birçok uluslararası implantoloji ve periodontoloji bilimsel dergilerinde hakem olarak görev yapmaktadır. 2018 yılından itibaren Eot Klinik Ankara’da hasta kabul etmeye başlamıştır.",
+        "Evli ve bir ikiz babasıdır."
+      ],
+      "links": []
+    },
+    {
+      "id": "funda-gokce-akbulut",
+      "title": "Uzm. Dt.",
+      "name": "Funda Gökçe Akbulut",
+      "affiliation": "Ağız, Diş ve Çene Cerrahisi Uzmanı",
+      "photo": "images/konusmacilar/funda-gokce-akbulut.webp",
+      "bio": [
+        "Uzm. Dt. Funda Gökçe Akbulut, 1991 yılında Ankara'da dünyaya gelmiştir. İlköğretim, lise ve üniversite eğitimini Ankara'da tamamlamış; 2009 yılında Ankara Atatürk Anadolu Lisesi'nden, 2014 yılında Ankara Üniversitesi Diş Hekimliği Fakültesi'nden mezun olmuştur.",
+        "2015 yılında yapılan Diş Hekimliğinde Uzmanlık Sınavı (DUS) ile Ankara Üniversitesi Diş Hekimliği Fakültesi Ağız, Diş ve Çene Cerrahisi Anabilim Dalı'na araştırma görevlisi olarak yerleşmiş ve uzmanlık eğitimini 2020 yılında tamamlamıştır.",
+        "2020-2024 yılları arasında T.C. Sağlık Bakanlığı Ankara Bilkent Şehir Hastanesi'nde uzman diş hekimi olarak görev yapmış, 2024-2025 eğitim öğretim döneminde Kapadokya Üniversitesi Diş Hekimliği Fakültesi'nde doktor öğretim üyesi olarak çalışmıştır. Halen Tıpdemy TUS-DUS Çevrimiçi Eğitim Platformu'nda cerrahi dersleri anlatmaktadır."
+      ],
+      "links": []
+    }
   ]
 }

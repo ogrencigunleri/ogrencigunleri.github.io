@@ -44,8 +44,13 @@ Maddeler zaman sırasında olmalı, çakışmamalı.
 
 ```json
 { "id": "duygu-tuncer", "title": "Prof. Dr.", "name": "Duygu Tuncer",
-  "affiliation": "", "photo": "", "bio": "", "links": [{ "label": "", "url": "" }] }
+  "affiliation": "Kurum / unvan satırı", "photo": "images/konusmacilar/duygu-tuncer.webp",
+  "bio": ["1. paragraf", "2. paragraf"], "links": [{ "label": "", "url": "" }] }
 ```
+
+`bio`: tek metin ya da paragraf listesi. 260 karakteri aşarsa kartta 4 satıra kısalır, tamamı
+"Devamını oku" penceresinde görünür (`src/js/speakers.js`). Metin kullanıcının gönderdiği gibidir;
+yalnızca onay alınan yazım düzeltmeleri yapılır.
 
 Program, konuşmacı adını buradan alır (bölüm gizliyken bile). Fotoğraf yokken baş harfler gösterilir.
 Fotoğraf: orijinal `kaynak/konusmacilar/<id>.jpeg` → `npm run foto` → `public/images/konusmacilar/<id>.webp`

@@ -77,6 +77,9 @@ function validate(c, root) {
     if (ids.has(sp.id)) err('konusmacilar', `tekrarlanan id: ${sp.id}`);
     ids.add(sp.id);
     publicFile('konusmacilar', sp.photo, `${sp.id} fotoğrafı`);
+    const bio = sp.bio ?? '';
+    if (!(typeof bio === 'string' || (Array.isArray(bio) && bio.every(str))))
+      err('konusmacilar', `${sp.id}: "bio" metin ya da dolu paragraflardan oluşan bir liste olmalı`);
   }
   if (k.visible && !(k.speakers || []).length) err('konusmacilar', 'visible:true ama konuşmacı yok');
 

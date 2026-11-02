@@ -4,6 +4,18 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 
 ## Yapıldı
 
+### 2. oturum (devam) — Konuşmacı özgeçmişleri
+
+- 4 özgeçmiş + kurum satırı eklendi (`konusmacilar.json`, `bio` artık paragraf listesi). Kullanıcı
+  onayıyla: Erhan Dursun her yerde "Prof. Dr." (metindeki "Doç. Dr." ifadeleri dahil); Duygu Tuncer
+  metnindeki eksik anabilim dalı "Restoratif Diş Tedavisi"; yazım düzeltmeleri (Heklimliği, Prof.Dr.,
+  ünvan→unvan, ` işaretleri, kesme işaretleri, çift boşluk). Kurum satırları metinlerden çıkarıldı ve onaylandı.
+- Kartta özgeçmiş 4 satıra kısalıp soluklaşır; "Devamını oku" fotoğraflı özgeçmiş penceresi açar
+  (masaüstünde ortada, telefonda alttan panel; Esc/dış tıklama ile kapanır, odak düğmeye döner,
+  Lenis durur). JS ya da `<dialog>` desteği yoksa metnin tamamı kartta görünür.
+- Doğrulama: pencere iki ekranda açma/kapama testi, konsol hatası yok; Lighthouse mobil 100/100/100/100,
+  LCP 1.5 s, CLS 0.
+
 ### 2. oturum — Konuşmacılar bölümü açıldı
 
 - 4 konuşmacı fotoğrafı (`kaynak/konusmacilar/<id>.jpeg`, git dışı) `scripts/portre.py` ile işlendi:
@@ -54,8 +66,9 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 
 1. **Kayıt formu linki** (+ kayıt açılış tarihi/son tarih) → hero butonu ve Kayıt bölümü.
 2. **Ücret** var mı, varsa tutar(lar), neyi kapsıyor (öğle yemeği, kahve, sertifika?) → `kayit.json`.
-3. **Konuşmacı özgeçmişleri + kurum/unvan satırı** (4 kişi; fotoğraflar tamam) → `konusmacilar.json`
-   `bio`, `affiliation`. Uzun metinde kartta kısa hâl + "Devamını oku" yapılacak (kısaltma onaya sunulur).
+3. Konuşmacılar tamam (fotoğraf + özgeçmiş + kurum). Açık küçük noktalar: Zerrin Işık Tüfekçi metninde
+   "Pisa kentindeki Guglielmo Marconi Üniversitesi" geçiyor (üniversite Roma merkezli bilinir; aynen
+   bırakıldı, kullanıcıya not edildi). "Eot Klinik" yazımı (EOT?) teyit edilebilir.
 4. **Mekân**: Google Haritalar linki, açık adres, metro/otobüs/araçla ulaşım, otopark → `mekan.json`.
 5. **Hakkında**: `hakkinda.json`'da yalnızca verilen bilgilerden yazılmış 2 paragraflık taslak var
    (gizli). Onay/düzeltme + varsa "neden katılmalı" maddeleri (ör. sertifika verilecek mi?).

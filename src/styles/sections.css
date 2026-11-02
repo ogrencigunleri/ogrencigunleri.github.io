@@ -24,7 +24,12 @@
 }
 .speaker {
   display: flex;
+  flex-direction: column;
   padding: 0;
+}
+/* Telefonda fotoğraf solda, bilgiler sağda; özgeçmiş altta tam genişlik */
+.speaker__top {
+  display: flex;
 }
 /* Şeffaf portrenin arkasındaki sahne: başın arkasında turkuaz ışıma + ince kristal kafes */
 .speaker__media {
@@ -69,26 +74,190 @@
   font-size: 2.5rem;
   color: rgba(138, 240, 234, 0.6);
 }
-.speaker__body {
+.speaker__head {
   display: grid;
   align-content: start;
   gap: var(--s-2);
   min-width: 0;
-  padding: var(--s-4) var(--s-4) var(--s-5);
+  padding: var(--s-4);
+}
+.speaker__bio {
+  padding: 0 var(--s-4);
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+.speaker__bio p + p {
+  margin-top: var(--s-3);
+}
+/* JS varken uzun özgeçmiş 4 satıra kısalır ve soluklaşarak biter; tamamı pencerede */
+.js .speaker__bio--clamp {
+  max-height: calc(1.6em * 4);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent);
+  mask-image: linear-gradient(180deg, #000 45%, transparent);
+}
+.speaker__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  margin-top: auto;
+  padding: var(--s-2) var(--s-4) var(--s-4);
+}
+.speaker > :last-child:not(.speaker__foot) {
+  padding-bottom: var(--s-5);
+}
+.speaker__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-turq-300);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.speaker__more .i {
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.speaker__more:hover .i {
+  transform: translateX(3px);
 }
 /* Geniş ekranda dikey kart: fotoğraf üstte */
 @media (min-width: 640px) {
-  .speaker {
+  .speaker__top {
     flex-direction: column;
   }
   .speaker__media {
     width: 100%;
   }
-  .speaker__body {
-    padding: var(--s-5);
+  .speaker__head {
+    padding: var(--s-5) var(--s-5) var(--s-3);
+  }
+  .speaker__bio {
+    padding-inline: var(--s-5);
+  }
+  .speaker__foot {
+    padding: var(--s-2) var(--s-5) var(--s-4);
   }
   .speaker__mono {
     font-size: 3.5rem;
+  }
+}
+
+/* ---------- Özgeçmiş penceresi (dialog) ---------- */
+html.has-dialog {
+  overflow: hidden;
+}
+.bio-dialog {
+  width: min(44rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: min(88vh, 52rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-text);
+  overflow: visible;
+}
+.bio-dialog::backdrop {
+  background: rgba(3, 8, 20, 0.75);
+}
+.bio-dialog[open] {
+  animation: dialog-in var(--dur-3) var(--ease-out);
+}
+.bio-dialog[open]::backdrop {
+  animation: backdrop-in var(--dur-2) ease-out;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+.bio-dialog__panel {
+  position: relative;
+  max-height: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-lg);
+  background: #0c1d41;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+}
+/* Kaydırırken üstte kalır; negatif alt boşlukla içeriği aşağı itmez (float metni daraltıyordu) */
+.bio-dialog__close {
+  position: sticky;
+  top: var(--s-3);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: var(--s-3) var(--s-3) calc(-2.75rem - var(--s-3)) auto;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 50%;
+  background: rgba(12, 29, 65, 0.9);
+  cursor: pointer;
+}
+.bio-dialog__close:hover {
+  border-color: var(--c-turq-400);
+}
+.bio-dialog__body {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5) var(--s-6);
+}
+.bio-dialog .speaker__top {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--s-4);
+  padding-right: 2.5rem; /* kapat düğmesine yer */
+}
+.bio-dialog .speaker__media {
+  width: 7.5rem;
+  border-radius: var(--r-md);
+}
+.bio-dialog .speaker__head {
+  padding: 0;
+}
+.bio-dialog .speaker__bio {
+  padding: 0;
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+}
+/* Telefonda alttan açılan panel */
+@media (max-width: 639px) {
+  .bio-dialog {
+    width: 100%;
+    max-height: 90vh;
+    margin: auto 0 0;
+  }
+  .bio-dialog__panel {
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bio-dialog[open] {
+    animation-name: sheet-in;
+  }
+  .bio-dialog .speaker__media {
+    width: 6rem;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
   }
 }
 .speaker__title {
@@ -100,9 +269,10 @@
   font-size: var(--fs-lg);
   line-height: 1.25;
 }
-.speaker__aff,
-.speaker__bio {
+.speaker__aff {
+  color: var(--c-text-muted);
   font-size: var(--fs-sm);
+  line-height: 1.45;
 }
 .speaker__talk a {
   display: grid;
