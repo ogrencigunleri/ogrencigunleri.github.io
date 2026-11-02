@@ -1,5 +1,5 @@
 // İçerikten sayfanın <head> ve <body> HTML'ini üretir.
-import { esc, icon, iconSprite, instagramUrl, extLink, registration } from './lib.js';
+import { esc, icon, iconSprite, instagramUrl, extLink, registration, publicPath } from './lib.js';
 import { renderHero } from './sections/hero.js';
 import * as program from './sections/program.js';
 import * as hakkinda from './sections/hakkinda.js';
@@ -81,9 +81,12 @@ function footer({ c }) {
 <footer class="site-footer" id="iletisim">
   <div class="container site-footer__inner">
     <div class="site-footer__brand">
-      <p class="site-footer__event">${esc(s.fullName)}</p>
-      <p class="site-footer__org">${esc(s.organizer.name)}</p>
-      ${i.visible && i.note ? `<p class="site-footer__note">${esc(i.note)}</p>` : ''}
+      ${s.organizer.logo ? `<img class="site-footer__logo" src="${esc(publicPath(s.organizer.logo))}" width="72" height="72" alt="${esc(s.organizer.name)} logosu" loading="lazy" decoding="async">` : ''}
+      <div>
+        <p class="site-footer__event">${esc(s.fullName)}</p>
+        <p class="site-footer__org">${esc(s.organizer.name)}</p>
+        ${i.visible && i.note ? `<p class="site-footer__note">${esc(i.note)}</p>` : ''}
+      </div>
     </div>
     ${contacts.length ? `<ul class="site-footer__contacts" aria-label="İletişim">${contacts.join('')}</ul>` : ''}
   </div>
@@ -144,6 +147,7 @@ export function renderHead({ c, siteUrl }) {
       '@type': 'Organization',
       name: s.organizer.name,
       ...(c.iletisim.instagram ? { url: instagramUrl(c.iletisim.instagram) } : {}),
+      ...(siteUrl && s.organizer.logo ? { logo: abs(publicPath(s.organizer.logo).slice(2)) } : {}),
     },
     ...(siteUrl ? { url: `${siteUrl}/`, image: [ogImage] } : {}),
   };

@@ -4,6 +4,17 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 
 ## Yapıldı
 
+### 2. oturum (devam) — Topluluk logosu, resmi ad
+
+- Logo (`kaynak/logo/topluluk.webp`, git dışı) `scripts/logo.py` ile işlendi: mavi halkadan çember bulundu,
+  dışı şeffaf → `public/images/logo/topluluk.webp` (256 px) + `topluluk-512.png`. `ayarlar.json >
+  organizer.logo`. Eklendiği yerler: hero "… sunar" satırı (altın noktanın yerine), footer, Event JSON-LD
+  organizer.logo, paylaşım görseli (`npm run og` yeniden üretildi). Üst çubuk "5" işareti ve favicon
+  etkinliğin kendi işareti olarak kaldı.
+- Kullanıcı onayıyla topluluk adı her yerde logodaki resmi ad: **Lokman Hekim Üniversitesi Diş Hekimleri
+  Topluluğu** (hero, footer, KVKK onay metni, Hakkında taslağı, OG, dokümanlar, git yazar adı).
+- Lighthouse mobil 99/100/100/100.
+
 ### 2. oturum (devam) — Kayıt arka ucu kuruldu, form açık (`status: "acik"`)
 
 - Kullanıcı isteğiyle kurulum tarayıcı panelinden yapıldı (giriş ve iki izin adımını kullanıcı yaptı):
@@ -130,7 +141,7 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 7. **Sponsorlar**: isim, logo (SVG/şeffaf PNG), seviye, web sitesi → `sponsorlar.json`.
 8. **SSS** soruları ve cevapları → `sss.json`.
 9. İletişim e-postası / telefon / WhatsApp (isteğe bağlı) → `iletisim.json`.
-10. Logo (gelince metin logonun yerine), Kahoot ödülleri hakkında yazılacak bir şey var mı?
+10. Etkinliğin kendi logosu varsa (topluluk logosu eklendi); Kahoot ödülleri hakkında yazılacak bir şey var mı?
 
 ## Sıradaki adım
 

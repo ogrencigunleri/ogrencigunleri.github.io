@@ -66,6 +66,7 @@ function validate(c, root) {
   for (const k of ['fullName', 'edition', 'eventName', 'tagline', 'description', 'dateLabel'])
     if (!str(s[k])) err('ayarlar', `"${k}" boş olamaz`);
   if (!str(s.organizer?.name)) err('ayarlar', 'organizer.name boş olamaz');
+  publicFile('ayarlar', s.organizer?.logo, 'organizer.logo');
   if (!Array.isArray(s.sections)) err('ayarlar', '"sections" bir liste olmalı');
   else
     for (const id of s.sections)

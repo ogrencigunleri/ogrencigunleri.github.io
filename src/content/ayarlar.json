@@ -10,14 +10,15 @@
   "timezone": "Europe/Istanbul",
   "dateLabel": "5 Aralık 2026, Cumartesi",
   "organizer": {
-    "name": "Lokman Hekim Diş Hekimleri Topluluğu",
+    "name": "Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu",
     "since": 2019,
-    "pastEditions": 4
+    "pastEditions": 4,
+    "logo": "images/logo/topluluk.webp"
   },
   "siteUrl": "",
   "sections": ["program", "hakkinda", "konusmacilar", "mekan", "konaklama", "sponsorlar", "kayit", "sss"],
   "hero": {
-    "presenter": "Lokman Hekim Diş Hekimleri Topluluğu sunar",
+    "presenter": "Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu sunar",
     "registrationPendingNote": "Kayıt duyurusu için Instagram'da takipte kal:"
   },
   "countdown": {

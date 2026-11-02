@@ -14,6 +14,11 @@ const s = c.ayarlar;
 const font = (file) => `data:font/woff2;base64,${fs.readFileSync(pub(`fonts/${file}`)).toString('base64')}`;
 const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const favicon = fs.readFileSync(pub('favicon.svg'), 'utf8');
+// Düzenleyen satırında topluluk logosu (yoksa etkinliğin "5" işareti)
+const logoFile = s.organizer.logo && pub(s.organizer.logo.replace(/^\.?\//, ''));
+const orgMark = logoFile
+  ? `<img src="data:image/${path.extname(logoFile).slice(1)};base64,${fs.readFileSync(logoFile).toString('base64')}" alt="">`
+  : favicon;
 
 const css = `
 @font-face{font-family:M;font-weight:800;src:url(${font('montserrat-800.woff2')})}
@@ -28,6 +33,7 @@ canvas{position:absolute;inset:0}
 .wrap{position:absolute;inset:0;padding:64px 72px;display:flex;flex-direction:column}
 .org{display:flex;align-items:center;gap:16px;font-weight:600;font-size:24px;color:#a7b7d2}
 .org svg{width:52px;height:52px}
+.org img{width:64px;height:64px;border-radius:50%}
 h1{margin-top:auto;font:800 118px/0.98 M;letter-spacing:-0.035em}
 h1 span{background:linear-gradient(100deg,#8af0ea,#3ddbd3 40%,#5aa6ff);-webkit-background-clip:text;color:transparent}
 .tag{margin-top:18px;font-size:30px;color:#c7d3e6}
@@ -50,7 +56,7 @@ x.fillStyle='#8af0ea';for(const p of P)if(p[2]>.25){x.globalAlpha=Math.min(1,p[2
 const ogHtml = `<!doctype html><html lang="tr"><meta charset="utf-8"><style>${css}</style>
 <div class="bg"></div><canvas></canvas><div class="num">${esc(s.edition.replace(/\D/g, ''))}</div><div class="shade"></div>
 <div class="wrap">
-  <div class="org">${favicon}${esc(s.organizer.name)}</div>
+  <div class="org">${orgMark}${esc(s.organizer.name)}</div>
   <h1><span>${esc(s.edition)}</span> ${esc(s.eventName)}</h1>
   <p class="tag">${esc(s.tagline)}</p>
   <div class="meta">

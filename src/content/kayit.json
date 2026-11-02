@@ -20,7 +20,7 @@
   ],
   "form": {
     "grades": ["1", "2", "3", "4", "5"],
-    "consent": "Ad soyad, üniversite, sınıf, telefon, e-posta ve dekont bilgilerimin 5. Öğrenci Günleri kaydı, ödeme kontrolü ve yaka kartı hazırlığı amacıyla Lokman Hekim Diş Hekimleri Topluluğu tarafından işlenmesini kabul ediyorum.",
+    "consent": "Ad soyad, üniversite, sınıf, telefon, e-posta ve dekont bilgilerimin 5. Öğrenci Günleri kaydı, ödeme kontrolü ve yaka kartı hazırlığı amacıyla Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu tarafından işlenmesini kabul ediyorum.",
     "submitText": "Kaydımı gönder",
     "successTitle": "Kaydın alındı!"
   },

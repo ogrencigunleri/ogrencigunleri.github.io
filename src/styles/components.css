@@ -513,6 +513,17 @@
   justify-content: space-between;
   gap: var(--s-6);
 }
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+.site-footer__logo {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex: none;
+  border-radius: 50%;
+}
 .site-footer__event {
   font-family: var(--font-head);
   font-weight: 800;

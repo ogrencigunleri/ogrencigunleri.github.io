@@ -114,6 +114,14 @@
   font-weight: 600;
   line-height: 1.35;
 }
+/* Düzenleyen topluluğun yuvarlak logosu */
+.hero__org-logo {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  margin-left: -0.35rem;
+  border-radius: 50%;
+}
 .hero__spark {
   width: 0.5rem;
   height: 0.5rem;

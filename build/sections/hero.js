@@ -1,4 +1,4 @@
-import { esc, icon, instagramUrl, extLink, registration, trTime } from '../lib.js';
+import { esc, icon, instagramUrl, extLink, registration, trTime, publicPath } from '../lib.js';
 
 export function renderHero({ c, dev, firstSectionId }) {
   const s = c.ayarlar;
@@ -23,7 +23,11 @@ export function renderHero({ c, dev, firstSectionId }) {
     <div class="hero__numeral">${esc(numeral)}</div>
   </div>
   <div class="container hero__inner" data-hero-content>
-    <p class="hero__presenter hero-in" style="--i:0"><span class="hero__spark" aria-hidden="true"></span>${esc(s.hero.presenter)}</p>
+    <p class="hero__presenter hero-in" style="--i:0">${
+      s.organizer.logo
+        ? `<img class="hero__org-logo" src="${esc(publicPath(s.organizer.logo))}" width="32" height="32" alt="" decoding="async">`
+        : '<span class="hero__spark" aria-hidden="true"></span>'
+    }${esc(s.hero.presenter)}</p>
     <h1 class="hero__title" id="hero-title"><span class="hero__edition">${esc(s.edition)}</span> ${esc(s.eventName)}</h1>
     <p class="hero__tagline hero-in" style="--i:1">${esc(s.tagline)}</p>
     <ul class="hero__meta hero-in" style="--i:2">

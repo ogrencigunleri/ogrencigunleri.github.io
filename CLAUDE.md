@@ -1,6 +1,6 @@
 # 5. Öğrenci Günleri — tanıtım ve kayıt sitesi
 
-Lokman Hekim Diş Hekimleri Topluluğu'nun (2019'dan beri, Instagram @lhudishekimligi) diş hekimliği
+Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu'nun (2019'dan beri, Instagram @lhudishekimligi) diş hekimliği
 öğrencilerine yönelik kongresi. **5 Aralık 2026 Cumartesi, Ankara, Tarım ve Orman Bakanlığı Mehmet Akif
 Ersoy Kongre Salonu.** Ziyaretçiler çoğunlukla Instagram story/bio linkinden, telefonla (uygulama içi
 tarayıcı dahil) gelir. Dil Türkçe; ton genç ve enerjik ama güvenilir. Bütçe 0 TL: ücretli servis/API yok,

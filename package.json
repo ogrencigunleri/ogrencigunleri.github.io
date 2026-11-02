@@ -2,7 +2,7 @@
   "name": "ogrenci-gunleri",
   "private": true,
   "version": "0.1.0",
-  "description": "5. Öğrenci Günleri — Lokman Hekim Diş Hekimleri Topluluğu kongre sitesi",
+  "description": "5. Öğrenci Günleri — Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu kongre sitesi",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"

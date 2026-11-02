@@ -1,6 +1,6 @@
 # 5. Öğrenci Günleri
 
-Lokman Hekim Diş Hekimleri Topluluğu — 5 Aralık 2026, Ankara. Tanıtım ve kayıt sitesi.
+Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu — 5 Aralık 2026, Ankara. Tanıtım ve kayıt sitesi.
 
 - İçerik: `src/content/*.json` (şema: [docs/ICERIK.md](docs/ICERIK.md))
 - Proje kuralları ve komutlar: [CLAUDE.md](CLAUDE.md)
