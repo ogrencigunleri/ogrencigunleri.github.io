@@ -15,7 +15,7 @@
     "pastEditions": 4,
     "logo": "images/logo/topluluk.webp"
   },
-  "siteUrl": "",
+  "siteUrl": "https://ogrencigunleri.github.io",
   "sections": ["program", "hakkinda", "konusmacilar", "mekan", "konaklama", "sponsorlar", "kayit", "sss"],
   "hero": {
     "presenter": "Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu sunar",

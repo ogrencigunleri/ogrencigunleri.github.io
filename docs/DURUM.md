@@ -195,18 +195,19 @@ _Son güncelleme: 2026-11-03 (3. oturum)_
 ## Sıradaki adım
 
 1. Proje klasörü: `Masaüstü\ogrenci-gunleri-site` (2026-11-02'de geçici oturum klasöründen taşındı).
-2. Kullanıcı GitHub hesabı + boş depo açıp Pages kaynağını "GitHub Actions" yapacak; depo adresi gelince
-   `git remote add origin …` + `git push -u origin main` (ilk push'ta tarayıcıda GitHub girişi açılır).
-   Commit yazarı şimdilik depoya özel "Lokman Hekim Diş Hekimleri Topluluğu <ogrenci-gunleri@localhost>";
-   hesap açılınca `git config user.email <id>+<kullanici>@users.noreply.github.com` yapılmalı.
+2. **Yayın (3 Kasım)**: GitHub hesabı `ogrencigunleri` (topluluk e-postasıyla, kullanıcı açtı), depo
+   `ogrencigunleri/ogrencigunleri.github.io` (herkese açık), Pages kaynağı "GitHub Actions", adres
+   **https://ogrencigunleri.github.io/** (`ayarlar.json > siteUrl`). Commit e-postası
+   `351726281+ogrencigunleri@users.noreply.github.com` (depoya özel). Ücretsiz özel alan adı için
+   üniversiteden alt alan adı (ör. ogrencigunleri.lhu.edu.tr → CNAME) sorulabilir; gelirse Pages → Custom domain.
 3. Canlı linkte: WhatsApp/Instagram DM'de link önizlemesini dene, Lighthouse'u canlı adreste tekrar ölç,
    gerçek telefonda (Instagram uygulama içi tarayıcı, iOS + Android) hızlı test.
 4. Kayıt linki gelince: `kayit.json` → `status: "acik"`, `url`, `visible: true`.
 
 ## Riskler
 
-- Site henüz canlı değil: GitHub hesabı/deposu yok. Instagram duyurusundan önce yayına almak gerekiyor.
-- GitHub'a push edilene kadar tek kopya Masaüstü'ndeki klasör; yedeği yok.
+- Depo herkese açık (Pages ücretsiz planı): çalışma notları dahil her şey görünür; gizli bilgi
+  (tablo kimliği, şifre, kişisel telefon) depoya konmamalı. Orijinal fotoğraflar `kaynak/` git dışı.
 - Lighthouse yerel sunucuda ölçüldü; GitHub Pages'te ağ gecikmesi farklı olabilir (yine de hedef rahat).
 - Canlı canvas animasyonu yalnız masaüstünde; telefonda tek kare + CSS. Gerçek cihazda görsel his
   kontrol edilmeli.
