@@ -93,12 +93,16 @@ Test için: adrese `?simdi=2026-12-05T10:30` eklemek o anı (İstanbul saati) si
 - Formdaki alan/sınıf listesi değişirse `apps-script/kayit.gs` (AYAR.siniflar, doğrulama) ve
   `build/plugin.js` test ucu da güncellenmeli; Apps Script'te "Yeni sürüm" dağıtılmalı (adres aynı kalır).
 - Kurulu durum: topluluğun Workspace hesabında "5. Öğrenci Günleri Kayıtlar" e-tablosu + bağlı
-  "Öğrenci Günleri Kayıt" projesi (web uygulaması, Ben / Herkes; şu an 2. sürüm). Tarayıcı panelinden
+  "Öğrenci Günleri Kayıt" projesi (web uygulaması, Ben / Herkes; şu an 4. sürüm). Tarayıcı panelinden
   güncellerken: panel yeni sekme açtırmaz (Uzantılar → Apps Komut Dosyası'nı kullanıcı tıklar); kodu
   editöre `monaco.editor.getEditors()[0]` + `executeEdits` ile koy (klavyeyle yazdırma otomatik parantez
   kapatma yüzünden kodu bozar); izin pencerelerini kullanıcı açar ve onaylar.
 - IBAN build sırasında mod-97 ile doğrulanır. Gönder düğmesi JS yüklenene kadar kapalı (form verisi URL'ye
   düşmesin), form `method="post"`. Büyük fotoğraf dekontlar tarayıcıda ≤2000 px JPEG'e küçültülür, sınır 10 MB.
+- Kayıt onayı: ekip e-tablodaki **Durum** sütunundan seçer (Kontrol bekliyor / Onaylandı / Sorunlu /
+  İade edildi); katılımcı formun altındaki **Kaydını sorgula** kartında kayıt no + telefonla yalnızca durumu
+  görür (`src/js/lookup.js` → Apps Script `islem: "sorgu"`). E-posta/mesajla onay gönderilmez.
+  `npm run dev` test ucunda numaranın son rakamı 1/2/3/4 = onaylandı/bekliyor/sorunlu/iade.
 - Kişisel veri: KVKK onay kutusu zorunlu (metin `kayit.json > form.consent`). E-tabloda formül enjeksiyonu
   engellenir. Dekont klasörü herkese açık paylaşılmamalı.
 

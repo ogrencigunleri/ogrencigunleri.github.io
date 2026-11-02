@@ -1101,6 +1101,101 @@ a.sponsor:hover {
   margin-top: var(--s-2);
 }
 
+/* Kaydını sorgula (kayıtlar kapansa da görünür) */
+.lookup {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+  padding: var(--s-5);
+}
+.lookup__head {
+  display: grid;
+  gap: var(--s-2);
+}
+.lookup__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-lg);
+}
+.lookup__title .i {
+  color: var(--c-turq-400);
+}
+.lookup__form {
+  display: grid;
+  gap: var(--s-3);
+}
+.lookup__submit[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+.lookup__status,
+.lookup__result {
+  margin-top: var(--s-4);
+}
+.lookup__status {
+  color: var(--c-danger) !important;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.lookup__result {
+  display: flex;
+  gap: 0.6rem;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--c-text) !important;
+  font-weight: 600;
+}
+.lookup__result .i {
+  width: 1.4em;
+  height: 1.4em;
+  color: var(--c-text-muted);
+}
+.lookup__result a {
+  color: var(--c-turq-300);
+}
+.lookup__result--onaylandi {
+  border-color: rgba(61, 219, 211, 0.5);
+  background: rgba(61, 219, 211, 0.1);
+}
+.lookup__result--onaylandi .i {
+  color: var(--c-turq-400);
+}
+.lookup__result--bekliyor {
+  border-color: rgba(240, 195, 90, 0.45);
+  background: rgba(240, 195, 90, 0.08);
+}
+.lookup__result--bekliyor .i {
+  color: var(--c-gold-400);
+}
+.lookup__result--sorunlu,
+.lookup__result--bulunamadi {
+  border-color: rgba(255, 157, 157, 0.5);
+  background: rgba(255, 157, 157, 0.08);
+}
+.lookup__result--sorunlu .i,
+.lookup__result--bulunamadi .i {
+  color: var(--c-danger);
+}
+@media (min-width: 640px) {
+  .lookup {
+    padding: var(--s-6);
+  }
+  .lookup__form {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+  }
+}
+@media (min-width: 960px) {
+  .lookup {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--s-6);
+    align-items: start;
+  }
+}
+
 
 /* ---------- SSS ---------- */
 .faq-groups {

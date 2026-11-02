@@ -31,7 +31,18 @@
     "consent": "KVKK Aydınlatma Metni'ni okudum. Ad soyad, üniversite, sınıf, telefon, e-posta ve dekont bilgilerimin 5. Öğrenci Günleri kaydı, ödeme kontrolü, yaka kartı ve e-sertifika işlemleri amacıyla Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu tarafından işlenmesine ve bu amaçla yurt dışında bulunabilen Google sunucularında saklanmasına açık rıza veriyorum. Etkinlikte fotoğraf ve video çekimi yapılabileceğini ve görüntülerde yer alabileceğimi kabul ediyorum.",
     "submitText": "Kaydımı gönder",
     "successTitle": "Kaydın alındı!",
-    "successNote": "E-posta ya da mesajla ayrıca onay gönderilmez; kayıt numaranın ekran görüntüsünü al."
+    "successNote": "E-posta ya da mesajla ayrıca onay gönderilmez; kayıt numaranın ekran görüntüsünü al. Dekontun kontrol edilince kaydının durumunu aşağıdaki \"Kaydını sorgula\" kısmından görebilirsin."
+  },
+  "lookup": {
+    "title": "Kaydını sorgula",
+    "intro": "Dekontun ekibimiz tarafından kontrol edilince kaydın onaylanır. Durumunu kayıt numaran ve formda yazdığın telefonla buradan görebilirsin.",
+    "results": {
+      "onaylandi": "Kaydın onaylandı. Yaka kartını kongre günü karşılamada alabilirsin.",
+      "bekliyor": "Dekontun henüz kontrol edilmedi. Daha sonra tekrar bakabilirsin.",
+      "sorunlu": "Dekontunla ilgili bir sorun var. Instagram hesabımızdan bize yaz:",
+      "iade": "Bu kayıt, iade edildiği için iptal edildi.",
+      "bulunamadi": "Bu kayıt numarası ve telefonla eşleşen bir kayıt bulamadık. Bilgilerini kontrol edip tekrar dene."
+    }
   },
   "notes": [
     "Kayıt olup dekontunu yükleyen herkes katılımcı listesine yazılır. Yaka kartları kongre günü karşılamada verilir.",

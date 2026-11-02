@@ -122,6 +122,12 @@ function validate(c, root) {
       err('kayit', 'closesAt "2026-12-03T23:59:59+03:00" biçiminde olmalı');
     if (r.status === 'acik' && !(isHttps(r.endpoint) && str(r.fee)))
       err('kayit', 'status "acik" için endpoint (Apps Script adresi) ve fee (ücret) dolu olmalı');
+    const l = r.lookup;
+    if (l) {
+      if (!str(l.title)) err('kayit', 'lookup.title dolu olmalı');
+      for (const code of ['onaylandi', 'bekliyor', 'sorunlu', 'iade', 'bulunamadi'])
+        if (!str(l.results?.[code])) err('kayit', `lookup.results.${code} dolu olmalı (apps-script/kayit.gs > durumlar ile aynı kodlar)`);
+    }
     if (r.visible && r.status !== 'acik')
       warn('kayit', 'form canlıda gizli (status/endpoint/fee bekleniyor); `npm run dev`de test modunda görünür');
   } else {

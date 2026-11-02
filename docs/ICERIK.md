@@ -109,6 +109,7 @@ Logo: `public/images/sponsorlar/…` (SVG veya şeffaf PNG/WebP).
 | `form` | `grades` (sınıf seçenekleri), `consent` (KVKK onay metni), `submitText`, `successTitle` |
 | `notes` | Ödeme kartının altında ve başarı ekranında görünen notlar |
 | `refundNote` | İade notu; sonuna Instagram hesabı (`iletisim.json`) linki eklenir |
+| `lookup` | "Kaydını sorgula" kartı (formun altında, kayıtlar kapansa da görünür): `title`, `intro`, `results` → `onaylandi`, `bekliyor`, `sorunlu` (sonuna Instagram linki eklenir), `iade`, `bulunamadi` metinleri. Kodlar `apps-script/kayit.gs > AYAR.durumlar` ile aynı olmalı |
 | `intro`, `deadline`, `includes` | İsteğe bağlı |
 
 ## sss.json

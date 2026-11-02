@@ -43,8 +43,17 @@ Kontrol: adresi tarayıcıda açınca `{"ok":true,"mesaj":"Kayıt servisi çalı
 
 - Her kayıt bir satır: **Kayıt No** (ÖG5-0001…), tarih, ad soyad, üniversite, sınıf, telefon,
   e-posta, **Dekont** linki, KVKK onayı, **Durum**, Not.
-- Dekontu kontrol edince **Durum** hücresini `Onaylandı` ya da `Sorunlu` yap; açıklamayı **Not**'a yaz.
-  (Durum sütununa Veri → Veri doğrulama ile açılır liste eklenebilir.)
+- Dekontu kontrol edince **Durum** hücresinden seç (açılır liste, renkli): `Kontrol bekliyor` (yeni kayıt) ·
+  `Onaylandı` · `Sorunlu` · `İade edildi`. Açıklamayı **Not**'a yaz. Liste ve renkler `onayKurulumu`
+  işleviyle eklendi (editörde bir kez çalıştırılır; sayfa yeniden oluşturulursa tekrar çalıştır).
+- Katılımcı sitedeki **Kaydını sorgula** kartına kayıt no + formdaki telefonu yazınca yalnızca bu durumu
+  görür (Onaylandı / İnceleniyor / Sorun var → Instagram'a yaz / İade). Ad, e-posta vb. gösterilmez;
+  aynı numara için 10 dakikada en fazla 10 deneme. Durum seçenekleri değişirse `AYAR.durumlar` ile
+  `kayit.json > lookup.results` birlikte güncellenmeli.
+- Aynı telefon ya da e-postayla ikinci kayıt gelirse **Not** sütununa "Aynı telefon/e-posta ile önceki
+  kayıt: ÖG5-…" yazılır; hangisinin geçerli olduğuna ekip karar verir.
+- **Satır silme**, durumu değiştir (`İade edildi` / `Sorunlu`). Kayıt no en büyük numara + 1 olduğu için
+  silmek numarayı bozmaz, ama silinen kişinin sorgusu "bulunamadı" der.
 - Yaka kartları ve karşılama listesi bu sayfadan hazırlanır.
 - E-tabloyu yalnızca organizasyon ekibiyle **kişi adıyla** paylaş. Dekont klasörünü
   "Bağlantıya sahip herkes" olarak **paylaşma** (kişisel veri ve banka bilgisi içerir).

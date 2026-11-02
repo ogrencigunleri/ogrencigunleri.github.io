@@ -25,6 +25,12 @@
     },
     {
       "group": "Kayıt ve ödeme",
+      "q": "Kaydımın onaylandığını nasıl öğrenirim?",
+      "a": "Dekontun ekibimiz tarafından kontrol edilince kaydın onaylanır. Kayıt bölümündeki \"Kaydını sorgula\" kısmına kayıt numaranı ve formda yazdığın telefonu girerek durumunu görebilirsin.",
+      "link": { "label": "Kaydını sorgula", "href": "#kayit-sorgu" }
+    },
+    {
+      "group": "Kayıt ve ödeme",
       "q": "Yanlış dekont yükledim, ne yapmalıyım?",
       "a": "Instagram hesabımızdan bize yaz.",
       "link": { "label": "@lhudishekimligi", "href": "https://www.instagram.com/lhudishekimligi/" }

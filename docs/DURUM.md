@@ -4,6 +4,22 @@ _Son güncelleme: 2026-11-03 (3. oturum)_
 
 ## Yapıldı
 
+### 3. oturum (devam) — Kayıt onayı: e-tabloda Durum + sitede "Kaydını sorgula"
+
+- Kullanıcı seçimi: **sitede sorgulama** (e-posta yok; SSS'deki "e-posta ile onay gönderilmez" kuralı kaldı).
+- **E-tablo**: Durum sütunu açılır liste + renk (Kontrol bekliyor / Onaylandı / Sorunlu / İade edildi),
+  `onayKurulumu` editörde çalıştırıldı. Aynı telefon/e-postayla ikinci kayıtta Not'a uyarı yazılır.
+  Kayıt no artık "en büyük no + 1" (satır silinse de numara tekrar etmez; eskiden satır sayısıydı).
+- **Apps Script v4** dağıtıldı (kullanıcı onayıyla; adres aynı). Canlı uçta salt okuma deneme:
+  `doGet` ok, uydurma telefonla sorgu → `bulunamadi`, eksik → hata metni. Test satırı ÖG5-0001 kullanıcı
+  tarafından silinmiş (tablo boş; gerçek kayıtlar ÖG5-0001'den başlar).
+- **Site**: Kayıt bölümünde formun altında "Kaydını sorgula" kartı (kayıt no + telefon → 5 sonuç metni,
+  `kayit.json > lookup`); kayıtlar kapanınca da görünür ve çalışır (`src/js/lookup.js`, 0.7 KB gzip, bölüme
+  yaklaşınca yüklenir). Başarı notuna sorgu cümlesi, SSS'ye "Kaydımın onaylandığını nasıl öğrenirim?",
+  KVKK amaçlarına "kayıt durumunu sitede sorgulayabilmen" eklendi. Yerel test ucu sorguyu da taklit eder.
+- **Kullanıcı onayı bekleyen metin**: "Kayıt olup dekontunu yükleyen herkes katılımcı listesine yazılır"
+  cümlesi (`kayit.json > notes`, SSS) onay sistemine göre değiştirilmedi; öneri kullanıcıya soruldu.
+
 ### 3. oturum (devam) — Sponsorlar açıldı, galeri kaldırıldı
 
 - **Galeri**: kullanıcı vazgeçti ("boşver"); bölüm, `galeri.json`, şablon, `scripts/galeri.py`,
@@ -157,9 +173,10 @@ _Son güncelleme: 2026-11-03 (3. oturum)_
 ## Bekleyen bilgiler (öncelik sırasıyla)
 
 1. Kayıt tamam (700 TL, arka uç kurulu). İsteğe bağlı: ücrete dahil olanlar, son kayıt tarihi.
-2. **Kullanıcı yapacak:** "Kayıtlar" sayfasındaki 2. satırı (ÖG5-0001 · TEST Silinecek) ve Drive'daki
-   "ÖG5-0001 TEST Silinecek.png" dosyasını silmek (silinince gerçek kayıtlar ÖG5-0001'den başlar).
-   E-tabloyu yalnız organizasyon ekibiyle kişi adıyla paylaşmak.
+2. **Kullanıcı yapacak:** test satırı silindi (3 Kasım'da tablo boş görüldü). Drive'daki
+   "ÖG5-0001 TEST Silinecek.png" dosyası da silinmeli (kontrol edilmedi). E-tabloyu yalnız organizasyon
+   ekibiyle kişi adıyla paylaşmak; dekontları kimin, neye bakarak onaylayacağı (İktisadi İşletme hesap
+   hareketleri) netleşmeli.
 3. Konuşmacılar tamam (fotoğraf + özgeçmiş + kurum). Açık küçük noktalar: Zerrin Işık Tüfekçi metninde
    "Pisa kentindeki Guglielmo Marconi Üniversitesi" geçiyor (üniversite Roma merkezli bilinir; aynen
    bırakıldı, kullanıcıya not edildi). "Eot Klinik" yazımı (EOT?) teyit edilebilir.
@@ -167,8 +184,7 @@ _Son güncelleme: 2026-11-03 (3. oturum)_
    39.905708, 32.750995; buton "Haritada aç", mekân kartı + her "Varış" kutusu). Varsa otopark / araçla
    geliş bilgisi.
 5. **GoatCounter kodu** ertelendi (kullanıcı isteyince: goatcounter.com/signup, hesabı kullanıcı açar).
-   **Kayıt onayı**: hangi yol kurulacağı kullanıcıdan bekleniyor; dekontu kimin, neye bakarak
-   doğrulayacağı (İktisadi İşletme hesap hareketleri) netleşmeli.
+   **Kayıt onayı** kuruldu; "dekontunu yükleyen herkes listeye yazılır" cümlesinin yeni hâli onay bekliyor.
 6. **Konaklama** önerileri (şehir dışından gelenler için) → `konaklama.json`.
 7. **Sponsorlar** (isteğe bağlı): sitede de logo istenirse isim, logo (SVG/şeffaf PNG), grup, link →
    `sponsorlar.json > tiers`. Şu an bölüm logosuz açık.

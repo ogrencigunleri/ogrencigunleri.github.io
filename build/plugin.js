@@ -23,6 +23,18 @@ function registrationTestEndpoint(req, res) {
     } catch {
       /* boş kalır */
     }
+    // "Kaydını sorgula" denemesi: numaranın son rakamı 1 onaylandı, 2 bekliyor, 3 sorunlu, 4 iade; diğerleri bulunamadı
+    if (d.islem === 'sorgu') {
+      const digits = String(d.no || '').match(/(\d{1,4})\s*$/)?.[1];
+      const ok = digits && String(d.phone || '').replace(/\D/g, '').length >= 10;
+      const durum = { 1: 'onaylandi', 2: 'bekliyor', 3: 'sorunlu', 4: 'iade' }[digits?.slice(-1)];
+      console.log(`[sorgu testi] ${d.no} → ${ok ? durum || 'bulunamadi' : 'eksik'}`);
+      setTimeout(() => {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(JSON.stringify(!ok ? { ok: false, hata: 'Kayıt numaranı ve telefonunu yaz.' } : durum ? { ok: true, durum } : { ok: false, bulunamadi: true }));
+      }, 600);
+      return;
+    }
     const bad = [];
     if (String(d.name || '').trim().length < 3) bad.push('Ad Soyad');
     if (String(d.university || '').trim().length < 2) bad.push('Üniversite');

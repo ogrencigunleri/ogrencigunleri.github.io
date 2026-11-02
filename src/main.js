@@ -38,10 +38,14 @@ if (regClosed) {
   for (const el of document.querySelectorAll('[data-reg-cta], [data-reg-bar]')) el.hidden = true;
 }
 
-// Kayıt formu kodu bölüm ekrana yaklaşınca yüklenir
+// Kayıt formu ve "Kaydını sorgula" kodu bölüm ekrana yaklaşınca yüklenir (sorgu, kayıtlar kapansa da)
 const regSection = document.getElementById('kayit');
-if (regSection && !regClosed) {
-  const loadRegister = () => import('./js/register.js').then((m) => m.initRegister(regSection));
+const lookupBox = regSection?.querySelector('[data-lookup]');
+if (regSection && (!regClosed || lookupBox)) {
+  const loadRegister = () => {
+    if (!regClosed) import('./js/register.js').then((m) => m.initRegister(regSection));
+    if (lookupBox) import('./js/lookup.js').then((m) => m.initLookup(lookupBox));
+  };
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {

@@ -126,6 +126,48 @@ function form(ctx, reg) {
     </div>`;
 }
 
+// "Kaydını sorgula": kayıt no + telefon → Apps Script yalnızca durum kodu döner (kayit.gs > sorgula).
+// Kayıtlar kapansa da görünür kalır; sonuç metinleri kayit.json > lookup.results
+const LOOKUP_ICONS = { onaylandi: 'check-circle', bekliyor: 'clock', sorunlu: 'alert', iade: 'info', bulunamadi: 'alert' };
+function lookup(ctx, reg) {
+  const l = ctx.c.kayit.lookup;
+  if (!l) return '';
+  const ig = ctx.c.iletisim.instagram;
+  const results = Object.entries(l.results)
+    .map(
+      ([code, text]) => `
+          <p class="lookup__result lookup__result--${code}" data-lookup-result="${code}" hidden>${icon(LOOKUP_ICONS[code] || 'info')}<span>${esc(text)}${
+            code === 'sorunlu' && ig ? ` <a href="${instagramUrl(ig)}" ${extLink}>@${esc(ig)}</a>` : ''
+          }</span></p>`,
+    )
+    .join('');
+  return `
+    <div class="card lookup" id="kayit-sorgu" data-lookup data-reveal>
+      <div class="lookup__head">
+        <h3 class="lookup__title">${icon('search')}${esc(l.title)}</h3>
+        ${l.intro ? `<p>${esc(l.intro)}</p>` : ''}
+      </div>
+      <div class="lookup__body">
+      <form class="lookup__form" data-lookup-form data-endpoint="${esc(reg.endpoint)}" method="post" novalidate>
+        <div class="field">
+          <label class="field__label" for="sorgu-no">Kayıt numarası</label>
+          <input class="field__input" id="sorgu-no" name="no" type="text" required placeholder="ÖG5-0001" maxlength="12"
+            autocomplete="off" autocapitalize="characters" spellcheck="false">
+        </div>
+        <div class="field">
+          <label class="field__label" for="sorgu-tel">Telefon</label>
+          <input class="field__input" id="sorgu-tel" name="phone" type="tel" required placeholder="05xx xxx xx xx" maxlength="20"
+            autocomplete="tel" inputmode="tel">
+        </div>
+        <button class="btn btn--ghost lookup__submit" type="submit" data-lookup-submit disabled><span data-lookup-label>Sorgula</span></button>
+      </form>
+      <div class="lookup__out" role="status" aria-live="polite">
+        <p class="lookup__status" data-lookup-status></p>${results}
+      </div>
+      </div>
+    </div>`;
+}
+
 function linkMode(ctx, reg) {
   const r = ctx.c.kayit;
   const notes = (r.notes || []).map((n) => `<li>${icon('info')}<span>${esc(n)}</span></li>`).join('');
@@ -146,6 +188,6 @@ export function render(ctx) {
   ]
     .filter(Boolean)
     .join('');
-  const body = reg.form ? form(ctx, reg) : linkMode(ctx, reg);
+  const body = reg.form ? form(ctx, reg) + lookup(ctx, reg) : linkMode(ctx, reg);
   return section({ id, title: r.sectionTitle, lead: reg.form ? lead : '', body });
 }
