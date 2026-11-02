@@ -1,0 +1,89 @@
+# İçerik şeması (`src/content/*.json`)
+
+Sitedeki **tüm metin ve veri** bu dosyalardadır; tasarım koduna metin yazılmaz.
+Aynı dosyalar Faz 2'deki site içi yapay zekâ asistanının da tek bilgi kaynağı olacak.
+
+Genel kurallar:
+
+- Her dosyada `visible` (true/false) vardır. `false` olan bölüm canlı sitede **hiç** görünmez (HTML'e bile girmez).
+- Boş metin `""`, boş liste `[]` demektir: "bilgi henüz gelmedi". Tahmini/örnek değer **yazılmaz**.
+- Saatler `"09:00"` biçiminde (sitede `09.00` olarak görünür). Tarih-saatler `"2026-12-05T09:00:00+03:00"` (İstanbul = sabit UTC+3).
+- Görseller `public/` altına konur ve göreli yolla yazılır: `"images/konusmacilar/duygu-tuncer.webp"`.
+- Linkler `https://` ile başlamalıdır.
+- `npm run check` hepsini doğrular; hata varsa build durur, yayına bozuk içerik çıkmaz.
+
+## ayarlar.json — site geneli (her zaman `visible: true`)
+
+| Alan | Açıklama |
+| --- | --- |
+| `edition`, `eventName`, `fullName` | "5.", "Öğrenci Günleri", "5. Öğrenci Günleri" |
+| `tagline` | Hero ve paylaşım görselindeki tek cümle |
+| `description` | Arama motoru ve paylaşım önizleme açıklaması (≈160 karakter) |
+| `start`, `end` | Etkinlik başlangıç/bitiş (geri sayım ve takvim buradan) |
+| `timezone` | `Europe/Istanbul` |
+| `dateLabel` | "5 Aralık 2026, Cumartesi" |
+| `organizer` | `name`, `since` (2019), `pastEditions` (4) |
+| `siteUrl` | Boş bırakılır; GitHub Actions otomatik doldurur. Özel alan adı alınırsa buraya yazılır |
+| `sections` | Bölümlerin sayfadaki sırası (id listesi) |
+| `hero.presenter` | Başlık üstündeki "… sunar" satırı |
+| `hero.registrationPendingNote` | Kayıt linki yokken butonun yerinde görünen not (+ Instagram linki) |
+| `countdown` | `label`, `live` (etkinlik sırasında), `ended` (sonrasında) metinleri |
+
+## program.json
+
+```json
+{ "start": "10:00", "end": "11:00", "type": "oturum", "label": "1. Oturum",
+  "title": "Konu başlığı", "speaker": "konusmaci-id", "detail": "" }
+```
+
+`type`: `kayit` · `acilis` · `oturum` · `mola` · `yemek` · `kapanis` · `diger`.
+`speaker` → `konusmacilar.json` içindeki `id`. `detail` küçük açıklama satırıdır (yemekte "Menü:" etiketiyle görünür).
+Maddeler zaman sırasında olmalı, çakışmamalı.
+
+## konusmacilar.json
+
+```json
+{ "id": "duygu-tuncer", "title": "Prof. Dr.", "name": "Duygu Tuncer",
+  "affiliation": "", "photo": "", "bio": "", "links": [{ "label": "", "url": "" }] }
+```
+
+Program, konuşmacı adını buradan alır (bölüm gizliyken bile). Fotoğraf yokken baş harfler gösterilir.
+Fotoğraf: `public/images/konusmacilar/<id>.webp`, dikey 6:7 (ör. 600×700), ≤ 80 KB.
+
+## hakkinda.json
+
+`eyebrow` (kısa üst yazı), `paragraphs` (metin listesi), `reasons` (`[{ "title", "text" }]` "neden katılmalı" kartları).
+
+## mekan.json
+
+`name`, `city` (hero'da kullanılır), `address`, `mapsUrl` (Google Haritalar paylaşım linki),
+`transport`: `[{ "type": "metro|otobus|arac|diger", "title", "text" }]`, `notes`: metin listesi.
+
+## konaklama.json
+
+`intro`, `options`: `[{ "name", "type", "area", "price", "url", "note" }]`, `notes`.
+
+## sponsorlar.json
+
+`intro`, `tiers`: `[{ "name": "Ana Sponsor", "sponsors": [{ "name", "logo", "url" }] }]`.
+Logo: `public/images/sponsorlar/…` (SVG veya şeffaf PNG/WebP).
+
+## kayit.json
+
+| Alan | Açıklama |
+| --- | --- |
+| `status` | `yakinda` · `acik` · `kapali` |
+| `url` | Harici kayıt formu (https). **Hero ve üst çubuktaki "Kayıt Ol" butonu yalnızca `status: "acik"` ve `url` doluyken görünür.** Mobilde altta sabit kayıt çubuğu da açılır |
+| `buttonText` | "Kayıt Ol" |
+| `intro`, `deadline` | Serbest metin |
+| `fees` | `[{ "label", "price", "note" }]` |
+| `includes` | Ücrete dahil olanlar (metin listesi) |
+| `notes` | Ek notlar |
+
+## sss.json
+
+`items`: `[{ "q": "Soru", "a": "Cevap" }]`.
+
+## iletisim.json (`visible: true` → e-posta/telefon/WhatsApp footer'da görünür)
+
+`instagram` (yalnızca kullanıcı adı, @ olmadan; her zaman görünür), `email`, `phone`, `whatsapp`, `note`.

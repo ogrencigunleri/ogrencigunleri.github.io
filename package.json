@@ -1,0 +1,27 @@
+{
+  "name": "ogrenci-gunleri",
+  "private": true,
+  "version": "0.1.0",
+  "description": "5. Öğrenci Günleri — Lokman Hekim Diş Hekimleri Topluluğu kongre sitesi",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "check": "node scripts/check-content.mjs",
+    "shots": "node scripts/shots.mjs",
+    "og": "node scripts/og.mjs",
+    "fonts": "node scripts/fonts.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.15.0",
+    "lenis": "1.3.27"
+  },
+  "devDependencies": {
+    "playwright-core": "1.64.1",
+    "vite": "8.3.4"
+  }
+}

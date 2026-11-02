@@ -1,0 +1,44 @@
+import './styles/main.css';
+import { detectMotionTier, setMotionTier, finePointer } from './js/perf.js';
+import { initHeader } from './js/header.js';
+import { initCountdown } from './js/countdown.js';
+import { initProgramNow } from './js/program-now.js';
+import { startHeroBackground } from './js/hero-bg.js';
+
+const tier = detectMotionTier();
+setMotionTier(tier);
+
+initHeader();
+initCountdown(tier !== 'none');
+initProgramNow();
+
+// Kartlarda imleci izleyen ışık (yalnız fare/trackpad)
+if (finePointer()) {
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      const el = e.target.closest?.('[data-spotlight]');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    },
+    { passive: true },
+  );
+}
+
+// Hero arka planı ve GSAP/Lenis sayfa yüklendikten sonra, boşta iken başlar:
+// ilk boyamayı, LCP'yi ve kayıt butonunu geciktirmez
+const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 300));
+function afterLoad() {
+  idle(
+    () => {
+      const canvas = document.querySelector('.hero__canvas');
+      if (canvas) startHeroBackground(canvas, tier, () => setMotionTier('lite'));
+      if (tier !== 'none') import('./js/motion.js').then((m) => m.initMotion());
+    },
+    { timeout: 2500 },
+  );
+}
+if (document.readyState === 'complete') afterLoad();
+else window.addEventListener('load', afterLoad, { once: true });

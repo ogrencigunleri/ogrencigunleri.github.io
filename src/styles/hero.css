@@ -1,0 +1,316 @@
+/* =========================================================
+   Hero: ad, tarih, mekân, geri sayım, eylem butonları
+   ========================================================= */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + var(--s-6)) 0 var(--s-8);
+  overflow: hidden;
+  background:
+    radial-gradient(70% 55% at 90% 6%, rgba(61, 219, 211, 0.16), transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, rgba(47, 128, 245, 0.2), transparent 70%),
+    var(--c-navy-900);
+}
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-out);
+}
+.hero__canvas.is-ready {
+  opacity: 1;
+}
+/* Telefonda canlılık: hazır çizilmiş kafes yavaşça kayar, üzerinden ışık bandı geçer.
+   Yalnızca transform animasyonu → GPU'da çalışır, ana iş parçacığını meşgul etmez. */
+.hero__sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 70%;
+  background: linear-gradient(110deg, transparent 20%, rgba(61, 219, 211, 0.13) 50%, transparent 80%);
+  transform: translate3d(-110%, 0, 0);
+  opacity: 0;
+}
+.hero--drift .hero__canvas {
+  animation: lattice-drift 22s var(--ease-in-out) infinite alternate;
+}
+.hero--drift .hero__sweep {
+  opacity: 1;
+  animation: lattice-sweep 9s var(--ease-in-out) 1s infinite;
+}
+@keyframes lattice-drift {
+  from {
+    transform: scale(1.08) translate3d(-2%, -1.5%, 0);
+  }
+  to {
+    transform: scale(1.08) translate3d(2%, 1.5%, 0);
+  }
+}
+@keyframes lattice-sweep {
+  from {
+    transform: translate3d(-110%, 0, 0);
+  }
+  to {
+    transform: translate3d(260%, 0, 0);
+  }
+}
+/* Okunabilirlik perdesi: arka plan ne yaparsa yapsın metnin arkası koyu kalır */
+.hero__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 20, 46, 0.35) 0%, rgba(8, 20, 46, 0.72) 45%, var(--c-navy-900) 100%);
+}
+.hero__numeral {
+  position: absolute;
+  top: 3.5rem;
+  right: -0.1em;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(22rem, 70vw, 56rem);
+  line-height: 0.8;
+  /* text-stroke yerine dolgu: fontun üst üste binen konturları çizgi olarak görünmesin */
+  background: linear-gradient(160deg, rgba(61, 219, 211, 0.15) 10%, rgba(90, 166, 255, 0.03) 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  user-select: none;
+}
+
+.hero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-5);
+}
+.hero__presenter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.95rem 0.4rem 0.7rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  background: rgba(8, 20, 46, 0.5);
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.hero__spark {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--c-gold-400);
+  box-shadow: 0 0 0 4px rgba(240, 195, 90, 0.16);
+}
+.hero__title {
+  max-width: 11ch;
+  font-size: var(--fs-display);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.hero__edition {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.hero__tagline {
+  max-width: 34rem;
+  margin-top: calc(var(--s-2) * -1);
+  color: var(--c-text-muted);
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+.hero__meta {
+  display: grid;
+  gap: var(--s-3);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.hero__meta li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+.hero__meta .i {
+  margin-top: 0.05em;
+  color: var(--c-turq-400);
+}
+
+/* ---------- Geri sayım ---------- */
+.countdown {
+  display: grid;
+  gap: var(--s-3);
+  width: 100%;
+  max-width: 27rem;
+}
+.countdown__label {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--c-text-dim);
+}
+.countdown__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s-2);
+}
+.countdown__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.85rem 0.25rem 0.75rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: rgba(13, 31, 67, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.countdown__num {
+  display: block;
+  min-width: 2ch;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1.25rem + 2.4vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.countdown__unit {
+  color: var(--c-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.countdown__status {
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid rgba(61, 219, 211, 0.35);
+  border-radius: var(--r-md);
+  background: rgba(61, 219, 211, 0.08);
+  color: var(--c-turq-300);
+  font-weight: 600;
+}
+.countdown[data-state='live'] .countdown__grid,
+.countdown[data-state='live'] .countdown__label,
+.countdown[data-state='ended'] .countdown__grid,
+.countdown[data-state='ended'] .countdown__label {
+  display: none;
+}
+.no-js .countdown {
+  display: none;
+}
+
+/* ---------- Eylemler ---------- */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  width: 100%;
+}
+.hero__note {
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}
+.hero__note a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--c-turq-300);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hero__note .i {
+  width: 1.1em;
+  height: 1.1em;
+}
+.hero__scroll {
+  display: none;
+}
+
+@media (max-width: 479px) {
+  .hero__actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 860px) {
+  .hero {
+    padding-bottom: var(--s-9);
+  }
+  .hero__bg::after {
+    background:
+      linear-gradient(90deg, rgba(8, 20, 46, 0.9) 0%, rgba(8, 20, 46, 0.55) 45%, rgba(8, 20, 46, 0.05) 80%),
+      linear-gradient(180deg, transparent 70%, var(--c-navy-900));
+  }
+  .hero__numeral {
+    top: 50%;
+    right: -0.06em;
+    transform: translateY(-50%);
+  }
+  .hero__meta {
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: var(--s-6);
+  }
+  .hero__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: var(--s-5);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: -1.375rem;
+    border: 1px solid var(--c-line-strong);
+    border-radius: 50%;
+    color: var(--c-text-muted);
+    animation: scroll-hint 2.4s var(--ease-in-out) 1.6s infinite;
+  }
+}
+@keyframes scroll-hint {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Açılış animasyonu (yalnız CSS; başlık LCP olduğu için hareket etmez) ---------- */
+.hero-in {
+  animation: hero-in var(--dur-4) var(--ease-out) both;
+  animation-delay: calc(120ms + var(--i, 0) * 90ms);
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}

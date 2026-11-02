@@ -1,0 +1,56 @@
+# main'e her push'ta siteyi derleyip GitHub Pages'e yayınlar.
+# Ön koşul (bir kez): Depo → Settings → Pages → Build and deployment → Source: "GitHub Actions"
+name: Yayınla
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - run: npm ci
+
+      - name: İçerik kontrolü
+        run: npm run check
+
+      - name: Derle
+        run: npm run build
+        env:
+          # Paylaşım önizlemesi (og:image) için mutlak adres, ör. https://kullanici.github.io/depo
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

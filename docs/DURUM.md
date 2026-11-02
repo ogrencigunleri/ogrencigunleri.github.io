@@ -1,0 +1,66 @@
+# Durum
+
+_Son güncelleme: 2026-11-02 (1. oturum)_
+
+## Yapıldı
+
+- Repo iskeleti: Vite 8.3.4 + vanilla JS + GSAP 3.15.0 + Lenis 1.3.27 (sabit sürümler), `CLAUDE.md`,
+  içerik şeması (`docs/ICERIK.md`), 10 içerik dosyası (`src/content/*.json`, hepsinde `visible`).
+- Build eklentisi: içerik doğrulama (hata → build durur), JSON'dan statik HTML, takvim dosyası
+  (`takvim.ics`), Google Takvim linki, Event JSON-LD, Open Graph/Twitter meta, CSS'in HTML'e gömülmesi.
+- Tasarım sistemi (`src/styles/tokens.css`): renk, tipografi, boşluk, köşe, gölge, hareket token'ları.
+  Montserrat 800 + Open Sans 400/600 self-host, Türkçe alt küme (3 × ~17 KB).
+- **Hero**: düzenleyen satırı, "5. Öğrenci Günleri", slogan, tarih/saat, mekân, Europe/Istanbul geri
+  sayımı (etkinlik sırasında/sonrasında ayrı metin), "Programı incele" butonu, kayıt linki gelene kadar
+  Instagram notu. Arka plan: mine prizması esinli kafes (masaüstü canlı canvas + imleç ışığı; telefonda
+  tek kare + GPU'da kayma/ışık bandı).
+- **Program**: 10 maddelik animasyonlu zaman çizelgesi (kaydırdıkça dolan çizgi, dolan noktalar,
+  oturum kartları, mola/yemek/kapanış kompakt satırları, süreler, etkinlik günü "Şu an" rozeti),
+  Google Takvim + .ics butonları. 2. oturum başlığı kullanıcı onayıyla "İnsan Odaklı…" olarak düzeltildi.
+- Gizli bölüm kabukları (`visible: false`): Hakkında, Konuşmacılar, Mekân ve Ulaşım, Konaklama,
+  Sponsorlar, Kayıt, SSS. Şablon ve stilleri hazır; `npm run check` gizli şablonları da dener.
+- Footer: düzenleyen adı + Instagram (@lhudishekimligi).
+- Kayıt butonu mantığı hazır: `kayit.json` → `status: "acik"` + `url` girilince hero'da, üst çubukta ve
+  mobilde altta sabit "Kayıt Ol" çıkar.
+- Paylaşım görseli `public/og.jpg` (1200×630, 81 KB), favicon (SVG + 32 px), apple-touch-icon.
+- GitHub Actions: `main`'e push → kontrol → build → GitHub Pages.
+- Doğrulama: 390/360 px mobil, 1440 masaüstü, reduced-motion ve `?simdi=2026-12-05T10:30` ekran
+  görüntüleri; konsol hatası yok, yatay taşma yok. Lighthouse mobil (yerel): Performance 100,
+  Erişilebilirlik 100, En iyi uygulamalar 100, SEO 100; LCP 1.2 s, CLS 0, TBT 50 ms.
+- Ortam: Node 26.13 LTS + Git 2.56 kuruldu, Playwright başsız Chromium indirildi.
+
+## Bekleyen bilgiler (öncelik sırasıyla)
+
+1. **Kayıt formu linki** (+ kayıt açılış tarihi/son tarih) → hero butonu ve Kayıt bölümü.
+2. **Ücret** var mı, varsa tutar(lar), neyi kapsıyor (öğle yemeği, kahve, sertifika?) → `kayit.json`.
+3. **Konuşmacı fotoğrafları** (4 adet) + kısa biyografi + kurum → Konuşmacılar bölümü açılır.
+4. **Mekân**: Google Haritalar linki, açık adres, metro/otobüs/araçla ulaşım, otopark → `mekan.json`.
+5. **Hakkında**: `hakkinda.json`'da yalnızca verilen bilgilerden yazılmış 2 paragraflık taslak var
+   (gizli). Onay/düzeltme + varsa "neden katılmalı" maddeleri (ör. sertifika verilecek mi?).
+6. **Konaklama** önerileri (şehir dışından gelenler için) → `konaklama.json`.
+7. **Sponsorlar**: isim, logo (SVG/şeffaf PNG), seviye, web sitesi → `sponsorlar.json`.
+8. **SSS** soruları ve cevapları → `sss.json`.
+9. İletişim e-postası / telefon / WhatsApp (isteğe bağlı) → `iletisim.json`.
+10. Logo (gelince metin logonun yerine), Kahoot ödülleri hakkında yazılacak bir şey var mı?
+
+## Sıradaki adım
+
+1. Projeyi kalıcı bir klasöre taşı (şu an oturuma ait geçici klasörde).
+2. Kullanıcı GitHub hesabı + boş depo açıp Pages kaynağını "GitHub Actions" yapacak; depo adresi gelince
+   `git remote add origin …` + `git push -u origin main` (ilk push'ta tarayıcıda GitHub girişi açılır).
+   Commit yazarı şimdilik depoya özel "Lokman Hekim Diş Hekimleri Topluluğu <ogrenci-gunleri@localhost>";
+   hesap açılınca `git config user.email <id>+<kullanici>@users.noreply.github.com` yapılmalı.
+3. Canlı linkte: WhatsApp/Instagram DM'de link önizlemesini dene, Lighthouse'u canlı adreste tekrar ölç,
+   gerçek telefonda (Instagram uygulama içi tarayıcı, iOS + Android) hızlı test.
+4. Kayıt linki gelince: `kayit.json` → `status: "acik"`, `url`, `visible: true`.
+
+## Riskler
+
+- Site henüz canlı değil: GitHub hesabı/deposu yok. Instagram duyurusundan önce yayına almak gerekiyor.
+- Proje dosyaları geçici oturum klasöründe; oturum silinirse kaybolur (GitHub'a push edilene kadar).
+- Lighthouse yerel sunucuda ölçüldü; GitHub Pages'te ağ gecikmesi farklı olabilir (yine de hedef rahat).
+- Canlı canvas animasyonu yalnız masaüstünde; telefonda tek kare + CSS. Gerçek cihazda görsel his
+  kontrol edilmeli.
+- WhatsApp paylaşım önizlemesini önbellekler: `og.jpg` sonradan değişirse eski görsel görünebilir.
+- GitHub Pages ücretsiz planda depo herkese açık olmalı (içerik zaten herkese açık; sorun değil).
+- Sistemdeki Edge 156 Playwright ile uyumsuz; script'ler Playwright'ın kendi Chromium'unu kullanıyor.

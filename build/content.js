@@ -1,0 +1,133 @@
+// src/content/*.json dosyalarını okur ve doğrular.
+// Hata = build durur (bozuk içerik yayına çıkmaz). Uyarı = build devam eder, konsolda görünür.
+import fs from 'node:fs';
+import path from 'node:path';
+
+export const CONTENT_FILES = [
+  'ayarlar',
+  'program',
+  'hakkinda',
+  'konusmacilar',
+  'mekan',
+  'konaklama',
+  'sponsorlar',
+  'kayit',
+  'sss',
+  'iletisim',
+];
+
+export const SECTION_IDS = ['program', 'hakkinda', 'konusmacilar', 'mekan', 'konaklama', 'sponsorlar', 'kayit', 'sss'];
+export const PROGRAM_TYPES = ['kayit', 'acilis', 'oturum', 'mola', 'yemek', 'kapanis', 'diger'];
+const KAYIT_STATUS = ['yakinda', 'acik', 'kapali'];
+
+export function loadContent(root) {
+  const dir = path.join(root, 'src/content');
+  const c = {};
+  for (const name of CONTENT_FILES) {
+    const file = path.join(dir, `${name}.json`);
+    if (!fs.existsSync(file)) throw new Error(`İçerik dosyası eksik: src/content/${name}.json`);
+    try {
+      c[name] = JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch (e) {
+      throw new Error(`src/content/${name}.json geçerli JSON değil: ${e.message}`);
+    }
+  }
+  const { errors, warnings } = validate(c, root);
+  return { content: c, errors, warnings };
+}
+
+const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
+const ISO_OFFSET = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?[+-]\d{2}:\d{2}$/;
+const isHttps = (u) => /^https:\/\/\S+$/.test(u);
+const str = (v) => typeof v === 'string' && v.trim() !== '';
+
+function validate(c, root) {
+  const errors = [];
+  const warnings = [];
+  const err = (f, m) => errors.push(`${f}.json: ${m}`);
+  const warn = (f, m) => warnings.push(`${f}.json: ${m}`);
+  const publicFile = (f, p, field) => {
+    if (str(p) && !fs.existsSync(path.join(root, 'public', p.replace(/^\.?\//, ''))))
+      err(f, `${field} dosyası public/ altında yok: ${p}`);
+  };
+
+  for (const name of CONTENT_FILES) {
+    if (typeof c[name].visible !== 'boolean') err(name, '"visible" alanı true/false olmalı');
+  }
+
+  // ayarlar
+  const s = c.ayarlar;
+  if (!ISO_OFFSET.test(s.start || '') || !ISO_OFFSET.test(s.end || ''))
+    err('ayarlar', 'start/end "2026-12-05T09:00:00+03:00" biçiminde olmalı');
+  else if (Date.parse(s.end) <= Date.parse(s.start)) err('ayarlar', 'end, start\'tan sonra olmalı');
+  for (const k of ['fullName', 'edition', 'eventName', 'tagline', 'description', 'dateLabel'])
+    if (!str(s[k])) err('ayarlar', `"${k}" boş olamaz`);
+  if (!str(s.organizer?.name)) err('ayarlar', 'organizer.name boş olamaz');
+  if (!Array.isArray(s.sections)) err('ayarlar', '"sections" bir liste olmalı');
+  else
+    for (const id of s.sections)
+      if (!SECTION_IDS.includes(id)) err('ayarlar', `sections içinde bilinmeyen bölüm: "${id}"`);
+  if (str(s.siteUrl) && !isHttps(s.siteUrl)) err('ayarlar', 'siteUrl https:// ile başlamalı');
+
+  // konuşmacılar
+  const k = c.konusmacilar;
+  const ids = new Set();
+  for (const sp of k.speakers || []) {
+    if (!str(sp.id) || !str(sp.name)) err('konusmacilar', 'her konuşmacının "id" ve "name" alanı olmalı');
+    if (ids.has(sp.id)) err('konusmacilar', `tekrarlanan id: ${sp.id}`);
+    ids.add(sp.id);
+    publicFile('konusmacilar', sp.photo, `${sp.id} fotoğrafı`);
+  }
+  if (k.visible && !(k.speakers || []).length) err('konusmacilar', 'visible:true ama konuşmacı yok');
+
+  // program
+  const p = c.program;
+  let prevEnd = null;
+  for (const [i, it] of (p.items || []).entries()) {
+    const at = `items[${i}]`;
+    if (!HHMM.test(it.start || '') || !HHMM.test(it.end || '')) err('program', `${at}: start/end "09:00" biçiminde olmalı`);
+    else {
+      if (it.end <= it.start) err('program', `${at}: bitiş başlangıçtan sonra olmalı`);
+      if (prevEnd && it.start < prevEnd) err('program', `${at}: önceki maddeyle çakışıyor (${it.start} < ${prevEnd})`);
+      prevEnd = it.end;
+    }
+    if (!PROGRAM_TYPES.includes(it.type)) err('program', `${at}: type şunlardan biri olmalı: ${PROGRAM_TYPES.join(', ')}`);
+    if (!str(it.title)) err('program', `${at}: "title" boş olamaz`);
+    if (it.speaker && !ids.has(it.speaker)) err('program', `${at}: konusmacilar.json içinde olmayan konuşmacı: "${it.speaker}"`);
+    if (it.type === 'oturum' && !it.speaker) warn('program', `${at}: oturumda konuşmacı yok`);
+  }
+  if (p.visible && !(p.items || []).length) err('program', 'visible:true ama madde yok');
+
+  // kayıt
+  const r = c.kayit;
+  if (!KAYIT_STATUS.includes(r.status)) err('kayit', `status şunlardan biri olmalı: ${KAYIT_STATUS.join(', ')}`);
+  if (r.status === 'acik' && !isHttps(r.url || '')) err('kayit', 'status "acik" ise url https:// ile başlayan bir link olmalı');
+  if (str(r.url) && !isHttps(r.url)) err('kayit', 'url https:// ile başlamalı');
+  if (str(r.url) && r.status !== 'acik') warn('kayit', 'url dolu ama status "acik" değil; buton görünmeyecek');
+
+  // diğer bölümler: görünürse boş olmasın
+  const needs = [
+    ['hakkinda', (x) => (x.paragraphs || []).length, 'paragraf yok'],
+    ['mekan', (x) => str(x.address) || str(x.mapsUrl) || (x.transport || []).length, 'adres/harita/ulaşım bilgisi yok'],
+    ['konaklama', (x) => (x.options || []).length || (x.notes || []).length, 'seçenek veya not yok'],
+    ['sponsorlar', (x) => (x.tiers || []).some((t) => (t.sponsors || []).length), 'sponsor yok'],
+    ['sss', (x) => (x.items || []).length, 'soru yok'],
+  ];
+  for (const [f, ok, msg] of needs) if (c[f].visible && !ok(c[f])) err(f, `visible:true ama ${msg}`);
+  if (!str(c.mekan.name)) err('mekan', '"name" boş olamaz (hero\'da kullanılıyor)');
+  if (str(c.mekan.mapsUrl) && !isHttps(c.mekan.mapsUrl)) err('mekan', 'mapsUrl https:// ile başlamalı');
+
+  for (const t of c.sponsorlar.tiers || [])
+    for (const sp of t.sponsors || []) {
+      if (!str(sp.name)) err('sponsorlar', 'her sponsorun "name" alanı olmalı');
+      publicFile('sponsorlar', sp.logo, `${sp.name} logosu`);
+    }
+  for (const [i, q] of (c.sss.items || []).entries())
+    if (!str(q.q) || !str(q.a)) err('sss', `items[${i}]: "q" ve "a" dolu olmalı`);
+
+  // iletişim
+  const ig = c.iletisim.instagram;
+  if (str(ig) && !/^[A-Za-z0-9._]+$/.test(ig)) err('iletisim', 'instagram yalnızca kullanıcı adı olmalı (@ ve link olmadan)');
+
+  return { errors, warnings };
+}

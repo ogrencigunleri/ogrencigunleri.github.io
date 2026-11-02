@@ -1,0 +1,33 @@
+{
+  "visible": true,
+  "sectionTitle": "Program",
+  "intro": "",
+  "items": [
+    { "start": "09:00", "end": "09:40", "type": "kayit", "title": "Kayıt ve Karşılama" },
+    { "start": "09:40", "end": "10:00", "type": "acilis", "title": "Açılış Konuşmaları" },
+    {
+      "start": "10:00", "end": "11:00", "type": "oturum", "label": "1. Oturum",
+      "title": "Direkt Kompozit Restorasyonlarda Başarıya Giden Yol: Klinik İpuçları ve Püf Noktaları",
+      "speaker": "duygu-tuncer"
+    },
+    { "start": "11:00", "end": "11:30", "type": "mola", "title": "Kahve Molası" },
+    {
+      "start": "11:30", "end": "12:30", "type": "oturum", "label": "2. Oturum",
+      "title": "İnsan Odaklı Klinik Yönetimine Bütünsel Bakış",
+      "speaker": "zerrin-isik-tufekci"
+    },
+    { "start": "12:30", "end": "14:00", "type": "yemek", "title": "Öğle Yemeği", "detail": "Tavuk Sote, Pirinç Pilavı, Salata" },
+    {
+      "start": "14:00", "end": "15:00", "type": "oturum", "label": "3. Oturum",
+      "title": "Hangimiz Daha Dijital?",
+      "speaker": "erhan-dursun"
+    },
+    { "start": "15:00", "end": "15:30", "type": "mola", "title": "Kahve Molası" },
+    {
+      "start": "15:30", "end": "16:30", "type": "oturum", "label": "4. Oturum",
+      "title": "Vücudun Gerçek Sahipleri: Oral Mikrobiyomu Anlamak",
+      "speaker": "funda-gokce-akbulut"
+    },
+    { "start": "16:30", "end": "17:15", "type": "kapanis", "title": "Kapanış Programı", "detail": "Ödüllü Kahoot Yarışması ve Kapanış" }
+  ]
+}

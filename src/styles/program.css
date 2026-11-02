@@ -1,0 +1,278 @@
+/* =========================================================
+   Program: animasyonlu zaman çizelgesi
+   ========================================================= */
+.section--program {
+  background: radial-gradient(55% 35% at 100% 0%, rgba(47, 128, 245, 0.09), transparent 70%);
+}
+.timeline {
+  --node: 2.5rem;
+  --time-w: 0rem;
+  --col-gap: var(--s-4);
+  --rail-x: calc(var(--node) / 2);
+  position: relative;
+  max-width: 60rem;
+}
+.timeline__rail {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: calc(var(--rail-x) - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--c-line);
+  overflow: hidden;
+}
+.timeline__progress {
+  position: absolute;
+  inset: 0;
+  background: var(--grad-rail);
+  transform-origin: 50% 0;
+}
+.timeline__list {
+  position: relative;
+  display: grid;
+  gap: var(--s-5);
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: var(--node) minmax(0, 1fr);
+  grid-template-areas:
+    'node time'
+    'node card';
+  column-gap: var(--col-gap);
+  row-gap: var(--s-2);
+}
+.tl-time {
+  grid-area: time;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: var(--node);
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.02em;
+  color: var(--c-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.tl-time time:first-child {
+  color: var(--c-text);
+}
+.tl-node {
+  grid-area: node;
+  display: flex;
+  justify-content: center;
+}
+.tl-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border: 1.5px solid var(--c-line-strong);
+  border-radius: 50%;
+  background: var(--c-navy-900);
+  color: var(--c-text-muted);
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 0.95rem;
+  transition:
+    background-color 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out),
+    color 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out);
+}
+.tl-dot .i {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.tl-item--oturum .tl-dot {
+  border-color: var(--c-turq-400);
+  color: var(--c-turq-300);
+}
+/* Çizgi bu maddeye ulaştığında (JS) nokta dolar */
+.tl-item.is-reached .tl-dot {
+  border-color: var(--c-turq-400);
+  color: var(--c-turq-300);
+}
+.tl-item--oturum.is-reached .tl-dot {
+  background: var(--grad-accent);
+  border-color: transparent;
+  color: var(--c-on-accent);
+  box-shadow: 0 0 0 5px rgba(61, 219, 211, 0.14);
+}
+
+/* ---------- Kartlar ---------- */
+.tl-card {
+  grid-area: card;
+  position: relative;
+  min-width: 0;
+}
+.tl-card--session {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border: 1px solid transparent;
+  border-radius: var(--r-lg);
+  background:
+    linear-gradient(#0c1d41, #0c1d41) padding-box,
+    linear-gradient(135deg, rgba(61, 219, 211, 0.6), rgba(90, 166, 255, 0.2) 35%, rgba(150, 190, 255, 0.1) 70%) border-box;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2);
+}
+@media (hover: hover) {
+  .tl-card--session:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      var(--shadow-card),
+      0 18px 50px -24px rgba(61, 219, 211, 0.45);
+  }
+}
+.tl-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.tl-dur {
+  color: var(--c-text-dim);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.tl-title {
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.tl-speaker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: var(--s-1);
+  font-weight: 600;
+}
+.tl-speaker a {
+  text-decoration: none;
+}
+.tl-speaker a:hover {
+  text-decoration: underline;
+}
+.tl-speaker__title {
+  color: var(--c-text-muted);
+  font-weight: 400;
+}
+.tl-detail {
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}
+.tl-detail__label {
+  color: var(--c-text-dim);
+  font-weight: 600;
+}
+
+.tl-card--compact {
+  padding: 0.8rem 1rem;
+  border: 1px dashed var(--c-line-strong);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.015);
+}
+.tl-compact__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+.tl-card--compact .tl-title {
+  font-size: 1rem;
+}
+.tl-card--compact .tl-detail {
+  margin-top: 0.3rem;
+}
+.tl-item--acilis .tl-card--compact,
+.tl-item--kapanis .tl-card--compact {
+  border-style: solid;
+  background: rgba(255, 255, 255, 0.03);
+}
+/* Kapanış: küçük altın vurgu */
+.tl-item--kapanis .tl-dot {
+  border-color: rgba(240, 195, 90, 0.55);
+  color: var(--c-gold-400);
+}
+.tl-item--kapanis .tl-card--compact {
+  border-color: rgba(240, 195, 90, 0.3);
+}
+
+/* ---------- Etkinlik günü: "Şu an" ---------- */
+.tl-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--r-pill);
+  background: rgba(240, 195, 90, 0.14);
+  color: var(--c-gold-400);
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tl-now[hidden] {
+  display: none;
+}
+.tl-now__pulse {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+  animation: now-pulse 1.6s ease-out infinite;
+}
+@keyframes now-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(240, 195, 90, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(240, 195, 90, 0);
+  }
+}
+.tl-item.is-now .tl-card {
+  box-shadow: var(--shadow-glow);
+}
+.tl-item.is-done .tl-card,
+.tl-item.is-done .tl-time {
+  opacity: 0.55;
+}
+
+.program__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-7);
+}
+
+/* ---------- Geniş ekran: saat solda, çizgi ortada, kart sağda ---------- */
+@media (min-width: 760px) {
+  .timeline {
+    --time-w: 7.25rem;
+    --col-gap: var(--s-5);
+    --rail-x: calc(var(--time-w) + var(--col-gap) + var(--node) / 2);
+  }
+  .tl-item {
+    grid-template-columns: var(--time-w) var(--node) minmax(0, 1fr);
+    grid-template-areas: 'time node card';
+  }
+  .tl-time {
+    justify-content: flex-end;
+    align-self: start;
+  }
+  .tl-card--compact {
+    align-self: start;
+  }
+  .program__actions {
+    padding-left: calc(var(--time-w) + var(--col-gap) * 2 + var(--node));
+  }
+}
