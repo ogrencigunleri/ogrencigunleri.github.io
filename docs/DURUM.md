@@ -45,7 +45,7 @@ _Son güncelleme: 2026-11-02 (1. oturum)_
 
 ## Sıradaki adım
 
-1. Projeyi kalıcı bir klasöre taşı (şu an oturuma ait geçici klasörde).
+1. Proje klasörü: `Masaüstü\ogrenci-gunleri-site` (2026-11-02'de geçici oturum klasöründen taşındı).
 2. Kullanıcı GitHub hesabı + boş depo açıp Pages kaynağını "GitHub Actions" yapacak; depo adresi gelince
    `git remote add origin …` + `git push -u origin main` (ilk push'ta tarayıcıda GitHub girişi açılır).
    Commit yazarı şimdilik depoya özel "Lokman Hekim Diş Hekimleri Topluluğu <ogrenci-gunleri@localhost>";
@@ -57,7 +57,7 @@ _Son güncelleme: 2026-11-02 (1. oturum)_
 ## Riskler
 
 - Site henüz canlı değil: GitHub hesabı/deposu yok. Instagram duyurusundan önce yayına almak gerekiyor.
-- Proje dosyaları geçici oturum klasöründe; oturum silinirse kaybolur (GitHub'a push edilene kadar).
+- GitHub'a push edilene kadar tek kopya Masaüstü'ndeki klasör; yedeği yok.
 - Lighthouse yerel sunucuda ölçüldü; GitHub Pages'te ağ gecikmesi farklı olabilir (yine de hedef rahat).
 - Canlı canvas animasyonu yalnız masaüstünde; telefonda tek kare + CSS. Gerçek cihazda görsel his
   kontrol edilmeli.
