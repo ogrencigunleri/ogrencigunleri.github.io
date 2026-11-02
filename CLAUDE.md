@@ -48,7 +48,7 @@ yükü gereksiz; HTML build sırasında JSON'dan üretilir, JS yalnızca süsler
 
 | Komut | Ne yapar |
 | --- | --- |
-| `npm run dev` | Geliştirme sunucusu (http://localhost:5173). İçerik JSON'u değişince sayfa yenilenir |
+| `npm run dev` | Geliştirme sunucusu (http://localhost:5173). İçerik JSON'u değişince sayfa yenilenir; **`build/` altındaki şablonlar değişince sunucuyu yeniden başlat** (eski şablon önbellekte kalıyor). Tarayıcı paneli için `.claude/launch.json` → `site` |
 | `npm run check` | İçerik doğrulama + gizli bölüm şablonlarını bellekte deneme |
 | `npm run build` | `dist/` üretir (doğrulama hatasında durur) |
 | `npm run preview` | `dist/`'i http://localhost:4173'te sunar |
