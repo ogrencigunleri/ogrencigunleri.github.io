@@ -26,6 +26,7 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 - **Arkadaşına gönder**: hero, footer, kayıt başarı ekranı; telefonda paylaşım menüsü, yoksa link kopyalanır.
 - **Ziyaretçi sayacı**: GoatCounter bağlantısı hazır (`ayarlar.json > analytics.goatcounter`); kullanıcı
   hesap açıp kodu verince çalışır (localhost'u saymaz). KVKK metnine çerezsiz istatistik notu o zaman eklenir.
+  3 Kasım 2026: kullanıcı "sayaç şimdilik kalsın" dedi; hesap açılmadı, kod boş (site sayaçsız yayında kalır).
 
 ### 2. oturum (devam) — Topluluk logosu, resmi ad
 
@@ -158,7 +159,8 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 4. **Mekân**: harita linki tamam (`maps.app.goo.gl/adDDDg5hZXizAvF78` → kullanıcının işaretlediği nokta
    39.905708, 32.750995; buton "Haritada aç", mekân kartı + her "Varış" kutusu). Varsa otopark / araçla
    geliş bilgisi.
-5. **Galeri görselleri** (4. Öğrenci Günleri) ve **GoatCounter kodu**; sponsorlar geldikçe logo+ad+link.
+5. **Galeri görselleri** (4. Öğrenci Günleri); sponsorlar geldikçe logo+ad+link. **GoatCounter kodu**
+   ertelendi (kullanıcı isteyince: goatcounter.com/signup, hesabı kullanıcı açar).
    Kayıt onay sorgulama sistemi sonra konuşulacak.
 6. **Konaklama** önerileri (şehir dışından gelenler için) → `konaklama.json`.
 7. **Sponsorlar**: isim, logo (SVG/şeffaf PNG), seviye, web sitesi → `sponsorlar.json`.
