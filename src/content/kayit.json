@@ -1,12 +1,32 @@
 {
-  "visible": false,
+  "visible": true,
   "sectionTitle": "Kayıt",
   "status": "yakinda",
+  "mode": "form",
   "url": "",
+  "endpoint": "",
   "buttonText": "Kayıt Ol",
   "intro": "",
   "deadline": "",
-  "fees": [],
+  "fee": "",
+  "payment": {
+    "accountName": "Lokman Hekim Üniversitesi İktisadi İşletmesi",
+    "iban": "TR83 0003 2000 0000 0135 3163 37"
+  },
+  "steps": [
+    "Kayıt ücretini aşağıdaki hesaba yatır.",
+    "Formu doldur ve dekontunu yükle.",
+    "Kongre günü karşılamada yaka kartını al."
+  ],
+  "form": {
+    "grades": ["1", "2", "3", "4", "5"],
+    "consent": "Ad soyad, üniversite, sınıf, telefon, e-posta ve dekont bilgilerimin 5. Öğrenci Günleri kaydı, ödeme kontrolü ve yaka kartı hazırlığı amacıyla Lokman Hekim Diş Hekimleri Topluluğu tarafından işlenmesini kabul ediyorum.",
+    "submitText": "Kaydımı gönder",
+    "successTitle": "Kaydın alındı!"
+  },
   "includes": [],
-  "notes": []
+  "notes": [
+    "Kayıt olup dekontunu yükleyen herkes katılımcı listesine yazılır. Yaka kartları kongre günü karşılamada verilir."
+  ],
+  "refundNote": "İade işlemleri için Instagram hesabımızdan bize yaz:"
 }

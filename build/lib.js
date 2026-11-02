@@ -48,7 +48,38 @@ export function variantPath(photo, suffix) {
 }
 export const avatarPath = (photo) => variantPath(photo, 'avatar') || photo;
 
-export const isRegistrationOpen = (kayit) => kayit.status === 'acik' && /^https:\/\//.test(kayit.url);
+const isHttps = (u) => /^https:\/\/\S+$/.test(u || '');
+
+// Kayıt durumu. mode "form": site içi form (Apps Script ucu), "link": harici form linki.
+// live    → canlıda açık (form için status "acik" + endpoint + fee gerekir)
+// preview → yalnız `npm run dev`te, canlı değilken yerel test ucuyla gösterilir
+export function registration(c, dev = false) {
+  const k = c.kayit;
+  const form = k.mode === 'form';
+  const live = form
+    ? k.visible && k.status === 'acik' && isHttps(k.endpoint) && filled(k.fee)
+    : k.status === 'acik' && isHttps(k.url);
+  const preview = dev && form && k.visible && !live;
+  return {
+    form,
+    live,
+    preview,
+    show: live || preview,
+    href: form ? '#kayit' : k.url,
+    external: !form,
+    endpoint: live ? k.endpoint : '/__kayit-test',
+  };
+}
+
+// IBAN sağlama (mod 97): yazım hatası varsa build durur
+export function validIban(iban) {
+  const s = String(iban || '').replace(/\s/g, '').toUpperCase();
+  if (!/^TR\d{24}$/.test(s)) return false;
+  const digits = (s.slice(4) + s.slice(0, 4)).replace(/[A-Z]/g, (ch) => ch.charCodeAt(0) - 55);
+  let m = 0;
+  for (const d of digits) m = (m * 10 + Number(d)) % 97;
+  return m === 1;
+}
 
 export const instagramUrl = (handle) => `https://www.instagram.com/${handle}/`;
 
@@ -97,6 +128,10 @@ const ICONS = {
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  copy: '<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>',
+  upload: '<path d="M12 15.5V4M7 9l5-5 5 5M5 20h14"/>',
+  alert: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.3h.01"/>',
+  'check-circle': '<circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.2"/>',
 };
 
 export const icon = (name, cls = '') =>

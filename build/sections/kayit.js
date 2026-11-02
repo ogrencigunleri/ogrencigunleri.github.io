@@ -1,43 +1,133 @@
-import { esc, icon, extLink, isRegistrationOpen } from '../lib.js';
+import { esc, icon, extLink, registration, instagramUrl } from '../lib.js';
 import { section } from './_section.js';
 
 export const id = 'kayit';
 export const nav = 'Kayıt';
 
-const STATUS = {
-  yakinda: { label: 'Yakında', cls: 'chip--muted' },
-  acik: { label: 'Kayıtlar açık', cls: 'chip--accent' },
-  kapali: { label: 'Kayıtlar kapandı', cls: 'chip--muted' },
+// Form modunda bölüm yalnızca kayıt canlıyken (ya da yerel önizlemede) görünür
+export const isVisible = (ctx) => {
+  const k = ctx.c.kayit;
+  return k.visible && (k.mode !== 'form' || registration(ctx.c, ctx.dev).show);
 };
 
-export function render({ c }) {
-  const r = c.kayit;
-  const open = isRegistrationOpen(r);
-  const st = STATUS[r.status];
-  const fees = (r.fees || [])
+const field = ({ name, label, type = 'text', autocomplete, inputmode, placeholder, max }) => `
+          <div class="field">
+            <label class="field__label" for="kayit-${name}">${esc(label)}</label>
+            <input class="field__input" id="kayit-${name}" name="${name}" type="${type}" required
+              ${autocomplete ? `autocomplete="${autocomplete}"` : ''} ${inputmode ? `inputmode="${inputmode}"` : ''}
+              ${placeholder ? `placeholder="${esc(placeholder)}"` : ''} maxlength="${max}" aria-describedby="kayit-${name}-hata">
+            <p class="field__error" id="kayit-${name}-hata" hidden></p>
+          </div>`;
+
+function form(ctx, reg) {
+  const r = ctx.c.kayit;
+  const f = r.form;
+  const ig = ctx.c.iletisim.instagram;
+  const grades = f.grades
     .map(
-      (f) => `
-      <li class="fee">
-        <span class="fee__label">${esc(f.label)}</span>
-        <span class="fee__price">${esc(f.price)}</span>
-        ${f.note ? `<span class="fee__note">${esc(f.note)}</span>` : ''}
-      </li>`,
+      (g) => `
+              <label class="choice"><input type="radio" name="grade" value="${esc(g)}" required><span>${esc(g)}</span></label>`,
     )
     .join('');
-  const includes = (r.includes || []).map((x) => `<li>${icon('check')}<span>${esc(x)}</span></li>`).join('');
+  const pay = r.payment;
+  const steps = (r.steps || []).map((s, i) => `<li><span class="reg-steps__no" aria-hidden="true">${i + 1}</span><span>${esc(s)}</span></li>`).join('');
   const notes = (r.notes || []).map((n) => `<li>${icon('info')}<span>${esc(n)}</span></li>`).join('');
+  const refund =
+    r.refundNote && ig
+      ? `<li>${icon('instagram')}<span>${esc(r.refundNote)} <a href="${instagramUrl(ig)}" ${extLink}>@${esc(ig)}</a></span></li>`
+      : '';
 
-  const body = `
-    <div class="card register" data-reveal>
-      <div class="register__head">
-        <span class="chip ${st.cls}">${icon('ticket')}${st.label}</span>
-        ${r.deadline ? `<span class="register__deadline">${icon('clock')}Son kayıt: ${esc(r.deadline)}</span>` : ''}
+  return `
+    <div class="register">
+      <div class="register__info" data-reveal>
+        ${steps ? `<ol class="reg-steps">${steps}</ol>` : ''}
+        <div class="card pay-card">
+          <p class="pay-card__label">${icon('ticket')}Ödeme bilgileri</p>
+          <dl class="pay-card__list">
+            ${r.fee ? `<div><dt>Tutar</dt><dd class="pay-card__fee">${esc(r.fee)}</dd></div>` : ''}
+            <div><dt>Hesap adı</dt><dd>${esc(pay.accountName)}</dd></div>
+            <div><dt>IBAN</dt><dd class="pay-card__iban">
+              <span class="iban" data-iban>${esc(pay.iban)}</span>
+              <button class="copy-btn" type="button" data-copy="${esc(pay.iban.replace(/\s/g, ''))}">${icon('copy')}<span data-copy-label>Kopyala</span></button>
+            </dd></div>
+          </dl>
+        </div>
+        ${notes || refund ? `<ul class="notes reg-notes">${notes}${refund}</ul>` : ''}
       </div>
-      ${r.intro ? `<p class="register__intro">${esc(r.intro)}</p>` : ''}
-      ${fees ? `<ul class="fees">${fees}</ul>` : ''}
-      ${includes ? `<ul class="checklist">${includes}</ul>` : ''}
-      ${open ? `<a class="btn btn--primary btn--lg" href="${esc(r.url)}" ${extLink} data-magnetic><span>${esc(r.buttonText)}</span>${icon('arrow-right')}</a>` : ''}
+
+      <div class="card register__form-wrap" data-reveal>
+        ${
+          reg.preview
+            ? `<p class="test-banner" role="note">${icon('alert')}<span><strong>Test modu.</strong> Bu form yalnızca bu bilgisayarda görünür; gönderilenler hiçbir yere kaydedilmez.</span></p>`
+            : ''
+        }
+        <form class="reg-form" data-reg-form data-endpoint="${esc(reg.endpoint)}" method="post" novalidate>
+          <noscript><p class="reg-form__status is-error">Kayıt formu için tarayıcında JavaScript açık olmalı.</p></noscript>
+          <h3 class="reg-form__title">Kayıt formu</h3>
+          ${field({ name: 'name', label: 'Ad Soyad', autocomplete: 'name', max: 80 })}
+          ${field({ name: 'university', label: 'Üniversite', autocomplete: 'organization', max: 120 })}
+          <fieldset class="field" aria-describedby="kayit-grade-hata">
+            <legend class="field__label">Sınıf</legend>
+            <div class="choices">${grades}
+            </div>
+            <p class="field__error" id="kayit-grade-hata" hidden></p>
+          </fieldset>
+          ${field({ name: 'phone', label: 'Telefon', type: 'tel', autocomplete: 'tel', inputmode: 'tel', placeholder: '05xx xxx xx xx', max: 20 })}
+          ${field({ name: 'email', label: 'E-posta', type: 'email', autocomplete: 'email', inputmode: 'email', max: 120 })}
+          <div class="field">
+            <span class="field__label" id="kayit-file-etiket">Dekont</span>
+            <label class="dropzone" data-dropzone>
+              <input class="dropzone__input" id="kayit-file" name="file" type="file" required
+                accept="application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif"
+                aria-labelledby="kayit-file-etiket" aria-describedby="kayit-file-bilgi kayit-file-hata">
+              ${icon('upload', 'dropzone__icon')}
+              <span class="dropzone__text" data-file-name>Dekontunu seç</span>
+              <span class="dropzone__hint" id="kayit-file-bilgi">PDF, JPG ya da PNG · en fazla 10 MB</span>
+            </label>
+            <p class="field__error" id="kayit-file-hata" hidden></p>
+          </div>
+          <div class="field">
+            <label class="check">
+              <input type="checkbox" name="consent" required aria-describedby="kayit-consent-hata">
+              <span class="check__box" aria-hidden="true">${icon('check')}</span>
+              <span class="check__text">${esc(f.consent)}</span>
+            </label>
+            <p class="field__error" id="kayit-consent-hata" hidden></p>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Web sitesi <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn--primary btn--lg btn--block reg-form__submit" type="submit" data-reg-submit disabled>
+            <span data-submit-label>${esc(f.submitText)}</span>${icon('arrow-right')}
+          </button>
+          <p class="reg-form__status" data-reg-status role="status" aria-live="polite"></p>
+        </form>
+        <div class="reg-success" data-reg-success hidden tabindex="-1">
+          ${icon('check-circle', 'reg-success__icon')}
+          <h3 class="reg-success__title">${esc(f.successTitle)}</h3>
+          <p class="reg-success__label">Kayıt numaran</p>
+          <p class="reg-success__no" data-reg-no></p>
+          ${(r.notes || []).map((n) => `<p class="reg-success__note">${esc(n)}</p>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+function linkMode(ctx, reg) {
+  const r = ctx.c.kayit;
+  const notes = (r.notes || []).map((n) => `<li>${icon('info')}<span>${esc(n)}</span></li>`).join('');
+  return `
+    <div class="card register register--link" data-reveal>
+      ${r.intro ? `<p>${esc(r.intro)}</p>` : ''}
+      ${reg.live ? `<a class="btn btn--primary btn--lg" href="${esc(r.url)}" ${extLink} data-magnetic><span>${esc(r.buttonText)}</span>${icon('arrow-right')}</a>` : ''}
     </div>
     ${notes ? `<ul class="notes" data-reveal>${notes}</ul>` : ''}`;
-  return section({ id, title: r.sectionTitle, body });
+}
+
+export function render(ctx) {
+  const r = ctx.c.kayit;
+  const reg = registration(ctx.c, ctx.dev);
+  const lead = [r.intro && `<p>${esc(r.intro)}</p>`, r.deadline && `<p>${icon('clock')} Son kayıt: ${esc(r.deadline)}</p>`]
+    .filter(Boolean)
+    .join('');
+  const body = reg.form ? form(ctx, reg) : linkMode(ctx, reg);
+  return section({ id, title: r.sectionTitle, lead: reg.form ? lead : '', body });
 }

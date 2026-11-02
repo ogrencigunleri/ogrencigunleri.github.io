@@ -1,5 +1,5 @@
 // İçerikten sayfanın <head> ve <body> HTML'ini üretir.
-import { esc, icon, iconSprite, instagramUrl, extLink, isRegistrationOpen } from './lib.js';
+import { esc, icon, iconSprite, instagramUrl, extLink, registration } from './lib.js';
 import { renderHero } from './sections/hero.js';
 import * as program from './sections/program.js';
 import * as hakkinda from './sections/hakkinda.js';
@@ -23,16 +23,18 @@ const FALLBACK_FACES = `
 @font-face{font-family:"Montserrat Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold");font-weight:800;size-adjust:112%;ascent-override:86%;descent-override:22%;line-gap-override:0%}
 @font-face{font-family:"Open Sans Fallback";src:local("Arial"),local("ArialMT"),local("Roboto"),local("Roboto-Regular");font-weight:400 600;size-adjust:105.4%;ascent-override:101.4%;descent-override:27.8%;line-gap-override:0%}`;
 
-export function buildContext(c, siteUrl) {
+// dev: `npm run dev` (kayıt formu canlı değilken yerel test ucuyla önizlenir)
+export function buildContext(c, siteUrl, { dev = false } = {}) {
   const speakersById = Object.fromEntries(c.konusmacilar.speakers.map((s) => [s.id, s]));
-  return { c, siteUrl, speakersById };
+  return { c, siteUrl, dev, speakersById };
 }
 
 export function renderSections(ctx) {
   const out = [];
   for (const sid of ctx.c.ayarlar.sections) {
     const mod = SECTIONS[sid];
-    if (!ctx.c[sid].visible) continue;
+    const visible = mod.isVisible ? mod.isVisible(ctx) : ctx.c[sid].visible;
+    if (!visible) continue;
     out.push({ id: sid, nav: mod.nav, html: mod.render(ctx) });
   }
   return out;
@@ -40,14 +42,16 @@ export function renderSections(ctx) {
 
 function header(ctx, sections) {
   const { c } = ctx;
-  const regOpen = isRegistrationOpen(c.kayit);
-  const links = sections.map((s) => `<li><a href="#${s.id}">${esc(s.nav)}</a></li>`).join('');
+  const reg = registration(c, ctx.dev);
+  // Kayıt açıkken "Kayıt Ol" düğmesi var; aynı yere giden menü linki tekrar etmesin
+  const navSections = reg.show ? sections.filter((s) => s.id !== 'kayit') : sections;
+  const links = navSections.map((s) => `<li><a href="#${s.id}">${esc(s.nav)}</a></li>`).join('');
   // En fazla 2 link telefonda yan yana sığar; 3+ linkte telefonda menü düğmesi
-  const compact = sections.length <= 2;
+  const compact = navSections.length <= 2;
   return `
 <a class="skip-link" href="#main">İçeriğe geç</a>
 <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
-<header class="site-header${compact ? ' site-header--compact' : ''}${sections.length > 1 ? ' site-header--multi' : ''}" data-header>
+<header class="site-header${compact ? ' site-header--compact' : ''}${navSections.length > 1 ? ' site-header--multi' : ''}" data-header>
   <div class="container site-header__inner">
     <a class="brand" href="#top" aria-label="${esc(c.ayarlar.fullName)}, sayfa başı">
       <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 40 44"><path d="M20 2.5 37.5 12.5v19L20 41.5 2.5 31.5v-19z"/></svg><span>${esc(c.ayarlar.edition.replace(/\D/g, ''))}</span></span>
@@ -59,7 +63,7 @@ function header(ctx, sections) {
     ${compact ? '' : `<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span class="sr-only">Menü</span>${icon('menu', 'nav-toggle__open')}${icon('close', 'nav-toggle__close')}</button>`}`
         : ''
     }
-    ${regOpen ? `<a class="btn btn--primary btn--sm site-header__cta" href="${esc(c.kayit.url)}" ${extLink}>${esc(c.kayit.buttonText)}</a>` : ''}
+    ${reg.show ? `<a class="btn btn--primary btn--sm site-header__cta" href="${esc(reg.href)}"${reg.external ? ` ${extLink}` : ''}>${esc(c.kayit.buttonText)}</a>` : ''}
   </div>
 </header>`;
 }
@@ -90,9 +94,10 @@ function footer({ c }) {
 </footer>`;
 }
 
-function regBar({ c }) {
-  if (!isRegistrationOpen(c.kayit)) return '';
-  return `<div class="reg-bar" data-reg-bar><a class="btn btn--primary btn--block" href="${esc(c.kayit.url)}" ${extLink}><span>${esc(c.kayit.buttonText)}</span>${icon('arrow-right')}</a></div>`;
+function regBar({ c, dev }) {
+  const reg = registration(c, dev);
+  if (!reg.show) return '';
+  return `<div class="reg-bar" data-reg-bar><a class="btn btn--primary btn--block" href="${esc(reg.href)}"${reg.external ? ` ${extLink}` : ''}><span>${esc(c.kayit.buttonText)}</span>${icon('arrow-right')}</a></div>`;
 }
 
 export function renderBody(ctx) {

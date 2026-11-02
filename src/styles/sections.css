@@ -395,7 +395,7 @@ html.has-dialog {
   display: none;
 }
 .no-js .route[hidden] {
-  display: block;
+  display: block !important;
 }
 
 /* Güzergâh: PDF'teki adım akışı (kutu → tarifli ok → kutu) */
@@ -589,55 +589,419 @@ a.sponsor:hover {
 /* ---------- Kayıt ---------- */
 .register {
   display: grid;
-  gap: var(--s-5);
+  gap: var(--s-6);
+}
+@media (min-width: 960px) {
+  .register {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+  }
+  .register__info {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-5));
+  }
+}
+.register--link {
   justify-items: start;
   max-width: 44rem;
-  padding: var(--s-6);
-  border-color: rgba(61, 219, 211, 0.3);
 }
-.register__head {
+.register__info {
+  display: grid;
+  gap: var(--s-5);
+}
+.reg-steps {
+  display: grid;
+  gap: var(--s-3);
+  counter-reset: none;
+}
+.reg-steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-weight: 600;
+}
+.reg-steps__no {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--grad-accent);
+  color: var(--c-on-accent);
+  font-family: var(--font-head);
+  font-weight: 800;
+}
+.pay-card {
+  display: grid;
+  gap: var(--s-3);
+  border-color: rgba(61, 219, 211, 0.35);
+}
+.pay-card__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--c-turq-400) !important;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+.pay-card__list {
+  display: grid;
+  gap: var(--s-3);
+}
+.pay-card__list dt {
+  color: var(--c-text-dim);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pay-card__list dd {
+  font-weight: 600;
+}
+.pay-card__fee {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: var(--fs-xl);
+  color: var(--c-turq-300);
+}
+.pay-card__iban {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--s-3);
+  gap: var(--s-2) var(--s-3);
 }
-.register__deadline {
+.iban {
+  font-size: var(--fs-md);
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+  word-break: break-word;
+}
+.copy-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--c-text-muted);
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--c-text);
+  font-weight: 600;
   font-size: var(--fs-sm);
-  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-1),
+    background-color var(--dur-1);
 }
-.register__intro {
-  font-size: var(--fs-md);
+.copy-btn:hover {
+  border-color: var(--c-turq-400);
 }
-.fees {
-  display: grid;
-  gap: var(--s-2);
-  width: 100%;
-}
-.fee {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.15rem var(--s-4);
-  padding: var(--s-3) var(--s-4);
-  border: 1px solid var(--c-line);
-  border-radius: var(--r-md);
-}
-.fee__label {
-  font-weight: 600;
-}
-.fee__price {
-  font-family: var(--font-head);
-  font-weight: 800;
+.copy-btn.is-done {
+  border-color: var(--c-turq-400);
+  background: rgba(61, 219, 211, 0.12);
   color: var(--c-turq-300);
 }
-.fee__note {
-  grid-column: 1 / -1;
-  color: var(--c-text-muted);
+.reg-notes {
+  margin-top: 0;
+}
+.reg-notes a {
+  color: var(--c-turq-300);
+  font-weight: 600;
+}
+
+/* Form */
+.register__form-wrap {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  border-color: rgba(61, 219, 211, 0.3);
+}
+@media (min-width: 640px) {
+  .register__form-wrap {
+    padding: var(--s-6);
+  }
+}
+.test-banner {
+  display: flex;
+  gap: 0.6rem;
+  padding: var(--s-3) var(--s-4);
+  border: 1px dashed rgba(240, 195, 90, 0.6);
+  border-radius: var(--r-md);
+  background: rgba(240, 195, 90, 0.08);
+  color: var(--c-text) !important;
   font-size: var(--fs-sm);
 }
+.test-banner .i {
+  margin-top: 0.1em;
+  color: var(--c-gold-400);
+}
+.reg-form {
+  display: grid;
+  gap: var(--s-4);
+}
+.reg-form__title {
+  font-size: var(--fs-xl);
+}
+.field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.field__label {
+  padding: 0;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.field__input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-md);
+  background: rgba(5, 12, 29, 0.6);
+  color: var(--c-text);
+  font: inherit;
+  font-size: 1rem; /* 16px: iOS odaklanınca yakınlaştırmasın */
+  transition:
+    border-color var(--dur-1),
+    box-shadow var(--dur-1);
+}
+.field__input::placeholder {
+  color: var(--c-text-dim);
+}
+.field__input:focus {
+  outline: none;
+  border-color: var(--c-turq-400);
+  box-shadow: 0 0 0 3px rgba(61, 219, 211, 0.25);
+}
+.field__input[aria-invalid='true'],
+.field.is-invalid .choice span,
+.dropzone.is-invalid {
+  border-color: var(--c-danger);
+}
+.field__error {
+  display: flex;
+  gap: 0.35rem;
+  color: var(--c-danger) !important;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.field__error[hidden] {
+  display: none;
+}
+/* Sınıf seçimi: çip görünümlü radyo */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.choice {
+  position: relative;
+}
+.choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.choice span {
+  display: grid;
+  place-items: center;
+  min-width: 3.25rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-pill);
+  background: rgba(5, 12, 29, 0.6);
+  font-family: var(--font-head);
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-1),
+    background-color var(--dur-1),
+    color var(--dur-1);
+}
+.choice span:hover {
+  border-color: rgba(61, 219, 211, 0.6);
+}
+.choice input:checked + span {
+  border-color: transparent;
+  background: var(--grad-accent);
+  color: var(--c-on-accent);
+}
+.choice input:focus-visible + span {
+  outline: 2px solid var(--c-turq-300);
+  outline-offset: 3px;
+}
+/* Dekont yükleme alanı */
+.dropzone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: var(--s-5) var(--s-4);
+  border: 1.5px dashed var(--c-line-strong);
+  border-radius: var(--r-md);
+  background: rgba(5, 12, 29, 0.45);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-1),
+    background-color var(--dur-1);
+}
+.dropzone:hover,
+.dropzone.is-drag {
+  border-color: var(--c-turq-400);
+  background: rgba(61, 219, 211, 0.06);
+}
+.dropzone:focus-within {
+  outline: 2px solid var(--c-turq-300);
+  outline-offset: 3px;
+}
+.dropzone.has-file {
+  border-style: solid;
+  border-color: rgba(61, 219, 211, 0.6);
+}
+.dropzone__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.dropzone__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--c-turq-400);
+}
+.dropzone__text {
+  font-weight: 600;
+  word-break: break-word;
+}
+.dropzone__hint {
+  color: var(--c-text-dim);
+  font-size: var(--fs-xs);
+}
+/* KVKK onayı */
+.check {
+  position: relative;
+  display: flex;
+  gap: var(--s-3);
+  cursor: pointer;
+}
+.check input {
+  position: absolute;
+  opacity: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.check__box {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  margin-top: 0.1rem;
+  border: 1.5px solid var(--c-line-strong);
+  border-radius: 6px;
+  background: rgba(5, 12, 29, 0.6);
+  color: transparent;
+  transition:
+    background-color var(--dur-1),
+    border-color var(--dur-1);
+}
+.check__box .i {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 2.5;
+}
+.check input:checked + .check__box {
+  border-color: transparent;
+  background: var(--grad-accent);
+  color: var(--c-on-accent);
+}
+.check input:focus-visible + .check__box {
+  outline: 2px solid var(--c-turq-300);
+  outline-offset: 3px;
+}
+.check input[aria-invalid='true'] + .check__box {
+  border-color: var(--c-danger);
+}
+.check__text {
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+/* Bal küpü: insanlar görmez */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.reg-form__submit[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+.reg-form__status {
+  min-height: 1.5em;
+  color: var(--c-text-muted) !important;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.reg-form__status.is-error {
+  color: var(--c-danger) !important;
+}
+/* Başarı ekranı */
+.reg-success {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+  padding: var(--s-5) 0;
+  text-align: center;
+}
+.reg-success:focus {
+  outline: none;
+}
+.reg-success__icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--c-turq-400);
+}
+.reg-success__title {
+  font-size: var(--fs-xl);
+}
+.reg-success__label {
+  margin-top: var(--s-2);
+  color: var(--c-text-dim) !important;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+.reg-success__no {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+}
+.reg-success__note {
+  max-width: 28rem;
+  margin-top: var(--s-2);
+}
+
 
 /* ---------- SSS ---------- */
 .faqs {

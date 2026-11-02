@@ -4,6 +4,26 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 
 ## Yapıldı
 
+### 2. oturum (devam) — Site içi kayıt formu (canlıda henüz kapalı)
+
+- İstek: form siteye gömülü olsun, dekont yüklensin, kayıtlar e-tabloda listelensin. Çözüm: kendi
+  tasarımımızda form + Google Apps Script (ücretsiz; katılımcıdan Google girişi istemez, Instagram uygulama
+  içi tarayıcıda çalışır) → "Kayıtlar" e-tablosu + Drive'da "Dekontlar" klasörü. Kod `apps-script/kayit.gs`,
+  kurulum `docs/KAYIT-KURULUM.md` (kullanıcı kendi Google hesabında yapacak).
+- Alanlar (kullanıcı onayıyla): Ad Soyad, Üniversite, Sınıf (yalnız 1–5), Telefon, E-posta (zorunlu),
+  Dekont (PDF/JPG/PNG/HEIC, ≤10 MB), KVKK onayı (önerilen metin + telefon/e-posta eklendi). Bal küpü alanı.
+- Ödeme kartı: Lokman Hekim Üniversitesi İktisadi İşletmesi, IBAN TR83 0003 2000 0000 0135 3163 37
+  (mod-97 geçerli, banka kodu 00032; kopyala düğmesi). Notlar: "Kayıt olup dekontunu yükleyen herkes
+  katılımcı listesine yazılır. Yaka kartları kongre günü karşılamada verilir." + iade için Instagram.
+- Kayıt açıkken hero/üst çubuk/mobil alt çubukta "Kayıt Ol" → `#kayit`; menüdeki "Kayıt" linki tekrar
+  etmesin diye çıkarılır.
+- Canlı kuralı: `status: "acik"` + `endpoint` + `fee` olmadan form canlı HTML'e girmez; `npm run dev`te
+  "Test modu" bandıyla yerel test ucuna gönderir. Uçtan uca test (boş gönderim → 7 hata, doldurma,
+  dekont, TEST-0001 başarı ekranı, IBAN kopyalama) mobil + masaüstü geçti.
+- Hata düzeltmesi: `[hidden]` özniteliği bileşen `display` kurallarınca eziliyordu (başarı paneli baştan
+  görünüyordu); temel stile `[hidden]{display:none!important}` eklendi.
+- Lighthouse mobil 100/100/100/100.
+
 ### 2. oturum (devam) — Mekân ve Ulaşım bölümü açıldı
 
 - Kaynak: kullanıcının `Masaüstü\Kongre Ulaşım Rehberi.pdf` (5 sayfa akış şeması). `mekan.json` →
@@ -79,8 +99,10 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 
 ## Bekleyen bilgiler (öncelik sırasıyla)
 
-1. **Kayıt formu linki** (+ kayıt açılış tarihi/son tarih) → hero butonu ve Kayıt bölümü.
-2. **Ücret** var mı, varsa tutar(lar), neyi kapsıyor (öğle yemeği, kahve, sertifika?) → `kayit.json`.
+1. **Kayıt ücreti** (tutar; varsa ücrete dahil olanlar, son kayıt tarihi) → `kayit.json > fee`.
+2. **Apps Script web uygulaması adresi** → `kayit.json > endpoint` (kullanıcı `docs/KAYIT-KURULUM.md`'yi
+   uygulayacak). İkisi gelince `status: "acik"` yapılır, form canlıya çıkar; ilk gerçek kayıtla e-tablo
+   ve Drive klasörü kontrol edilir.
 3. Konuşmacılar tamam (fotoğraf + özgeçmiş + kurum). Açık küçük noktalar: Zerrin Işık Tüfekçi metninde
    "Pisa kentindeki Guglielmo Marconi Üniversitesi" geçiyor (üniversite Roma merkezli bilinir; aynen
    bırakıldı, kullanıcıya not edildi). "Eot Klinik" yazımı (EOT?) teyit edilebilir.

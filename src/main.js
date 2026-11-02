@@ -16,6 +16,23 @@ initProgramNow();
 initSpeakers();
 initRoutes();
 
+// Kayıt formu kodu bölüm ekrana yaklaşınca yüklenir
+const regSection = document.getElementById('kayit');
+if (regSection) {
+  const loadRegister = () => import('./js/register.js').then((m) => m.initRegister(regSection));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        loadRegister();
+      },
+      { rootMargin: '800px 0px' },
+    );
+    io.observe(regSection);
+  } else loadRegister();
+}
+
 // Kartlarda imleci izleyen ışık (yalnız fare/trackpad)
 if (finePointer()) {
   document.addEventListener(

@@ -140,6 +140,11 @@ p {
   }
 }
 
+/* hidden özniteliği her zaman gizler (bileşenlerdeki display: grid/flex bunu ezmesin) */
+[hidden] {
+  display: none !important;
+}
+
 /* ---------- Erişilebilirlik ---------- */
 :focus-visible {
   outline: 2px solid var(--c-turq-300);

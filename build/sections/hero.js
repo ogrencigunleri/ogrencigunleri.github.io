@@ -1,15 +1,16 @@
-import { esc, icon, instagramUrl, extLink, isRegistrationOpen, trTime } from '../lib.js';
+import { esc, icon, instagramUrl, extLink, registration, trTime } from '../lib.js';
 
-export function renderHero({ c, firstSectionId }) {
+export function renderHero({ c, dev, firstSectionId }) {
   const s = c.ayarlar;
   const ig = c.iletisim.instagram;
-  const regOpen = isRegistrationOpen(c.kayit);
+  const reg = registration(c, dev);
+  const regOpen = reg.show;
   const startTime = trTime(s.start.slice(11, 16));
   const numeral = s.edition.replace(/\D/g, '');
 
   const actions = [
     regOpen &&
-      `<a class="btn btn--primary btn--lg" href="${esc(c.kayit.url)}" ${extLink} data-magnetic><span>${esc(c.kayit.buttonText)}</span>${icon('arrow-right')}</a>`,
+      `<a class="btn btn--primary btn--lg" href="${esc(reg.href)}"${reg.external ? ` ${extLink}` : ''} data-magnetic><span>${esc(c.kayit.buttonText)}</span>${icon(reg.external ? 'arrow-right' : 'arrow-down', reg.external ? '' : 'i--down')}</a>`,
     c.program.visible &&
       `<a class="btn ${regOpen ? 'btn--ghost' : 'btn--primary'} btn--lg" href="#program" data-magnetic><span>Programı incele</span>${icon('arrow-down', 'i--down')}</a>`,
   ].filter(Boolean);

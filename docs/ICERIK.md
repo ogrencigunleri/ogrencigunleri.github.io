@@ -96,13 +96,18 @@ Logo: `public/images/sponsorlar/…` (SVG veya şeffaf PNG/WebP).
 
 | Alan | Açıklama |
 | --- | --- |
+| `mode` | `form` (site içi form + Apps Script) · `link` (harici form linki) |
 | `status` | `yakinda` · `acik` · `kapali` |
-| `url` | Harici kayıt formu (https). **Hero ve üst çubuktaki "Kayıt Ol" butonu yalnızca `status: "acik"` ve `url` doluyken görünür.** Mobilde altta sabit kayıt çubuğu da açılır |
+| `endpoint` | `form` modunda Apps Script web uygulaması adresi (`docs/KAYIT-KURULUM.md`) |
+| `fee` | Kayıt ücreti, ör. `"350 TL"`. **Form canlıda yalnızca `status: "acik"` + `endpoint` + `fee` doluyken görünür** (hero/üst çubuk/mobil alt çubuk "Kayıt Ol" dahil) |
+| `url` | `link` modunda harici form (https) |
 | `buttonText` | "Kayıt Ol" |
-| `intro`, `deadline` | Serbest metin |
-| `fees` | `[{ "label", "price", "note" }]` |
-| `includes` | Ücrete dahil olanlar (metin listesi) |
-| `notes` | Ek notlar |
+| `payment` | `{ "accountName", "iban" }` — IBAN build'de doğrulanır |
+| `steps` | Formun yanındaki numaralı adımlar (metin listesi) |
+| `form` | `grades` (sınıf seçenekleri), `consent` (KVKK onay metni), `submitText`, `successTitle` |
+| `notes` | Ödeme kartının altında ve başarı ekranında görünen notlar |
+| `refundNote` | İade notu; sonuna Instagram hesabı (`iletisim.json`) linki eklenir |
+| `intro`, `deadline`, `includes` | İsteğe bağlı |
 
 ## sss.json
 

@@ -29,6 +29,7 @@
   --c-text-muted: #a7b7d2; /* 9:1 */
   --c-text-dim: #8193b4; /* 6:1 — yalnızca küçük yardımcı metin */
   --c-on-accent: #04101f; /* turkuaz/mavi buton üstü */
+  --c-danger: #ff9d9d; /* form hataları; zeminde 9:1 */
 
   --grad-accent: linear-gradient(115deg, var(--c-turq-400) 0%, var(--c-blue-400) 100%);
   --grad-text: linear-gradient(100deg, var(--c-turq-300) 0%, var(--c-turq-400) 40%, var(--c-blue-400) 100%);

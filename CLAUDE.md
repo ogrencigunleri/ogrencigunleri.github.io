@@ -75,6 +75,24 @@ yükü gereksiz; HTML build sırasında JSON'dan üretilir, JS yalnızca süsler
 
 Test için: adrese `?simdi=2026-12-05T10:30` eklemek o anı (İstanbul saati) simüle eder (geri sayım ve "Şu an").
 
+### Kayıt formu (site içi, ücretsiz arka uç)
+
+- Akış: `#kayit` bölümündeki form (`build/sections/kayit.js`, `src/js/register.js`) → JSON'u `text/plain`
+  olarak Google Apps Script web uygulamasına POST eder (`apps-script/kayit.gs`) → dekont topluluğun
+  Drive klasörüne, satır "Kayıtlar" e-tablosuna yazılır, `ÖG5-0001` gibi kayıt no döner.
+  Kurulumu kullanıcı kendi Google hesabında yapar: `docs/KAYIT-KURULUM.md`.
+- **Canlıya çıkma kuralı** (`build/lib.js > registration`): `kayit.json` → `mode: "form"`,
+  `status: "acik"`, `endpoint` (https://script.google.com/macros/s/…/exec) **ve** `fee` dolu olmalı.
+  Eksikse bölüm ve "Kayıt Ol" düğmeleri canlı HTML'e hiç girmez (build uyarı verir).
+- `npm run dev`te canlı değilken form **test modunda** görünür: sarı "Test modu" bandı, istekler yerel
+  `/__kayit-test` ucuna gider (Apps Script doğrulamasının aynısı, hiçbir şey kaydetmez, `TEST-0001` döner).
+- Formdaki alan/sınıf listesi değişirse `apps-script/kayit.gs` (AYAR.siniflar, doğrulama) ve
+  `build/plugin.js` test ucu da güncellenmeli; kullanıcıya Apps Script'te "Yeni sürüm" dağıtması söylenmeli.
+- IBAN build sırasında mod-97 ile doğrulanır. Gönder düğmesi JS yüklenene kadar kapalı (form verisi URL'ye
+  düşmesin), form `method="post"`. Büyük fotoğraf dekontlar tarayıcıda ≤2000 px JPEG'e küçültülür, sınır 10 MB.
+- Kişisel veri: KVKK onay kutusu zorunlu (metin `kayit.json > form.consent`). E-tabloda formül enjeksiyonu
+  engellenir. Dekont klasörü herkese açık paylaşılmamalı.
+
 ## Klasörler
 
 ```
@@ -144,7 +162,7 @@ footer/iletisim her zaman var). Sıra `ayarlar.json > sections`.
 ## Kapsam dışı (Faz 2 — şimdi yapma)
 
 - Site içi yapay zekâ asistanı (bilgi kaynağı `src/content/*.json` olacak).
-- QR biletli kayıt sistemi. Şimdilik kayıt = harici form linki (`kayit.json > url`).
+- QR biletli kayıt sistemi. Şimdilik kayıt = site içi form + Apps Script (e-tablo + Drive), yukarıda.
 
 ## Commit
 

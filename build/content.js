@@ -2,6 +2,7 @@
 // Hata = build durur (bozuk içerik yayına çıkmaz). Uyarı = build devam eder, konsolda görünür.
 import fs from 'node:fs';
 import path from 'node:path';
+import { validIban } from './lib.js';
 
 export const CONTENT_FILES = [
   'ayarlar',
@@ -103,12 +104,26 @@ function validate(c, root) {
   }
   if (p.visible && !(p.items || []).length) err('program', 'visible:true ama madde yok');
 
-  // kayıt
+  // kayıt: mode "form" (site içi form + Apps Script) ya da "link" (harici form)
   const r = c.kayit;
+  const mode = r.mode || 'link';
   if (!KAYIT_STATUS.includes(r.status)) err('kayit', `status şunlardan biri olmalı: ${KAYIT_STATUS.join(', ')}`);
-  if (r.status === 'acik' && !isHttps(r.url || '')) err('kayit', 'status "acik" ise url https:// ile başlayan bir link olmalı');
+  if (!['form', 'link'].includes(mode)) err('kayit', 'mode "form" ya da "link" olmalı');
   if (str(r.url) && !isHttps(r.url)) err('kayit', 'url https:// ile başlamalı');
-  if (str(r.url) && r.status !== 'acik') warn('kayit', 'url dolu ama status "acik" değil; buton görünmeyecek');
+  if (str(r.endpoint) && !isHttps(r.endpoint)) err('kayit', 'endpoint https:// ile başlamalı');
+  if (mode === 'form') {
+    if (!validIban(r.payment?.iban)) err('kayit', 'payment.iban geçersiz (TR + 24 hane; sağlama haneleri tutmuyor)');
+    if (!str(r.payment?.accountName)) err('kayit', 'payment.accountName boş olamaz');
+    if (!(r.form?.grades || []).length) err('kayit', 'form.grades boş olamaz');
+    if (!str(r.form?.consent)) err('kayit', 'form.consent (KVKK onay metni) boş olamaz');
+    if (r.status === 'acik' && !(isHttps(r.endpoint) && str(r.fee)))
+      err('kayit', 'status "acik" için endpoint (Apps Script adresi) ve fee (ücret) dolu olmalı');
+    if (r.visible && r.status !== 'acik')
+      warn('kayit', 'form canlıda gizli (status/endpoint/fee bekleniyor); `npm run dev`de test modunda görünür');
+  } else {
+    if (r.status === 'acik' && !isHttps(r.url)) err('kayit', 'status "acik" ise url https:// ile başlayan bir link olmalı');
+    if (str(r.url) && r.status !== 'acik') warn('kayit', 'url dolu ama status "acik" değil; buton görünmeyecek');
+  }
 
   // diğer bölümler: görünürse boş olmasın
   const needs = [
