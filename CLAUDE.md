@@ -87,7 +87,12 @@ Test için: adrese `?simdi=2026-12-05T10:30` eklemek o anı (İstanbul saati) si
 - `npm run dev`te canlı değilken form **test modunda** görünür: sarı "Test modu" bandı, istekler yerel
   `/__kayit-test` ucuna gider (Apps Script doğrulamasının aynısı, hiçbir şey kaydetmez, `TEST-0001` döner).
 - Formdaki alan/sınıf listesi değişirse `apps-script/kayit.gs` (AYAR.siniflar, doğrulama) ve
-  `build/plugin.js` test ucu da güncellenmeli; kullanıcıya Apps Script'te "Yeni sürüm" dağıtması söylenmeli.
+  `build/plugin.js` test ucu da güncellenmeli; Apps Script'te "Yeni sürüm" dağıtılmalı (adres aynı kalır).
+- Kurulu durum: topluluğun Workspace hesabında "5. Öğrenci Günleri Kayıtlar" e-tablosu + bağlı
+  "Öğrenci Günleri Kayıt" projesi (web uygulaması, Ben / Herkes; şu an 2. sürüm). Tarayıcı panelinden
+  güncellerken: panel yeni sekme açtırmaz (Uzantılar → Apps Komut Dosyası'nı kullanıcı tıklar); kodu
+  editöre `monaco.editor.getEditors()[0]` + `executeEdits` ile koy (klavyeyle yazdırma otomatik parantez
+  kapatma yüzünden kodu bozar); izin pencerelerini kullanıcı açar ve onaylar.
 - IBAN build sırasında mod-97 ile doğrulanır. Gönder düğmesi JS yüklenene kadar kapalı (form verisi URL'ye
   düşmesin), form `method="post"`. Büyük fotoğraf dekontlar tarayıcıda ≤2000 px JPEG'e küçültülür, sınır 10 MB.
 - Kişisel veri: KVKK onay kutusu zorunlu (metin `kayit.json > form.consent`). E-tabloda formül enjeksiyonu

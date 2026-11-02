@@ -4,7 +4,22 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 
 ## Yapıldı
 
-### 2. oturum (devam) — Site içi kayıt formu (canlıda henüz kapalı)
+### 2. oturum (devam) — Kayıt arka ucu kuruldu, form açık (`status: "acik"`)
+
+- Kullanıcı isteğiyle kurulum tarayıcı panelinden yapıldı (giriş ve iki izin adımını kullanıcı yaptı):
+  topluluğun lhu.edu.tr Google Workspace hesabında **"5. Öğrenci Günleri Kayıtlar"** e-tablosu
+  (yerel ayar Türkiye, saat dilimi İstanbul) → bağlı Apps Script projesi **"Öğrenci Günleri Kayıt"**
+  (kod `apps-script/kayit.gs` ile birebir) → `kurulumTesti` ile "Kayıtlar" sayfası ve Drive'da
+  "5. Öğrenci Günleri — Dekontlar" klasörü → web uygulaması (Ben / Herkes), kullanıcı onayıyla.
+- `kayit.json`: `endpoint` = web uygulaması adresi, `fee` = 700 TL, `status: "acik"` → form canlı build'de.
+- Uçtan uca deneme (kullanıcı onayıyla, sahte verilerle): yerel siteden gönderim 4 sn'de **ÖG5-0001**
+  döndü; e-tabloda satır + Drive'da dekont oluştu. **Bu test satırı ve dosyası silinmeli** (aşağıda).
+- Bulunan hata: boşluksuz telefon (05…) e-tabloda sayıya dönüp baştaki 0'ı kaybediyordu → telefon metin
+  olarak yazılıyor; Apps Script'te **2 numaralı sürüm** aynı adreste yayınlandı.
+- Not: Panel yeni sekme açtırmıyor; Apps Script düzenleyicisini kullanıcı açtı. Kod editöre Monaco
+  arayüzüyle birebir yerleştirildi (yazdırınca otomatik parantez kapatma kodu bozuyor).
+
+### 2. oturum (devam) — Site içi kayıt formu
 
 - İstek: form siteye gömülü olsun, dekont yüklensin, kayıtlar e-tabloda listelensin. Çözüm: kendi
   tasarımımızda form + Google Apps Script (ücretsiz; katılımcıdan Google girişi istemez, Instagram uygulama
@@ -99,10 +114,10 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 
 ## Bekleyen bilgiler (öncelik sırasıyla)
 
-1. Kayıt ücreti tamam: **700 TL** (`kayit.json > fee`). Varsa ücrete dahil olanlar ve son kayıt tarihi.
-2. **Apps Script web uygulaması adresi** → `kayit.json > endpoint` (kullanıcı `docs/KAYIT-KURULUM.md`'yi
-   uygulayacak). Adres gelince `status: "acik"` yapılır, form canlıya çıkar; ilk gerçek kayıtla e-tablo
-   ve Drive klasörü kontrol edilir.
+1. Kayıt tamam (700 TL, arka uç kurulu). İsteğe bağlı: ücrete dahil olanlar, son kayıt tarihi.
+2. **Kullanıcı yapacak:** "Kayıtlar" sayfasındaki 2. satırı (ÖG5-0001 · TEST Silinecek) ve Drive'daki
+   "ÖG5-0001 TEST Silinecek.png" dosyasını silmek (silinince gerçek kayıtlar ÖG5-0001'den başlar).
+   E-tabloyu yalnız organizasyon ekibiyle kişi adıyla paylaşmak.
 3. Konuşmacılar tamam (fotoğraf + özgeçmiş + kurum). Açık küçük noktalar: Zerrin Işık Tüfekçi metninde
    "Pisa kentindeki Guglielmo Marconi Üniversitesi" geçiyor (üniversite Roma merkezli bilinir; aynen
    bırakıldı, kullanıcıya not edildi). "Eot Klinik" yazımı (EOT?) teyit edilebilir.
@@ -138,6 +153,9 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 - WhatsApp paylaşım önizlemesini önbellekler: `og.jpg` sonradan değişirse eski görsel görünebilir.
 - GitHub Pages ücretsiz planda depo herkese açık olmalı (içerik zaten herkese açık; sorun değil).
 - Sistemdeki Edge 156 Playwright ile uyumsuz; script'ler Playwright'ın kendi Chromium'unu kullanıyor.
+- Kayıt arka ucu topluluğun üniversite (Workspace) hesabında; üniversite BT yönetimi "Herkes" erişimli
+  web uygulamalarını kapatırsa form çalışmaz (o hesapla tarayıcıda adres açılıp `{"ok":true…}` kontrol edilir).
+  Canlıya çıkınca ilk gerçek kayıtlar e-tabloda izlenmeli.
 - Ulaşım bilgileri kullanıcının PDF'ine dayanıyor; EGO hat numaraları (442, 339, 419) değişebilir,
   sitede "EGO Cep'ten kontrol edin" notu var. Etkinlik haftası bir kez gözden geçirilmeli.
 - Orijinal fotoğraflar (`kaynak/`) git'te değil (EXIF/konum riski); yedekleri Masaüstü'ndeki kopyalar.

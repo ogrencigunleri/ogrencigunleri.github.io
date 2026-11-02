@@ -1,10 +1,10 @@
 {
   "visible": true,
   "sectionTitle": "Kayıt",
-  "status": "yakinda",
+  "status": "acik",
   "mode": "form",
   "url": "",
-  "endpoint": "",
+  "endpoint": "https://script.google.com/macros/s/AKfycbw8-S_zl23kC07VGnwXqKDaT6tp-UTe9D1fHWH63Jtjlr7QdeaVhxxZsUxkbiTy2-jf/exec",
   "buttonText": "Kayıt Ol",
   "intro": "",
   "deadline": "",

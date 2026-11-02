@@ -85,8 +85,9 @@ function doPost(e) {
     const sayfa = sayfaAl();
     const no = AYAR.onEk + String(sayfa.getLastRow()).padStart(4, '0'); // 1. satır başlık
     const dekont = klasorAl().createFile(Utilities.newBlob(bayt, dosya.type, no + ' ' + k.ad + '.' + uzanti));
+    // Telefon metin olarak yazılsın: yoksa e-tablo sayıya çevirip baştaki 0'ı siler
     sayfa.appendRow(
-      [no, new Date(), k.ad, k.uni, k.sinif, k.tel, k.eposta, dekont.getUrl(), 'Evet', 'Kontrol bekliyor', ''].map(hucre),
+      [no, new Date(), k.ad, k.uni, k.sinif, "'" + k.tel, k.eposta, dekont.getUrl(), 'Evet', 'Kontrol bekliyor', ''].map(hucre),
     );
     return cevap({ ok: true, no: no });
   } catch (err) {
