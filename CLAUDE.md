@@ -149,7 +149,7 @@ footer/iletisim her zaman var). Sıra `ayarlar.json > sections`.
 
 ## Performans bütçesi
 
-- Lighthouse mobil Performance ≥ 90, LCP < 2.5 s, CLS ≈ 0. (2026-11-02 yerel ölçüm: 100 / 1.2 s / 0.)
+- Lighthouse mobil Performance ≥ 90, LCP < 2.5 s, CLS ≈ 0. (2026-11-03 canlı ölçüm: 93–99 / 1.4–1.5 s / 0–0,002.)
 - Toplam JS < 150 KB gzip (şu an ~55 KB; ilk yükte ~4 KB). Ağır işi `load` + boşta sonrasına ertele.
 - Ana iş parçacığında sürekli çalışan iş (canvas döngüsü, her saniye reflow) yasak; ölç (Lighthouse TBT).
 - Görseller: WebP, boyutları (`width/height`) belirtilmiş, `loading="lazy"`.

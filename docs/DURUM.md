@@ -15,7 +15,8 @@ _Son güncelleme: 2026-11-03 (3. oturum)_
   ekranın ortasında çiziliyor, geri kalanı gelince yukarı kayıyordu (yerel parçalı sunucu testi: 0,29).
   Ayrıca "Arkadaşına gönder" JS gelince beliriyordu (0,005). Düzeltme: telefonda hero içeriği üstten
   başlar (`hero.css`, görünüm aynı); paylaş düğmesi baştan görünen WhatsApp linki (`lib.js > shareButton`),
-  JS paylaşım menüsü/kopyalama ekler. Aynı test sonrası: 0,0015.
+  JS paylaşım menüsü/kopyalama ekler. Aynı test sonrası: 0,0015. Canlıda yeniden: 93 (soğuk, CLS 0,002) ve
+  99 (CLS 0); erişilebilirlik / iyi uygulamalar / SEO 100.
 - Telefonda yerel ağ önizlemesi: `.claude/launch.json > telefon` (iPhone aynı Wi-Fi'de `http://<IP>:4173`).
 
 ### 3. oturum (devam) — Kayıt onayı: e-tabloda Durum + sitede "Kaydını sorgula"
