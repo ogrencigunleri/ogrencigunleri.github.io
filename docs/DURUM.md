@@ -7,7 +7,7 @@ _Son güncelleme: 2026-11-02 (2. oturum)_
 ### 2. oturum (devam) — Topluluk logosu, resmi ad
 
 - Logo (`kaynak/logo/topluluk.webp`, git dışı) `scripts/logo.py` ile işlendi: mavi halkadan çember bulundu,
-  dışı şeffaf → `public/images/logo/topluluk.webp` (256 px) + `topluluk-512.png`. `ayarlar.json >
+  dışı şeffaf → `public/images/logo/topluluk.webp` (256 px, 20 KB). `ayarlar.json >
   organizer.logo`. Eklendiği yerler: hero "… sunar" satırı (altın noktanın yerine), footer, Event JSON-LD
   organizer.logo, paylaşım görseli (`npm run og` yeniden üretildi). Üst çubuk "5" işareti ve favicon
   etkinliğin kendi işareti olarak kaldı.

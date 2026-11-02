@@ -3,7 +3,7 @@ rozetin çemberini bulur, dışını şeffaf yapar (kenar yumuşatmalı), kare W
 
 Kullanım (proje kökünden):
   .venv\\Scripts\\python -I scripts/logo.py kaynak/logo/topluluk.webp public/images/logo
-Çıktı: topluluk.webp (256 px, sitede) ve topluluk-512.png (paylaşım görseli üretimi için).
+Çıktı: topluluk.webp (256 px; site, JSON-LD ve `npm run og` bunu kullanır).
 """
 
 import sys
@@ -42,11 +42,9 @@ def main() -> int:
     alpha = Image.fromarray(mask, 'L').resize((side, side), Image.LANCZOS)
     crop.putalpha(alpha)
 
-    for size, name, fmt in [(256, 'topluluk.webp', 'WEBP'), (512, 'topluluk-512.png', 'PNG')]:
-        im = crop.convert('RGBa').resize((size, size), Image.LANCZOS).convert('RGBA')
-        kw = {'quality': 90, 'alpha_quality': 95, 'method': 6} if fmt == 'WEBP' else {'optimize': True}
-        im.save(out / name, fmt, **kw)
-        print(f'{name}  {(out / name).stat().st_size / 1024:.1f} KB')
+    im = crop.convert('RGBa').resize((256, 256), Image.LANCZOS).convert('RGBA')
+    im.save(out / 'topluluk.webp', 'WEBP', quality=90, alpha_quality=95, method=6)
+    print(f'topluluk.webp  {(out / "topluluk.webp").stat().st_size / 1024:.1f} KB')
     return 0
 
 
