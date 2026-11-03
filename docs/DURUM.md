@@ -4,6 +4,15 @@ _Son güncelleme: 2026-11-03 (3. oturum)_
 
 ## Yapıldı
 
+### 3. oturum (devam) — Erhan Dursun biyografisi yenilendi, hero'dan "sunar" kalktı
+
+- Erhan Dursun: kullanıcının yeni metni (3 paragraf). Kullanıcı onayıyla: "(APF)" kısaltması aynen
+  kaldı (eski metinde EFP vardı; kullanıcı "APF kalsın" dedi), "Ankarada" → "Ankara'da", cümle ortasında
+  "doçentliğe / profesörlüğe" küçük harf. PDF'ten gelen harf aralıklı satır ("U z m a n l ı k…")
+  düzeltildi. Kurum satırı "EOT Klinik Ankara" (yeni metindeki yazım; eski "Eot" sorusu kapandı).
+- Hero üst satırı: "Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu" ("sunar" kaldırıldı, `ayarlar.json >
+  hero.presenter`). Paylaşım görselinde bu satır yok, `npm run og` gerekmedi.
+
 ### 3. oturum (devam) — Yayına çıktı: https://ogrencigunleri.github.io/
 
 - GitHub hesabı `ogrencigunleri` (kullanıcı açtı), depo `ogrencigunleri.github.io`, Pages → GitHub Actions.
@@ -194,7 +203,7 @@ _Son güncelleme: 2026-11-03 (3. oturum)_
    hareketleri) netleşmeli.
 3. Konuşmacılar tamam (fotoğraf + özgeçmiş + kurum). Açık küçük noktalar: Zerrin Işık Tüfekçi metninde
    "Pisa kentindeki Guglielmo Marconi Üniversitesi" geçiyor (üniversite Roma merkezli bilinir; aynen
-   bırakıldı, kullanıcıya not edildi). "Eot Klinik" yazımı (EOT?) teyit edilebilir.
+   bırakıldı, kullanıcıya not edildi).
 4. **Mekân**: harita linki tamam (`maps.app.goo.gl/adDDDg5hZXizAvF78` → kullanıcının işaretlediği nokta
    39.905708, 32.750995; buton "Haritada aç", mekân kartı + her "Varış" kutusu). Varsa otopark / araçla
    geliş bilgisi.

@@ -25,7 +25,7 @@ Genel kurallar:
 | `organizer` | `name`, `since` (2019), `pastEditions` (4) |
 | `siteUrl` | Boş bırakılır; GitHub Actions otomatik doldurur. Özel alan adı alınırsa buraya yazılır |
 | `sections` | Bölümlerin sayfadaki sırası (id listesi) |
-| `hero.presenter` | Başlık üstündeki "… sunar" satırı |
+| `hero.presenter` | Başlık üstündeki düzenleyen satırı (logonun yanında topluluk adı) |
 | `hero.registrationPendingNote` | Kayıt linki yokken butonun yerinde görünen not (+ Instagram linki) |
 | `countdown` | `label`, `live` (etkinlik sırasında), `ended` (sonrasında) metinleri |
 
