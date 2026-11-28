@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Workshop Başvurusu · 5. Öğrenci Günleri</title>
+<meta name="description" content="5. Öğrenci Günleri 4 Aralık workshop başvurusu.">
+<meta name="theme-color" content="#08142e">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Montserrat';font-weight:800;font-display:swap;src:url('../fonts/montserrat-800.woff2') format('woff2')}
+@font-face{font-family:'Open Sans';font-weight:400;font-display:swap;src:url('../fonts/open-sans-400.woff2') format('woff2')}
+@font-face{font-family:'Open Sans';font-weight:600;font-display:swap;src:url('../fonts/open-sans-600.woff2') format('woff2')}
+:root{color-scheme:dark;--bg:#08142e;--card:rgba(18,40,82,.55);--field:#050c1d;--line:rgba(150,190,255,.18);--line2:rgba(150,190,255,.34);
+--turq:#3ddbd3;--blue:#5aa6ff;--gold:#f0c35a;--text:#ecf3fc;--muted:#a7b7d2;--danger:#ff9d9d;--on:#04101f;
+--head:'Montserrat','Segoe UI',system-ui,sans-serif;--body:'Open Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:radial-gradient(60rem 28rem at 50% -8rem,#173063 0,transparent 70%),var(--bg);color:var(--text);font:400 1rem/1.6 var(--body);min-height:100vh}
+main{max-width:36rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+h1,h2,legend{font-family:var(--head);font-weight:800;line-height:1.2}
+.back{color:var(--muted);font-size:.875rem;text-decoration:none}
+.back:hover{color:var(--text)}
+header{text-align:center}
+header .back{display:block;text-align:left}
+header img{width:72px;height:72px;margin:1rem auto .75rem;display:block}
+.eyebrow{color:var(--turq);font:800 .8125rem var(--head);letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(1.75rem,7vw,2.5rem);margin:.4rem 0 .6rem}
+.lead{color:var(--muted);font-size:.9375rem}
+.status{margin:1.5rem 0 1rem;border:1px solid var(--line2);border-radius:16px;padding:.9rem 1rem;text-align:center;background:var(--card)}
+.status strong{display:block;font-family:var(--head)}
+.status span{display:block;color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.status.open{border-color:var(--turq)}
+.status.open strong{color:var(--turq)}
+fieldset,.card{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:1.25rem 1rem;margin-bottom:1rem;min-width:0}
+legend{float:left;width:100%;font-size:1.0625rem;margin-bottom:.9rem}
+legend+*{clear:both}
+legend b{color:var(--gold);margin-right:.4rem}
+.field{display:block;margin-top:.75rem}
+.field span{display:block;font-weight:600;font-size:.875rem;margin-bottom:.35rem}
+input[type=text],input[type=tel]{width:100%;background:var(--field);border:1px solid var(--line2);border-radius:10px;color:var(--text);font:400 1rem var(--body);padding:.75rem .85rem}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #8af0ea;outline-offset:2px}
+.hint{color:var(--muted);font-size:.8125rem;margin-top:.5rem}
+.grades{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.opt{position:relative;display:block;border:1px solid var(--line2);border-radius:14px;background:var(--field);padding:.8rem .9rem;cursor:pointer}
+.opt input{accent-color:var(--turq);width:1.05rem;height:1.05rem;flex:none;margin-top:.2rem}
+.opt .row{display:flex;gap:.7rem;align-items:flex-start}
+.opt:has(input:checked){border-color:var(--turq);box-shadow:0 0 0 1px var(--turq)}
+.opt:has(input:disabled){opacity:.5;cursor:not-allowed}
+#workshops{display:grid;gap:.6rem}
+.name{display:block;font-weight:600;line-height:1.4}
+.left{display:block;color:var(--turq);font-size:.8125rem;margin-top:.15rem;font-variant-numeric:tabular-nums}
+.left.low{color:var(--gold)}
+.left.full{color:var(--danger)}
+.bar{height:4px;border-radius:4px;background:rgba(150,190,255,.16);margin-top:.6rem;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(115deg,var(--turq),var(--blue));transition:width .3s}
+.warn{color:var(--muted);font-size:.875rem;text-align:center;margin-bottom:.75rem}
+.msg{color:var(--danger);font-weight:600;font-size:.9375rem;text-align:center;margin-bottom:.75rem}
+.msg:empty{display:none}
+button{width:100%;border:0;border-radius:999px;padding:.95rem 1rem;font:800 1rem var(--head);color:var(--on);background:linear-gradient(115deg,var(--turq),var(--blue));cursor:pointer}
+button:disabled{background:#2a3d66;color:var(--muted);cursor:not-allowed}
+.foot{color:#8193b4;font-size:.8125rem;text-align:center;margin-top:1rem}
+#success{text-align:center;border-color:var(--turq);padding:2rem 1rem;margin-top:1.5rem}
+#success h2{color:var(--turq);font-size:1.5rem;margin-bottom:1rem}
+#success dt{color:var(--muted);font-size:.8125rem;margin-top:.9rem}
+#success dd{font:800 1.2rem/1.35 var(--head)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="back" href="../">← 5. Öğrenci Günleri</a>
+    <img src="../images/logo/topluluk.webp" alt="Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu" width="72" height="72">
+    <p class="eyebrow">4 Aralık 2026 · Cuma</p>
+    <h1>Workshop Başvurusu</h1>
+    <p class="lead">4. ve 5. sınıflar · Kongre kaydı onaylanmış olanlar · Kişi başı 1 workshop</p>
+  </header>
+
+  <noscript><p class="status">Bu sayfa için tarayıcında JavaScript açık olmalı.</p></noscript>
+
+  <div class="status" id="status"><strong id="statusTitle" role="status">Yükleniyor…</strong><span id="statusSub"></span></div>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend><b>1</b>Kongre kaydın</legend>
+      <label class="field"><span>Kayıt numaran</span>
+        <input type="text" name="no" placeholder="ÖG5-0001" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"></label>
+      <label class="field"><span>Kongre kaydında yazdığın telefon</span>
+        <input type="tel" name="telefon" placeholder="0532 123 45 67" autocomplete="tel" maxlength="20"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>2</b>Sınıfın</legend>
+      <div class="grades">
+        <label class="opt"><span class="row"><input type="radio" name="sinif" value="4"><span class="name">4. sınıf</span></span></label>
+        <label class="opt"><span class="row"><input type="radio" name="sinif" value="5"><span class="name">5. sınıf</span></span></label>
+      </div>
+      <p class="hint">Araştırma görevlisi ya da doktora öğrencisiysen, kongre kaydındaki gibi 5. sınıfı seç.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>3</b>Workshop seç</legend>
+      <div id="workshops"></div>
+    </fieldset>
+
+    <p class="warn">Başvurunu gönderdikten sonra seçimini buradan değiştiremezsin.</p>
+    <p class="msg" id="msg" aria-live="assertive"></p>
+    <button type="submit" id="send" disabled>Yükleniyor…</button>
+    <p class="foot">Kongre kaydındaki bilgilerin yalnızca workshop başvurun için kullanılır.</p>
+  </form>
+
+  <section class="card" id="success" tabindex="-1" hidden>
+    <h2>Başvurun alındı!</h2>
+    <dl>
+      <dt>Kayıt numaran</dt><dd id="sNo"></dd>
+      <dt>Workshop</dt><dd id="sName"></dd>
+    </dl>
+    <p class="hint">Bu ekranın görüntüsünü al.</p>
+  </section>
+</main>
+
+<script>
+// Workshop projesinin "Web uygulaması" adresi (https://script.google.com/macros/s/…/exec)
+const API = 'https://script.google.com/macros/s/AKfycbwvMkAf-YMElFXJ4H7tuuQ3ljLeSK9dMjtn-dDHpCrNTI0bXtviEkW3N1j0dA0ewCI7/exec';
+
+const $ = (id) => document.getElementById(id);
+const form = $('form'), msg = $('msg'), send = $('send'), box = $('workshops');
+let acilis = 0, kapanis = 0, fark = 0, liste = [], yuklendi = false, kopuk = false, gonderiliyor = false, timer;
+
+const simdi = () => Date.now() + fark;
+const evre = () => (!yuklendi ? 'yukleniyor' : simdi() < acilis ? 'once' : simdi() > kapanis ? 'kapali' : 'acik');
+const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+const tarih = (t) =>
+  new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).format(t);
+
+async function istek(secenek, sure) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), sure);
+  try {
+    const r = await fetch(API, { ...secenek, signal: ctrl.signal });
+    return await r.json();
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+async function yenile() {
+  try {
+    const d = await istek({}, 20000);
+    if (!d.ok) throw new Error();
+    fark = d.simdi - Date.now();
+    ({ acilis, kapanis } = d);
+    liste = d.workshoplar;
+    yuklendi = true;
+    kopuk = false;
+    workshopCiz();
+  } catch {
+    kopuk = true;
+  }
+  durumCiz();
+}
+
+// Kontenjan: açıkken ~20 sn'de bir, diğer zamanlarda ~60 sn'de bir (aynı anda yığılmasın diye rastgele pay)
+function planla() {
+  clearTimeout(timer);
+  const ara = !yuklendi ? 5000 : evre() === 'acik' ? 20000 : 60000;
+  timer = setTimeout(async () => {
+    if (!document.hidden) await yenile();
+    planla();
+  }, ara + Math.random() * 5000);
+}
+
+function workshopCiz() {
+  const kalanlar = new Set(liste.map((w) => w.id));
+  for (const el of [...box.children]) if (!kalanlar.has(el.dataset.id)) el.remove();
+  for (const w of liste) {
+    let el = box.querySelector(`[data-id="${CSS.escape(w.id)}"]`);
+    if (!el) {
+      el = document.createElement('label');
+      el.className = 'opt';
+      el.dataset.id = w.id;
+      el.innerHTML = '<span class="row"><input type="radio" name="workshop"><span style="flex:1"><span class="name"></span><span class="left"></span></span></span><div class="bar"><i></i></div>';
+      el.querySelector('input').value = w.id;
+      box.append(el);
+    }
+    el.querySelector('.name').textContent = w.ad;
+    const left = el.querySelector('.left');
+    left.textContent = w.kalan > 0 ? `${w.kalan} yer kaldı (${w.kontenjan} kişilik)` : 'Doldu';
+    left.className = 'left' + (w.kalan === 0 ? ' full' : w.kalan <= 5 ? ' low' : '');
+    el.querySelector('.bar i').style.width = `${Math.min(100, ((w.kontenjan - w.kalan) / w.kontenjan) * 100)}%`;
+    const input = el.querySelector('input');
+    if (w.kalan === 0 && input.checked && !gonderiliyor) {
+      input.checked = false;
+      msg.textContent = 'Seçtiğin workshop doldu. Başka bir workshop seçebilirsin.';
+    }
+    input.disabled = w.kalan === 0;
+  }
+}
+
+function sayac(ms) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  const g = Math.floor(s / 86400);
+  const iki = (n) => String(n).padStart(2, '0');
+  return `${g ? g + ' gün ' : ''}${iki(Math.floor(s / 3600) % 24)}:${iki(Math.floor(s / 60) % 60)}:${iki(s % 60)}`;
+}
+
+function durumCiz() {
+  const e = evre();
+  const [baslik, alt, dugme] = {
+    yukleniyor: [kopuk ? 'Bağlantı kurulamadı' : 'Yükleniyor…', kopuk ? 'Tekrar deneniyor.' : '', 'Yükleniyor…'],
+    once: ['Başvurular henüz açılmadı', `Açılış: ${tarih(acilis)} · Kalan süre: ${sayac(acilis - simdi())}`, 'Henüz açılmadı'],
+    acik: ['Başvurular açık', `Son başvuru: ${tarih(kapanis)}`, 'Başvurumu gönder'],
+    kapali: ['Başvurular kapandı', '', 'Başvurular kapandı'],
+  }[e];
+  $('status').classList.toggle('open', e === 'acik');
+  // Ekran okuyucu her saniye okumasın: başlık yalnızca değişince yazılır
+  if ($('statusTitle').textContent !== baslik) $('statusTitle').textContent = baslik;
+  $('statusSub').textContent = alt;
+  send.textContent = gonderiliyor ? 'Gönderiliyor…' : dugme;
+  send.disabled = gonderiliyor || e !== 'acik';
+}
+
+form.addEventListener('input', () => { if (!gonderiliyor) msg.textContent = ''; });
+
+form.addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  if (gonderiliyor || evre() !== 'acik') return;
+  const veri = Object.fromEntries(new FormData(form));
+  const hata =
+    !/\d/.test(veri.no || '') ? 'Kayıt numaranı yaz.'
+    : (veri.telefon || '').replace(/\D/g, '').length < 10 ? 'Telefon numaranı eksiksiz yaz.'
+    : !veri.sinif ? 'Sınıfını seç.'
+    : !veri.workshop ? 'Bir workshop seç.'
+    : '';
+  if (hata) { msg.textContent = hata; return; }
+
+  gonderiliyor = true;
+  msg.textContent = '';
+  durumCiz();
+  const body = JSON.stringify(veri);
+  const araliklar = [1500, 3000, 5000, 8000];
+  let sonuc;
+  // Yoğunlukta otomatik yeniden dener; sunucu aynı başvuruyu iki kez yazmaz
+  for (let i = 0; i <= araliklar.length; i++) {
+    try {
+      sonuc = await istek({ method: 'POST', body }, 30000);
+    } catch {
+      sonuc = { ok: false, tekrar: true };
+    }
+    if (!sonuc.tekrar || i === araliklar.length) break;
+    msg.textContent = 'Yoğunluk var, tekrar deneniyor. Sayfayı kapatma.';
+    await bekle(araliklar[i] + Math.random() * 2000);
+  }
+  gonderiliyor = false;
+
+  if (sonuc.ok) {
+    $('sNo').textContent = sonuc.no;
+    $('sName').textContent = sonuc.workshop;
+    form.hidden = true;
+    $('status').hidden = true;
+    $('success').hidden = false;
+    $('success').focus();
+    clearTimeout(timer);
+    return;
+  }
+  msg.textContent = sonuc.tekrar
+    ? 'Gönderilemedi. İnternetini kontrol edip tekrar dene.'
+    : sonuc.hata || 'Gönderilemedi, tekrar dene.';
+  if (sonuc.dolu) {
+    const secili = form.querySelector('input[name="workshop"]:checked');
+    if (secili) secili.checked = false;
+    await yenile();
+  }
+  durumCiz();
+});
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('success').hidden) yenile(); });
+setInterval(durumCiz, 1000);
+yenile().then(planla);
+</script>
+</body>
+</html>
