@@ -5,13 +5,13 @@
     {
       "group": "Kayıt ve ödeme",
       "q": "Nasıl kayıt olurum?",
-      "a": "Kayıt ücretini (700 TL) Kayıt bölümündeki hesaba yatır, ardından formu doldurup dekontunu yükle. Havale açıklamasına adını, soyadını ve üniversiteni yazman yeterli.",
+      "a": "Kayıt ücretini (250 TL) Kayıt bölümündeki hesaba yatır, ardından formu doldurup dekontunu yükle. Havale açıklamasına adını, soyadını ve üniversiteni yazman yeterli.",
       "link": { "label": "Kayıt bölümüne git", "href": "#kayit" }
     },
     {
       "group": "Kayıt ve ödeme",
       "q": "Kayıt ücretine neler dahil?",
-      "a": "Öğle yemeği ile kahve molalarındaki kahve, çay, su ve tatlı-tuzlu ikramlar ücrete dahildir."
+      "a": "Öğle arasındaki soğuk sandviç servisi ile kahve molalarındaki kahve, çay, su ve tatlı-tuzlu ikramlar ücrete dahildir."
     },
     {
       "group": "Kayıt ve ödeme",

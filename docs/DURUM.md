@@ -1,8 +1,18 @@
 # Durum
 
-_Son güncelleme: 2026-11-03 (3. oturum)_
+_Son güncelleme: 2026-11-28 (4. oturum)_
 
 ## Yapıldı
+
+### 4. oturum (28 Kasım) — Ücret 250 TL, öğle yemeği yerine soğuk sandviç
+
+- Kullanıcıdan: kayıt ücreti **700 TL → 250 TL**; öğle yemeği olmayacak, yerine **soğuk sandviç servisi**.
+- Değişen yerler: `kayit.json` (fee, "Ücrete dahil": "Öğle arasında soğuk sandviç servisi"), `sss.json`
+  (nasıl kayıt olurum → 250 TL; ücrete neler dahil), `program.json` (12.30–14.00 "Öğle Arası",
+  Menü: "Soğuk sandviç servisi"; eski menü "Tavuk Sote, Pirinç Pilavı, Salata" kaldırıldı; saat aynı),
+  `hakkinda.json` ("öğle yemeği" → "öğle arası"). Apps Script ücreti tutmuyor, değişiklik gerekmedi.
+- Açık soru (kullanıcıya soruldu): daha önce 700 TL yatıranlar için sitede bir not (fark iadesi vb.)
+  olacak mı? Kullanıcı söylemeden hiçbir şey yazılmadı.
 
 ### 3. oturum (devam) — Erhan Dursun biyografisi yenilendi, hero'dan "sunar" kalktı
 

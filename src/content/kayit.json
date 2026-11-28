@@ -10,14 +10,14 @@
   "deadline": "3 Aralık 2026, 23.59",
   "closesAt": "2026-12-03T23:59:59+03:00",
   "closedText": "Kayıtlar 3 Aralık 2026 itibarıyla kapandı. Sorun için Instagram hesabımızdan bize yazabilirsin.",
-  "fee": "700 TL",
+  "fee": "250 TL",
   "payment": {
     "accountName": "Lokman Hekim Üniversitesi İktisadi İşletmesi",
     "iban": "TR83 0003 2000 0000 0135 3163 37",
     "description": "Ad Soyad – Üniversite"
   },
   "includes": [
-    "Öğle yemeği",
+    "Öğle arasında soğuk sandviç servisi",
     "Kahve molalarında kahve, çay, su ve tatlı-tuzlu ikramlar"
   ],
   "steps": [
