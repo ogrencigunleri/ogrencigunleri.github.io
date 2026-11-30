@@ -1,8 +1,25 @@
 # Durum
 
-_Son güncelleme: 2026-11-28 (4. oturum)_
+_Son güncelleme: 2026-11-30 (5. oturum)_
 
 ## Yapıldı
+
+### 5. oturum (28–30 Kasım) — Workshop başvuru sayfası ve ana sitede duyuru
+
+- Kullanıcının hazırladığı `public/workshop/index.html` (4 Aralık workshop başvurusu, ayrı Apps Script
+  + workshop hesabındaki tablo) ve KVKK/onay metnine workshop maddesi commit edildi (28 Kasım); 30 Kasım'da
+  3. sınıf seçeneği ve sınıfa göre süzme (W5 "Laminate Veneerlerde Klinik İş Akışı" yalnız 3. sınıf).
+  Canlı servis `siniflar` alanını döndürüyor. `Claude outputs/` klasörü (workshop.gs kopyası vb.) git dışı
+  bırakıldı; oradaki workshop.gs yayındakinden eski (SINIFLAR yalnız 4–5).
+- Ana siteye **Workshop** bölümü (`workshop.json`, Program'dan sonra, menüde): kullanıcının metni sitenin
+  "sen" diliyle: "Workshop başvuruları 30 Kasım 19.00'da açılıyor." + "Kontenjanlar sınırlı; katılım hakkı
+  başvuru sırasına göre belirlenecek." + çipler (3., 4. ve 5. sınıflar · Kongre kaydı onaylanmış olanlar ·
+  Kişi başı 1 workshop; workshop sayfasındaki bilgiler) + "Başvurunu bu bağlantıdan yapabilirsin:" düğmesi
+  (`workshop/`). Saat 19.00'da metin kendiliğinden "Workshop başvuruları açık!" olur, 3 Aralık 23.59'dan
+  sonra "kapandı" ve düğme gizlenir (sayfa açıkken de geçiyor; `?simdi=` ile denendi). Kontenjan sayısı
+  ana sitede yok.
+- Menüye 7. link girince 860–1023 px'te "Kayıt Ol" sıkışıyordu: o aralıkta link boşlukları daraltıldı,
+  düğme küçülmez.
 
 ### 4. oturum (28 Kasım) — Ücret 250 TL, öğle yemeği yerine soğuk sandviç
 

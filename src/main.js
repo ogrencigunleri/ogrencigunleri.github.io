@@ -38,6 +38,23 @@ if (regClosed) {
   for (const el of document.querySelectorAll('[data-reg-cta], [data-reg-bar]')) el.hidden = true;
 }
 
+// Workshop duyurusu: açılış/kapanış saatine göre metin ve düğme (sayfa daha önce derlenmiş olabilir;
+// sayfa açıkken saat gelince de değişir)
+const ws = document.querySelector('[data-ws]');
+if (ws) {
+  const opens = Date.parse(ws.dataset.opensAt);
+  const closes = Date.parse(ws.dataset.closesAt);
+  const update = () => {
+    const t = now();
+    const s = t < opens ? 'once' : t > closes ? 'kapali' : 'acik';
+    for (const el of ws.querySelectorAll('[data-ws-state]')) el.hidden = el.dataset.wsState !== s;
+    ws.querySelector('[data-ws-cta]').hidden = s === 'kapali';
+    const next = (s === 'once' ? opens : closes) - t;
+    if (s !== 'kapali' && next < 864e5) setTimeout(update, next + 500);
+  };
+  update();
+}
+
 // Kayıt formu ve "Kaydını sorgula" kodu bölüm ekrana yaklaşınca yüklenir (sorgu, kayıtlar kapansa da)
 const regSection = document.getElementById('kayit');
 const lookupBox = regSection?.querySelector('[data-lookup]');

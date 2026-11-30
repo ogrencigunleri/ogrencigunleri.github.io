@@ -87,6 +87,14 @@ güzergâhın sonundaki otomatik "Varış" kutusu), `mapsUrl` (Google Haritalar 
 
 `intro`, `options`: `[{ "name", "type", "area", "price", "url", "note" }]`, `notes`.
 
+## workshop.json (ana sitedeki workshop duyurusu)
+
+Başvuru sayfasının kendisi `public/workshop/index.html` (ayrı Apps Script'e bağlı); bu bölüm yalnızca duyuru
+ve bağlantı. `eyebrow` (workshop günü), `url` (site içi yol, `workshop/`), `opensAt` / `closesAt`
+(`+03:00`'lı tarih; **workshop tablosundaki "Ayarlar" sayfasıyla aynı olmalı**), `status` → `once` /
+`acik` / `kapali` metinleri (sayfa saate göre birini gösterir, kapanınca düğme gizlenir), `paragraphs`,
+`details` (çipler), `ctaText`, `buttonText`.
+
 ## sponsorlar.json
 
 `eyebrow`, `intro` (teşekkür), `points`: `[{ "icon", "title", "text", "instagram": true }]` (bilgi kartları;

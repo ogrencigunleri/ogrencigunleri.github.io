@@ -16,7 +16,7 @@
     "logo": "images/logo/topluluk.webp"
   },
   "siteUrl": "https://ogrencigunleri.github.io",
-  "sections": ["program", "hakkinda", "konusmacilar", "mekan", "konaklama", "sponsorlar", "kayit", "sss"],
+  "sections": ["program", "workshop", "hakkinda", "konusmacilar", "mekan", "konaklama", "sponsorlar", "kayit", "sss"],
   "hero": {
     "presenter": "Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu",
     "registrationPendingNote": "Kayıt duyurusu için Instagram'da takipte kal:"

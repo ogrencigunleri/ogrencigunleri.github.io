@@ -1,0 +1,17 @@
+{
+  "visible": true,
+  "sectionTitle": "Workshop",
+  "eyebrow": "4 Aralık 2026 · Cuma",
+  "url": "workshop/",
+  "opensAt": "2026-11-30T19:00:00+03:00",
+  "closesAt": "2026-12-03T23:59:00+03:00",
+  "status": {
+    "once": "Workshop başvuruları 30 Kasım 19.00'da açılıyor.",
+    "acik": "Workshop başvuruları açık!",
+    "kapali": "Workshop başvuruları kapandı."
+  },
+  "paragraphs": ["Kontenjanlar sınırlı; katılım hakkı başvuru sırasına göre belirlenecek."],
+  "details": ["3., 4. ve 5. sınıflar", "Kongre kaydı onaylanmış olanlar", "Kişi başı 1 workshop"],
+  "ctaText": "Başvurunu bu bağlantıdan yapabilirsin:",
+  "buttonText": "Workshop başvurusu"
+}

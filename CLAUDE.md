@@ -59,6 +59,8 @@ yükü gereksiz; HTML build sırasında JSON'dan üretilir, JS yalnızca süsler
 
 KVKK aydınlatma metni `src/content/kvkk.json` (footer'da açılır, formdaki onay kutusu bağlantı verir);
 kayıt alanları, saklama süresi ya da erişim değişirse metin ve `kayit.json > form.consent` birlikte güncellenmeli.
+Workshop (4 Aralık): başvuru sayfası `public/workshop/index.html` (kendi Apps Script'i, workshop hesabındaki
+tablo); ana sitedeki duyuru `workshop.json` — açılış/kapanış saati workshop tablosundaki "Ayarlar" ile aynı tutulmalı.
 Ziyaretçi sayacı: GoatCounter, `ayarlar.json > analytics.goatcounter` (kod). "Arkadaşına gönder" metni `ayarlar.json > share`.
 
 ### Konuşmacı fotoğrafları (`scripts/portre.py`, Python)
@@ -119,7 +121,7 @@ scripts/               ← check, shots, og, fonts (Playwright başsız Chromium
 docs/DURUM.md          ← oturumlar arası durum; docs/ICERIK.md ← içerik şeması
 ```
 
-Bölüm id'leri: `program, hakkinda, konusmacilar, mekan, konaklama, sponsorlar, kayit, sss` (+ hero ve
+Bölüm id'leri: `program, workshop, hakkinda, konusmacilar, mekan, konaklama, sponsorlar, kayit, sss` (+ hero ve
 footer/iletisim her zaman var). Sıra `ayarlar.json > sections`.
 
 ## Marka ve tasarım sistemi (`src/styles/tokens.css`)

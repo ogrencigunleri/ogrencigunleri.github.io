@@ -7,6 +7,7 @@ import { validIban, hasIcon } from './lib.js';
 export const CONTENT_FILES = [
   'ayarlar',
   'program',
+  'workshop',
   'hakkinda',
   'konusmacilar',
   'mekan',
@@ -18,7 +19,7 @@ export const CONTENT_FILES = [
   'kvkk',
 ];
 
-export const SECTION_IDS = ['program', 'hakkinda', 'konusmacilar', 'mekan', 'konaklama', 'sponsorlar', 'kayit', 'sss'];
+export const SECTION_IDS = ['program', 'workshop', 'hakkinda', 'konusmacilar', 'mekan', 'konaklama', 'sponsorlar', 'kayit', 'sss'];
 export const PROGRAM_TYPES = ['kayit', 'acilis', 'oturum', 'mola', 'yemek', 'kapanis', 'diger'];
 const KAYIT_STATUS = ['yakinda', 'acik', 'kapali'];
 export const ROUTE_TYPES = ['metro', 'otogar', 'gar', 'havalimani', 'otobus', 'diger'];
@@ -143,6 +144,15 @@ function validate(c, root) {
     ['sponsorlar', (x) => (x.points || []).length || (x.tiers || []).some((t) => (t.sponsors || []).length), 'bilgi kartı veya sponsor yok'],
     ['sss', (x) => (x.items || []).length, 'soru yok'],
   ];
+  const ws = c.workshop;
+  if (ws.visible) {
+    if (!str(ws.url) || /^[a-z]+:/i.test(ws.url)) err('workshop', '"url" site içi yol olmalı (ör. "workshop/")');
+    else publicFile('workshop', ws.url.replace(/\/?$/, '/index.html'), 'başvuru sayfası');
+    for (const k of ['opensAt', 'closesAt'])
+      if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?\+03:00$/.test(ws[k] || '')) err('workshop', `"${k}" "2026-11-30T19:00:00+03:00" biçiminde olmalı`);
+    for (const k of ['once', 'acik', 'kapali']) if (!str(ws.status?.[k])) err('workshop', `status.${k} dolu olmalı`);
+    if (!str(ws.buttonText)) err('workshop', '"buttonText" dolu olmalı');
+  }
   for (const [f, ok, msg] of needs) if (c[f].visible && !ok(c[f])) err(f, `visible:true ama ${msg}`);
   if (!str(c.mekan.name)) err('mekan', '"name" boş olamaz (hero\'da kullanılıyor)');
   if (str(c.mekan.mapsUrl) && !isHttps(c.mekan.mapsUrl)) err('mekan', 'mapsUrl https:// ile başlamalı');

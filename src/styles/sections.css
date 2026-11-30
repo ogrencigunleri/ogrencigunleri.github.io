@@ -18,6 +18,48 @@
   color: var(--c-gold-400);
 }
 
+/* ---------- Workshop duyurusu ---------- */
+.ws {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 44rem;
+  border-color: rgba(61, 219, 211, 0.35);
+}
+.ws__status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--c-text) !important;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+}
+.ws__status .i {
+  width: 1.3em;
+  height: 1.3em;
+  color: var(--c-turq-400);
+}
+.ws__status--once .i {
+  color: var(--c-gold-400);
+}
+.ws__status--kapali .i {
+  color: var(--c-text-muted);
+}
+.ws__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.ws__details .chip {
+  white-space: normal;
+}
+.ws__cta {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+}
+
 /* ---------- Konuşmacılar ---------- */
 .speakers {
   gap: var(--s-4);
