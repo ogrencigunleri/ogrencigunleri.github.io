@@ -42,7 +42,8 @@ legend b{color:var(--gold);margin-right:.4rem}
 input[type=text],input[type=tel]{width:100%;background:var(--field);border:1px solid var(--line2);border-radius:10px;color:var(--text);font:400 1rem var(--body);padding:.75rem .85rem}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #8af0ea;outline-offset:2px}
 .hint{color:var(--muted);font-size:.8125rem;margin-top:.5rem}
-.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.grades{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+@media (min-width:430px){.grades{grid-template-columns:repeat(4,1fr)}}
 .grades .opt{padding:.8rem .35rem}
 .grades .row{gap:.4rem;justify-content:center;align-items:center;white-space:nowrap}
 .grades input{margin-top:0}
@@ -78,7 +79,7 @@ button:disabled{background:#2a3d66;color:var(--muted);cursor:not-allowed}
     <img src="../images/logo/topluluk.webp" alt="Lokman Hekim Üniversitesi Diş Hekimleri Topluluğu" width="72" height="72">
     <p class="eyebrow">4 Aralık 2026 · Cuma</p>
     <h1>Workshop Başvurusu</h1>
-    <p class="lead">3., 4. ve 5. sınıflar · Kongre kaydı onaylanmış olanlar · Kişi başı 1 workshop</p>
+    <p class="lead">2., 3., 4. ve 5. sınıflar · Kongre kaydı onaylanmış olanlar · Kişi başı 1 workshop</p>
   </header>
 
   <noscript><p class="status">Bu sayfa için tarayıcında JavaScript açık olmalı.</p></noscript>
@@ -97,6 +98,7 @@ button:disabled{background:#2a3d66;color:var(--muted);cursor:not-allowed}
     <fieldset>
       <legend><b>2</b>Sınıfın</legend>
       <div class="grades">
+        <label class="opt"><span class="row"><input type="radio" name="sinif" value="2"><span class="name">2. sınıf</span></span></label>
         <label class="opt"><span class="row"><input type="radio" name="sinif" value="3"><span class="name">3. sınıf</span></span></label>
         <label class="opt"><span class="row"><input type="radio" name="sinif" value="4"><span class="name">4. sınıf</span></span></label>
         <label class="opt"><span class="row"><input type="radio" name="sinif" value="5"><span class="name">5. sınıf</span></span></label>
@@ -192,7 +194,9 @@ function workshopCiz() {
     }
     const siniflar = w.siniflar || ['4', '5'];
     el.dataset.siniflar = siniflar.join(',');
-    el.querySelector('.tag').textContent = `${siniflar.map((x) => x + '.').join(' ve ')} sınıf`;
+    // "2., 3., 4. ve 5. sınıf"
+    const s = siniflar.map((x) => x + '.');
+    el.querySelector('.tag').textContent = `${s.length > 1 ? s.slice(0, -1).join(', ') + ' ve ' + s.at(-1) : s[0]} sınıf`;
     el.querySelector('.name').textContent = w.ad;
     const left = el.querySelector('.left');
     left.textContent = w.kalan > 0 ? `${w.kalan} yer kaldı (${w.kontenjan} kişilik)` : 'Doldu';

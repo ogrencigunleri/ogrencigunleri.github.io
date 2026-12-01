@@ -1,10 +1,21 @@
 # Durum
 
-_Son güncelleme: 2026-11-30 (5. oturum)_
+_Son güncelleme: 2026-12-01 (5. oturum)_
 
 ## Yapıldı
 
 ### 5. oturum (28–30 Kasım) — Workshop başvuru sayfası ve ana sitede duyuru
+
+- **1 Aralık**: Isıtılmış Kompozit (W2) ve Dijital Ölçü (W4) 2., 3., 4. ve 5. sınıflara açıldı (kullanıcı isteği).
+  Workshop Apps Script'te genel liste `SINIFLAR = ['2','3','4','5']` ve hata metni güncellendi, **sürüm 3**
+  dağıtıldı; tabloda "Workshoplar" > Sınıflar W2/W4 = "2, 3, 4, 5". Canlı servis W2/W4 için `["2","3","4","5"]`
+  döndürüyor. Başvuru sayfasına 2. sınıf seçeneği (telefonda 2×2), etiket metni "2., 3., 4. ve 5. sınıf"
+  biçiminde; ana sitede çip "2., 3., 4. ve 5. sınıflar". Workshop projesi: script.google.com'da
+  "Workshop Başvuru" (workshop hesabı); `Claude outputs/workshop.gs` yayındaki koddan eski.
+- 30 Kasım: kullanıcının istediği 10 kişi (ÖG5-0001, 0035, 0036, 0039, 0040, 0041, 0042, 0045, 0046, 0047)
+  "Başvurular" sayfasının en üstüne elle eklendi, bilgileri kongre tablosundan dolduruldu, satırlar sarı.
+  Başvurular açıldıktan sonra elle ekleme sarı bloğun içine yeni satır açılarak yapılmalı (sona yazılırsa
+  formdan gelen başvuruyla çakışabilir).
 
 - Kullanıcının hazırladığı `public/workshop/index.html` (4 Aralık workshop başvurusu, ayrı Apps Script
   + workshop hesabındaki tablo) ve KVKK/onay metnine workshop maddesi commit edildi (28 Kasım); 30 Kasım'da
