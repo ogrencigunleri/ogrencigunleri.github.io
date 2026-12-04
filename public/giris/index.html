@@ -216,7 +216,7 @@ function kart(k) {
     g.className = 'giris' + (onayli ? '' : ' dikkat');
     g.type = 'button';
     g.disabled = mesgul;
-    g.textContent = mesgul ? 'Kaydediliyor…' : !onayli ? (iki ? 'Emin misin? Tekrar dokun' : 'Yine de giriş yap') : 'Giriş yaptı';
+    g.textContent = mesgul ? 'Kaydediliyor…' : !onayli ? (iki ? 'Emin misin? Tekrar dokun' : 'Yine de girişi kaydet') : 'Girişi kaydet';
     g.onclick = () => dokun(no, 'giris', !onayli);
     d.append(g);
   }

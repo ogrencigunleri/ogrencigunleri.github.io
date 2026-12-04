@@ -10,7 +10,7 @@ _Son güncelleme: 2026-12-04 (6. oturum)_
   dekont/KVKK boş). Toplam 121 kayıt. Workshop tablosunda iki ".con" adresi düzeltildi (kongre tablosunda
   aynı iki adresi kullanıcı düzeltecek).
 - **Giriş (check-in) sistemi**: `public/giris/` telefon sayfası (ad ya da kayıt no ile anlık arama, Türkçe harf
-  duyarsız; "Giriş yaptı" / "Geri al"; onaylı olmayan kayıtta kırmızı uyarı + iki dokunuş; 30 sn'de bir yenileme)
+  duyarsız; "Girişi kaydet" / "Geri al"; onaylı olmayan kayıtta kırmızı uyarı + iki dokunuş; 30 sn'de bir yenileme)
   + `apps-script/giris.gs` (topluluk hesabında "Öğrenci Günleri Giriş", web uygulaması Ben/Herkes, anahtar
   Script Properties > ANAHTAR). Kongre tablosuna "Giriş" sütunu (L) eklendi. Telefon/e-posta servisten dönmez.
   Etkinlikten sonra dağıtım arşivlenmeli.
