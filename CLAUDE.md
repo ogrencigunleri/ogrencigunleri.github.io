@@ -61,6 +61,9 @@ KVKK aydınlatma metni `src/content/kvkk.json` (footer'da açılır, formdaki on
 kayıt alanları, saklama süresi ya da erişim değişirse metin ve `kayit.json > form.consent` birlikte güncellenmeli.
 Workshop (4 Aralık): başvuru sayfası `public/workshop/index.html` (kendi Apps Script'i, workshop hesabındaki
 tablo); ana sitedeki duyuru `workshop.json` — açılış/kapanış saati workshop tablosundaki "Ayarlar" ile aynı tutulmalı.
+Kongre günü giriş (check-in): `public/giris/index.html` (noindex, sitede link yok) + `apps-script/giris.gs`
+(topluluk hesabında ayrı "Öğrenci Günleri Giriş" projesi; kongre tablosundaki "Giriş" sütununa saat yazar).
+Görevli linki `.../giris/#k=<anahtar>`; anahtar yalnız Script Properties'te, depoya yazılmaz.
 Ziyaretçi sayacı: GoatCounter, `ayarlar.json > analytics.goatcounter` (kod). "Arkadaşına gönder" metni `ayarlar.json > share`.
 
 ### Konuşmacı fotoğrafları (`scripts/portre.py`, Python)
